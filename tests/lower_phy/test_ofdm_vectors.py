@@ -4,9 +4,9 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-from lower_phy import GPU, OfdmDemodulator, OfdmModulator, to_host  # noqa: E402
+from srsran_cupy.lower_phy import GPU, OfdmDemodulator, OfdmModulator, to_host  # noqa: E402
 
 VEC = ROOT / "tests" / "vectors"
 ENTRY = np.dtype([("port", "u1"), ("symbol", "u1"), ("sc", "<u2"), ("v", "<c8")])

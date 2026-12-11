@@ -12,7 +12,7 @@ if sys.platform == "win32":
     if _dirs and "CUDA_PATH" not in os.environ:
         os.environ["CUDA_PATH"] = os.path.dirname(_dirs[0])
 
-_force_cpu = os.environ.get("LOWER_PHY_BACKEND", "").lower() == "numpy"
+_force_cpu = os.environ.get("SRSRAN_CUPY_BACKEND", "").lower() == "numpy"
 try:
     if _force_cpu:
         raise ImportError

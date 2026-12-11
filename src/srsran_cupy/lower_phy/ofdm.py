@@ -11,7 +11,7 @@ import math
 
 import numpy as np
 
-from .backend import xp
+from ..common.backend import xp
 
 NORMAL, EXTENDED = "NORMAL", "EXTENDED"
 
