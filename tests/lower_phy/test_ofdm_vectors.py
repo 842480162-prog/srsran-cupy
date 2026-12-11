@@ -1,4 +1,4 @@
-"""Run the 25+25 srsRAN OFDM modulator/demodulator vectors.  python tests/test_ofdm_vectors.py"""
+"""Run the 25+25 srsRAN OFDM modulator/demodulator vectors.  python tests/lower_phy/test_ofdm_vectors.py"""
 import sys
 from pathlib import Path
 
