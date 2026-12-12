@@ -24,6 +24,14 @@ def bf16(a):
     return u.view(np.float32).view(np.complex64)
 
 
+def check_grid(entries, port, codec):
+    size = codec.nsymb * codec.nsubc
+    if (entries.size != size or not np.all(entries['port'] == port)
+            or np.any(entries['symbol'] >= codec.nsymb) or np.any(entries['sc'] >= codec.nsubc)
+            or np.unique(entries['symbol'].astype(np.int64) * codec.nsubc + entries['sc']).size != size):
+        raise ValueError('invalid port, missing, duplicate or out-of-range RE')
+
+
 def run_mod():
     ok = 0
     for i, (mu, rb, N, cp, sc, f0, port, slot) in enumerate(MOD):
@@ -31,8 +39,8 @@ def run_mod():
         ref = np.fromfile(VEC / "ofdm_mod" / f"ofdm_modulator_test_output{i}.dat", dtype="<c8")
         m = OfdmModulator(mu, rb, N, cp, sc, f0)
         grid = np.zeros((m.nsymb, m.nsubc), np.complex64)
-        sel = e[e["port"] == port]
-        grid[sel["symbol"], sel["sc"]] = sel["v"]
+        check_grid(e, port, m)
+        grid[e["symbol"], e["sc"]] = e["v"]
         out = to_host(m.modulate_slot(bf16(grid), slot))
         tol = max(np.abs(ref).max() / 4096, 1e-6)
         lm = out.size == ref.size
@@ -50,7 +58,8 @@ def run_dem():
         ref = np.fromfile(VEC / "ofdm_dem" / f"ofdm_demodulator_test_output{i}.dat", dtype=ENTRY)
         d = OfdmDemodulator(mu, rb, N, cp, sc, f0, window_offset=wo)
         n = d.get_slot_size(slot)
-        g = to_host(d.demodulate_slot(x[:n], slot))
+        check_grid(ref, port, d)
+        g = to_host(d.demodulate_slot(x, slot))
         exp = np.zeros_like(g)
         exp[ref["symbol"], ref["sc"]] = ref["v"]
         tol = max(np.abs(exp).max() / 4096, 1e-5)

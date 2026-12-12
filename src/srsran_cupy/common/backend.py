@@ -6,23 +6,28 @@ import warnings
 
 if sys.platform == "win32":
     _dirs = glob.glob(os.path.join(sys.prefix, "Lib", "site-packages", "nvidia", "*", "bin"))
-    for _d in _dirs:
-        os.add_dll_directory(_d)
+    _dll_handles = [os.add_dll_directory(d) for d in _dirs]
     os.environ["PATH"] = os.pathsep.join(_dirs + [os.environ.get("PATH", "")])
     if _dirs and "CUDA_PATH" not in os.environ:
         os.environ["CUDA_PATH"] = os.path.dirname(_dirs[0])
 
-_force_cpu = os.environ.get("SRSRAN_CUPY_BACKEND", "").lower() == "numpy"
-try:
-    if _force_cpu:
-        raise ImportError
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        import cupy as xp  # noqa: F401
-    GPU = True
-except ImportError:
-    import numpy as xp  # noqa: F401
-    GPU = False
+_requested = os.environ.get('SRSRAN_CUPY_BACKEND', 'auto').lower()
+if _requested not in ('auto', 'numpy', 'cupy'):
+    raise ValueError('SRSRAN_CUPY_BACKEND must be auto, numpy or cupy')
+GPU = False
+if _requested != 'numpy':
+    try:
+        import cupy as xp
+        if not xp.cuda.runtime.getDeviceCount():
+            raise RuntimeError('No CUDA device')
+        GPU = True
+    except (ImportError, OSError, RuntimeError) as exc:
+        if _requested == 'cupy':
+            raise RuntimeError('CuPy was requested but is unavailable') from exc
+        if not isinstance(exc, ModuleNotFoundError):
+            warnings.warn('Using NumPy: %s' % exc)
+if not GPU:
+    import numpy as xp
 
 
 def to_host(a):
