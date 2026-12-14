@@ -1,0 +1,24 @@
+name: RFC 提案讨论（RFC Proposal）
+description: 发起跨模块接口、数据布局、CI 或里程碑决策讨论
+title: "[RFC-NNNN] <提案标题>"
+labels: ["rfc"]
+body:
+  - type: input
+    id: rfc_path
+    attributes:
+      label: 关联 RFC 文档路径（如有）
+      placeholder: "例如：rfcs/0001-common-interface.md"
+  - type: textarea
+    id: motivation
+    attributes:
+      label: 动机与背景
+      description: 说明为什么需要跨模块达成一致，不定下来会影响哪些联调环节
+    validations:
+      required: true
+  - type: textarea
+    id: open_questions
+    attributes:
+      label: 待决问题（请相关模块负责人回复）
+      description: 用编号列出需要拍板的选项，方便在评论区直接回复
+    validations:
+      required: true

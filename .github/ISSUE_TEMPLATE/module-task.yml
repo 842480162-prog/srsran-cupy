@@ -1,0 +1,47 @@
+name: 模块分管任务（Module Task）
+description: 登记或跟踪 1–9 号模块的转写、测试与联调任务
+title: "[Group N] <模块名称与目标>"
+labels: ["module"]
+body:
+  - type: dropdown
+    id: group
+    attributes:
+      label: 所属模块编号
+      options:
+        - Group 1（整体联调 / 公共接口 / CI / Orin 实测）
+        - Group 2（信道调制解调 / 扰码 / 比特工具）
+        - Group 3（OFDM 调制解调 / CP / 资源网格）
+        - Group 4（Gold / 低 PAPR / DMRS 序列与映射）
+        - Group 5（信道与噪声估计 / 插值 / 均衡）
+        - Group 6（LDPC / 分段 / 速率匹配 / 译码）
+        - Group 7（CRC / Polar / 交织 / 短块 / UCI）
+        - Group 8（层映射 / 预编码 / 变换预编码 / 码本）
+        - Group 9（PDSCH / PUSCH 链路装配与对端）
+    validations:
+      required: true
+  - type: input
+    id: srsran_entry
+    attributes:
+      label: 对应 srsRAN 官方源码入口
+      placeholder: "例如：lower/modulation 或 channel_coding/ldpc"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 职责范围与接口约定
+      description: 简述输入/输出维度、dtype（对照 RFC 0001）以及需要协同的上下游模块
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准 Checklist
+      value: |
+        - [ ] 通过 srsRAN 官方单元测试向量（CuPy + NumPy 双后端）
+        - [ ] 完成至少一项独立参考验证（数学公式 / MATLAB 参考 / 无噪声闭环）
+        - [ ] 通过 GitHub Actions Layer 1 CPU CI（Python 3.8 & 3.10）
+        - [ ] 完成与上下游模块或 1 号统一入口的接口对齐
+        - [ ] 完成 Jetson Orin NX 实机验证并记录耗时/显存/误差
+    validations:
+      required: true

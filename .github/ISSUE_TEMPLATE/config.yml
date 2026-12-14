@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 查看架构与 1–9 号模块路线图
+    url: https://github.com/Triwalt/srsran-cupy/blob/main/docs/architecture-and-roadmap.md
+    about: 阅读系统数据流、九大模块职责与里程碑规划
+  - name: 阅读 RFC 索引与公共接口约定
+    url: https://github.com/Triwalt/srsran-cupy/blob/main/rfcs/README.md
+    about: 查看 RFC-0001（公共接口）、RFC-0002（CI 方案）与 RFC-0003（OFDM 样板）

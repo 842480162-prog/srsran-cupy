@@ -14,7 +14,7 @@
 
 ### 2.1 运行环境
 
-- 目标平台：Jetson Orin NX 8GB（sm_87），Python 3.8.20、NumPy 1.24.4、CuPy 12.3.0、CUDA 11.4。
+- 目标平台：Jetson Orin NX 8GB（sm_87）。原计划环境为 Python 3.8.20、NumPy 1.24.4、CuPy 12.3.0、CUDA 11.4；实验室 Orin 实机当前为 Python 3.10.12、NumPy 1.24.4、CuPy 12.3.0、CUDA 12.6/12.9。代码同时兼容这两套版本。
 - 代码必须能在 Python 3.8 上运行：不用 `match`、`X | Y` 类型写法、`list[int]` 这类内置泛型（用 `typing.List`）。
 - 统一通过 `srsran_cupy.common.backend` 拿数组库：`from srsran_cupy.common.backend import xp`。模块里不直接 `import cupy`。环境变量 `SRSRAN_CUPY_BACKEND=numpy` 时退回 NumPy，用于没有 GPU 的 CI。
 - 不依赖 CuPy、NumPy、PyYAML 之外的第三方库。自写 CUDA 核函数只用 `cupy.RawKernel` / `ElementwiseKernel`，并且必须有等价的 NumPy 实现，供 CI 使用。

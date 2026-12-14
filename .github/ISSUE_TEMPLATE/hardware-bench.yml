@@ -1,0 +1,29 @@
+name: Orin / GPU 实机验证记录（Hardware Benchmark）
+description: 汇报 Jetson Orin NX 或 GPU 实机的正确性与性能复测结果
+title: "[Bench] <模块名> @ <Commit短哈希> - <设备型号>"
+labels: ["benchmark"]
+body:
+  - type: input
+    id: commit
+    attributes:
+      label: 测试提交（Git Commit SHA）
+      placeholder: "例如：9b495c0"
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: 硬件与软件环境
+      value: |
+        - 设备型号：Jetson Orin NX 8GB / ...
+        - 功耗模式：15 W（未锁频 / 锁频）
+        - Python / NumPy / CuPy / CUDA：
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: 验证结果与耗时摘要（含中位数、P95、误差上限）
+      description: 请勿粘贴包含本机隐私路径或凭证的日志
+    validations:
+      required: true

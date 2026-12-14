@@ -1,5 +1,10 @@
 # srsran-cupy
 
+[![CPU CI](https://github.com/Triwalt/srsran-cupy/actions/workflows/ci-cpu.yml/badge.svg)](https://github.com/Triwalt/srsran-cupy/actions/workflows/ci-cpu.yml)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
+
+> **快速导航**：[系统架构与 1–9 号模块路线图](docs/architecture-and-roadmap.md) · [RFC 索引](rfcs/README.md) · [实验室 Self-Hosted CI 部署指南](docs/ci-self-hosted-setup.md) · [协作与 PR 指南](CONTRIBUTING.md) · [OFDM 接口与复测说明](docs/ofdm.md)
+
 **OFDM 快速入口**：[接口、复测和验收说明](docs/ofdm.md) · [一键测试](bench/verify.py) · [新旧版性能对照](bench/ofdm_ab.py)。完整克隆仓库后运行 `python -I bench/verify.py`，无 CUDA 时使用 `--cpu-only`。
 
 基于纯 **CuPy** 实现的 5G NR 物理层（PHY）GPU 转写项目，对照 [srsRAN Project](https://github.com/srsran/srsRAN_Project) 的算法定义与官方单元测试向量，面向边缘 GPU 平台（**Jetson Orin NX 8GB / sm_87**），同时提供无 GPU 环境下的 **NumPy** 自动回退，方便跨平台开发与 CI 验证。
@@ -21,12 +26,24 @@
 .
 ├── LICENSE                              # GNU AGPLv3 许可证
 ├── README.md
-├── rfcs/                                # 跨模块接口与设计 RFC
+├── CONTRIBUTING.md                      # 协作规范、分支与 PR 自查清单
+├── .github/
+│   ├── workflows/
+│   │   ├── ci-cpu.yml                   # Layer 1: GitHub 托管 CPU/NumPy 自动化门禁
+│   │   └── ci-gpu-selfhosted.yml        # Layer 2: 实验室 GPU/Orin Self-Hosted 实机验证
+│   ├── ISSUE_TEMPLATE/                  # 模块分管任务 / RFC / 实机基准 Issue 模板
+│   └── PULL_REQUEST_TEMPLATE.md         # PR 自查清单模板
+├── rfcs/                                # 跨模块接口、CI 与模块设计 RFC
 │   ├── README.md
 │   ├── 0000-template.md                 # RFC 模板
-│   └── 0001-common-interface.md         # 公共接口约定（草案）
+│   ├── 0001-common-interface.md         # 公共接口约定（草案，待 1 号定稿）
+│   ├── 0002-ci-and-hardware-verification.md  # 分层 CI 与实验室硬件验证方案（草案）
+│   └── 0003-lower-phy-ofdm.md           # 3 号 OFDM 模块规范样板（评审中）
 ├── bench/                               # 自动验收、同步 A/B、离线打包和三方复测
-├── docs/ofdm.md                         # 测试与 API 说明
+├── docs/
+│   ├── architecture-and-roadmap.md      # 端到端数据流、1–9 号分工与里程碑路线图
+│   ├── ci-self-hosted-setup.md          # 实验室 Orin/GPU 接入 Self-Hosted Runner 指南
+│   └── ofdm.md                          # 3 号 OFDM 测试、实测记录与 API 说明
 ├── src/
 │   └── srsran_cupy/
 │       ├── common/
@@ -43,6 +60,24 @@
         ├── ofdm_mod/                    # srsRAN OFDM 调制器测试向量（25 组）
         └── ofdm_dem/                    # srsRAN OFDM 解调器测试向量（25 组）
 ```
+
+---
+
+## 模块分工与联调进展
+
+本项目按 9 个模块协作推进，各模块在 [Issues](https://github.com/Triwalt/srsran-cupy/issues) 中设有独立分管任务与验收清单，完整数据流与里程碑见 [`docs/architecture-and-roadmap.md`](docs/architecture-and-roadmap.md)：
+
+| 模块 | 对应 srsRAN 入口 | 负责内容 | 当前状态 |
+|---|---|---|---|
+| **1 号** | `upper_phy.h` | 整体联调、公共接口、测试框架、缓存管理、CI 与 Orin 实测发布 | `RFC 0001` / `RFC 0002` 待定稿 |
+| **2 号** | `channel_modulation` | 接管调制解调，补充扰码、解扰和比特工具 | 待接入 |
+| **3 号** | `lower/modulation` | FFT/IFFT、CP、相位补偿、资源网格映射与提取 | **v2 已合入 (`9b495c0`)，50/50 通过，待 Orin v2 实测** |
+| **4 号** | `sequence_generators` | Gold、低 PAPR 序列、DMRS 生成及参考信号映射 | 待接入 |
+| **5 号** | `channel_estimator / equalization` | 信道与噪声估计、插值、均衡（先 SISO 再 2×2） | 待接入 |
+| **6 号** | `channel_coding/ldpc` | LDPC、码块分段、速率匹配/反匹配、译码 | 待接入 |
+| **7 号** | `channel_coding` | 公共 CRC、Polar、交织、短块与 UCI 编码 | 待接入 |
+| **8 号** | `generic_functions/precoding` | 层映射、预编码、变换预编码、选定码本 | 待接入 |
+| **9 号** | `channel_processors` | PDSCH 发送、PUSCH 接收链装配及离线测试对端 | 待上游齐备后装配 |
 
 ---
 
@@ -189,13 +224,16 @@ print(f"tx samples: {tx_samples.size}, round-trip max error: {max_err:.2e}")
 
 ---
 
-## 协作与 RFC
+## 协作、CI 与 RFC
 
-跨模块接口约定、数据类型、数组维度顺序和验收标准均以 RFC 形式维护在 [`rfcs/`](rfcs/README.md) 目录中：
+跨模块接口约定、分层 CI 设计与模块验收标准均以 RFC 与配套文档维护：
 
-- 流程说明：[`rfcs/README.md`](rfcs/README.md)
-- 模板文件：[`rfcs/0000-template.md`](rfcs/0000-template.md)
-- 公共接口草案：[`rfcs/0001-common-interface.md`](rfcs/0001-common-interface.md)
+- RFC 流程与索引：[`rfcs/README.md`](rfcs/README.md)（模板 [`0000-template.md`](rfcs/0000-template.md)）
+- 公共接口约定（草案）：[`rfcs/0001-common-interface.md`](rfcs/0001-common-interface.md)
+- 分层 GitHub CI 与硬件验证（草案）：[`rfcs/0002-ci-and-hardware-verification.md`](rfcs/0002-ci-and-hardware-verification.md)
+- 3 号 OFDM 模块规范样板：[`rfcs/0003-lower-phy-ofdm.md`](rfcs/0003-lower-phy-ofdm.md)
+- 实验室 Self-Hosted Runner 部署指南：[`docs/ci-self-hosted-setup.md`](docs/ci-self-hosted-setup.md)
+- 模块路线图与贡献指南：[`docs/architecture-and-roadmap.md`](docs/architecture-and-roadmap.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md)
 
 ---
 
