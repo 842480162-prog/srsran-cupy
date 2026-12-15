@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "srsran-cupy"
+version = "0.1.0.dev0"
+description = "Offline NR PHY modules with NumPy and CuPy backends"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24.4,<3"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10", "PyYAML>=6,<7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "tools/tests"]
+pythonpath = ["src"]
+addopts = "--strict-markers"
+markers = [
+    "cpu: NumPy only",
+    "gpu: real CuPy device required",
+    "vectors: upstream vectors or independent reference",
+    "integration: cross-module checks",
+    "slow: long-running verification",
+]

@@ -1,2 +1,8 @@
 * text=auto eol=lf
 *.dat binary
+tests/vectors/** -text -diff
+tests/vectors/**/*.dat binary
+tests/vectors/**/*.h -text
+tests/vectors/**/manifest.json -text
+docs/modules/**/upstream_manifest.json -text -diff
+docs/modules/**/NOTICE.md -text whitespace=-blank-at-eof
