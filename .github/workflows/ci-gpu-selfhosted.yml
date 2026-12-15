@@ -1,44 +1,52 @@
-name: GPU Verification (Self-Hosted)
+name: Orin correctness (NumPy and CuPy)
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      run_threeway:
-        description: Run optional release_25_10 comparisons
-        type: boolean
-        default: false
 
 permissions:
   contents: read
+
 concurrency:
-  group: isolated-gpu
-  cancel-in-progress: false
+  group: srsran-cupy-orin
+  queue: max
 
 jobs:
-  gpu-verify:
-    # Dormant until isolation has been reviewed. No PR trigger or Orin label.
-    if: github.ref == 'refs/heads/main' && vars.SRSRAN_GPU_ENABLED == 'true'
-    runs-on: [self-hosted, linux, gpu]
+  verify:
+    if: >-
+      github.repository == 'Triwalt/srsran-cupy' &&
+      github.ref == 'refs/heads/main' &&
+      vars.SRSRAN_GPU_ENABLED == 'true'
+    runs-on: [self-hosted, linux, ARM64, srsran-cupy-orin]
     timeout-minutes: 90
-    env:
-      PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Check shared API and integration on both backends
+      # The host verifies the run, obtains the exact commit and launches offline tests.
+      # No repository code, credentials or raw logs in the networked job.
+      - name: Run isolated correctness checks
+        id: check
+        shell: bash
         run: |
-          SRSRAN_CUPY_BACKEND=numpy python -B -m pytest -q -m 'not gpu' tests/common tests/integration tools/tests
-          SRSRAN_CUPY_BACKEND=cupy python -B -m pytest -q -m 'not cpu' tests/common tests/integration tools/tests
-      - name: Run registered suites
-        if: success() || failure()
+          set -eu
+          out=$(mktemp -d "$RUNNER_TEMP/orin.XXXXXXXX")
+          echo "out=$out" >> "$GITHUB_OUTPUT"
+          "${SRSRAN_CI_ENTRY:?Missing Orin launcher}" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$out"
+      - name: Publish numeric summary
+        if: always()
         env:
-          THREEWAY: ${{ inputs.run_threeway }}
+          OUT: ${{ steps.check.outputs.out }}
         run: |
-          if [[ "$THREEWAY" == true ]]; then
-            test -d "${SRSRAN_UPSTREAM_ROOT:?Set the read-only upstream checkout}"
-            python -B tools/run_tests.py --backend both
+          if [ -n "$OUT" ] && [ -s "$OUT/summary.md" ]; then
+            cat "$OUT/summary.md" >> "$GITHUB_STEP_SUMMARY"
           else
-            python -B tools/run_tests.py --backend both --no-bench
+            echo 'Orin verification did not produce a valid result.' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
           fi
+      - name: Upload sanitized results
+        if: always() && steps.check.outputs.out != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: orin-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.check.outputs.out }}/summary.json
+          if-no-files-found: error
+          retention-days: 14
