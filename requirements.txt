@@ -1,0 +1,4 @@
+# CPU CI (Python 3.8/3.10). Also used as setup-python's pip cache key.
+# Install CuPy separately for the target CUDA platform.
+numpy==1.24.4
+pyyaml==6.0.2
