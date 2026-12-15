@@ -1,0 +1,40 @@
+{
+  "project": "srsRAN_Project",
+  "repository": "https://github.com/srsran/srsRAN_Project",
+  "release": "release_25_10",
+  "commit": "d2f4b70",
+  "license": "AGPL-3.0-or-later",
+  "source_archive": "https://github.com/srsran/srsRAN_Project/archive/refs/tags/release_25_10.zip",
+  "source_sha256": "621e4a3fe562208c11eb431a946737483cc95ebe2c75c795271f26d3a3818aba",
+  "phy_testvectors": {
+    "url": "https://github.com/srsran/srsRAN_Project/releases/download/release_25_10/phy_testvectors.tar",
+    "sha256": "816d75db7c0d175ea906cae1c515a6ea5295d91e1db14b5285a950c452fa70b5"
+  },
+  "source_paths": {
+    "gold_interface": "include/srsran/phy/upper/sequence_generators/pseudo_random_generator.h",
+    "gold_implementation": "lib/phy/upper/sequence_generators/pseudo_random_generator_impl.cpp",
+    "gold_test": "tests/unittests/phy/upper/sequence_generators/pseudo_random_generator_test.cpp",
+    "low_papr_interface": "include/srsran/phy/upper/sequence_generators/low_papr_sequence_generator.h",
+    "low_papr_implementation": "lib/phy/upper/sequence_generators/low_papr_sequence_generator_impl.cpp",
+    "low_papr_test": "tests/unittests/phy/upper/sequence_generators/low_papr_sequence_generator_test.cpp",
+    "low_papr_test_data_header": "tests/unittests/phy/upper/sequence_generators/low_papr_sequence_generator_test_data.h",
+    "dmrs_helper": "lib/phy/upper/signal_processors/dmrs_helper.cpp",
+    "pbch": "lib/phy/upper/signal_processors/ssb/dmrs_pbch_processor_impl.cpp",
+    "pdcch": "lib/phy/upper/signal_processors/pdcch/dmrs_pdcch_processor_impl.cpp",
+    "pdsch": "lib/phy/upper/signal_processors/pdsch/dmrs_pdsch_processor_impl.cpp",
+    "pusch": "lib/phy/upper/signal_processors/pusch/dmrs_pusch_estimator_impl.cpp",
+    "transform_precoding": "include/srsran/ran/transform_precoding/transform_precoding_helpers.h",
+    "pucch_format2": "lib/phy/upper/signal_processors/pucch/dmrs_pucch_estimator_format2.cpp",
+    "pucch_formats3_4": "lib/phy/upper/signal_processors/pucch/dmrs_pucch_estimator_formats3_4.cpp",
+    "pucch_helper": "include/srsran/phy/upper/pucch_helper.h",
+    "pucch_masks": "include/srsran/phy/upper/pucch_formats3_4_helpers.h",
+    "dmrs_grid_records": "tests/unittests/phy/support/resource_grid_test_doubles.h",
+    "dmrs_tests": "tests/unittests/phy/upper/signal_processors/"
+  },
+  "notes": {
+    "gold": "The official test builds expected bits at runtime; it has no external .dat file.",
+    "low_papr": "The header contains test parameters and phy_testvectors.tar contains complex64 .dat outputs.",
+    "dmrs": "See test_vectors/official/dmrs/manifest.json for the five headers and 458 original data files. Downlink data are transmitter outputs. Uplink data are ideal received pilot grids from the estimator tests."
+  }
+}
+

@@ -1,7 +1,14 @@
-﻿upstream/
+upstream/
 *.zip
 *.rar
 __pycache__/
 *.pyc
 .venv/
 
+/artifacts/
+/ci-cpu-results/
+/ci-gpu-results/
+.pytest_cache/
+*.egg-info/
+build/
+dist/

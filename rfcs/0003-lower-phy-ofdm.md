@@ -1,6 +1,6 @@
 # RFC 0003: 底层 OFDM 调制与解调规范（3 号模块）
 
-- 状态：**评审中**（纯 CuPy 实现与性能优化已完成，50/50 官方向量与独立单测通过，待 Orin v2 实机复核与 RFC 0001 最终对齐）
+- 状态：**评审中**（纯 CuPy 实现与性能优化已完成，50/50 官方向量与独立单测通过，原版 Orin v2 已复核，待团队评审）
 - 起草人：Triwalt（3 号）
 - 受影响模块：1 号（统一入口）、3 号（本模块）、4 号（参考信号映射）、5 号（信道估计输入网格）、8 号（预编码输出网格）、9 号（PDSCH/PUSCH 链路装配）
 - 评审人：1、4、5、8、9 号模块负责人；合并人：1 号模块负责人
@@ -18,11 +18,13 @@ OFDM 调制与解调处于物理层最底端（对应 srsRAN `phy/lower/modulati
 
 模块路径：`srsran_cupy.lower_phy`（导出 `NORMAL`, `EXTENDED`, `cp_length`, `OfdmModulator`, `OfdmDemodulator`, `xp`, `GPU`, `to_host`）。
 
+跨模块单时隙使用 `modulate_grid(modulator, grid, slot_idx=0)` 和 `demodulate_grid(demodulator, samples, slot_idx=0)`，保留端口轴。见 [模块说明](../docs/modules/lower_phy.md)。
+
 1. **单时隙单端口接口**（兼容基线与上游逐时隙调用）：
-   - `OfdmModulator.modulate_slot(grid, slot_idx=0)`：
+   - `OfdmModulator.modulate_slot(grid, slot_idx)`：
      - 输入 `grid`：形状 `[nsymb, nsubc]`，连续 `complex64`（可接受主机或设备数组），子载波下标 `0` 为最低频率；
      - 输出：一维设备数组 `[slot_samples]`，`complex64`。
-   - `OfdmDemodulator.demodulate_slot(samples, slot_idx=0)`：
+   - `OfdmDemodulator.demodulate_slot(samples, slot_idx)`：
      - 输入 `samples`：一维 `complex64`，长度必须严格等于 `get_slot_size(slot_idx)`；
      - 输出：二维设备数组 `[nsymb, nsubc]`，`complex64`。
 2. **多时隙多端口批处理接口**（面向高吞吐与 MIMO 链路）：
@@ -73,21 +75,20 @@ OFDM 调制与解调处于物理层最底端（对应 srsRAN `phy/lower/modulati
 
 1. **官方向量回归**（`tests/lower_phy/test_ofdm_vectors.py`）：
    - 调制 25 组 + 解调 25 组（覆盖 $\mu \in \{0,1,2,3\}$、RB $\in \{12,24,48,96,192\}$、$N_{\text{DFT}} \in \{256 \dots 4096\}$、Normal/Extended CP、多种 `slot_idx` 与 `window_offset`）；
-   - 严格校验样本长度、CP 长度、RE 唯一性与坐标边界，误差不超过 $\max(\text{peak}/4096, \text{floor})$（调制 floor=$10^{-6}$，解调 floor=$10^{-5}$）；
-   - 当前结果：CuPy 与 NumPy 均 **50/50 PASS**。
+   - 严格校验样本长度、CP 长度、RE 唯一性与坐标边界，误差严格小于 $\max(\text{peak}/4096, \text{floor})$（调制 floor=$10^{-6}$，解调 floor=$10^{-5}$）；
+   - 原版记录：CuPy 与 NumPy 均 **50/50 PASS**。
 2. **独立数学参考单测**（`tests/lower_phy/test_ofdm.py`）：
    - 直接按 DFT/IDFT 求和公式构造参考（不调用任何 FFT 库），覆盖 DC 与边缘子载波、随机 CP 样本与提前窗、非零中心频率、负缩放、30 组随机回环、跨子帧变长多端口、错误输入校验、显存所有权与热路径零主机上传检查；
-   - 当前结果：GPU 12/12 PASS，CPU 10/10 PASS（2 项 GPU 专用跳过）。
+   - 原版记录：GPU 12/12 PASS，CPU 10/10 PASS（2 项 GPU 专用跳过）。
 3. **性能实测记录**：
    - 桌面 RTX 3050 实测 v2 (`9b495c0`) 较 v1 (`d0fd0c7`) 加速 **6.91×–17.71×**（4096 点调制 0.296 ms、解调 0.332 ms）；
-   - Jetson Orin NX 8GB（15 W 模式）v1 基线已测毕，v2 优化版及与原生 srsRAN C++ 的三方复测待实机完成并回填。
+   - Jetson Orin NX 8GB（15 W 模式）原版 v2 三方结果已归档，见 [OFDM 历史结果](../docs/ofdm.md)。
 
 ## 5. 备选方案
 
 - **维持逐符号切片拷贝 + 每次调用上传查找表（v1 `d0fd0c7` 做法）**：在 Orin 15 W 下仅 4096 解调每次就重复上传 896 KiB 且调制产生 28 次零碎拷贝，中位耗时 0.87–2.40 ms，慢于原生 C++，已淘汰。
 - **默认强制开启 CUDA Graph**：在桌面实测中收益不稳定且限制固定形状、额外占用缓冲区，改为保留可选接口、默认关闭。
 
-## 6. 未决问题
+## 6. 待联调
 
-1. 待 `RFC 0001` 最终确认单时隙多端口维度约定（`[ports, nsymb, nsubc]` vs `[slots, ports, nsymb, nsubc]`），必要时为 1 号统一入口补充轻量包装方法。
-2. 待 Jetson Orin NX 实机完成 `9b495c0` 的 `bench/verify.py` 与 `bench/threeway.sh` 复测，将实机中位数、P95 与 C++ 对比表补充至 `docs/ofdm.md`。
+已增加[4 号 PDSCH 导频与 OFDM 的回环](../tests/integration/test_dmrs_ofdm.py)。后续与 4、5、8、9 号核对实际网格顺序与生命周期，保留单端口兼容方法和批接口。

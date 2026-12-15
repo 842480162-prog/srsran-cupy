@@ -2,28 +2,31 @@
 
 ## 在 Orin 上运行
 
-请沿用原来的 NumPy 1.24.4 / CuPy 12.3.0 虚拟环境和 15 W 模式。不需要 root，不安装依赖，不设置频率，不涉及 RF。把离线包解压到新目录，在 `ofdm-retest/` 下执行（完整 git clone 也可直接在根目录执行第二行）：
+激活已有 NumPy 1.24.4、CuPy 12.3.0 虚拟环境，记录实际功耗模式。下文原版记录为 15 W。不需要 root，不安装依赖，不设置频率，不涉及 RF。把离线包解压到新目录，在 `ofdm-retest/` 下执行（完整 git clone 也可直接在根目录执行第二行）：
 
 ```bash
 sha256sum -c SHA256SUMS  # 仅离线包
-/path/to/.venv/bin/python -I -B bench/verify.py
+python -I -B bench/verify.py
 ```
 
-把最后打印的 `ofdm-results-*.zip` 回传。结果保留原始耗时、摘要、正确性日志、版本、源码与输入 SHA-256 以及可读的功耗模式和频率/温度边界快照。快照不是 kernel 全程频率，也不是能耗测量。不要公开本地失败日志中的机器路径。程序不覆盖已有结果；失败也会尝试打包，请保留失败包。
+把最后打印的 `artifacts/ofdm-results-*.zip` 回传。结果保留原始耗时、摘要、正确性日志、版本、源码与输入 SHA-256 以及可读的功耗模式和频率/温度边界快照。快照不是 kernel 全程频率，也不是能耗测量。不要公开本地失败日志中的机器路径。程序不覆盖已有结果；失败也会尝试打包，请保留失败包。
 
 - 默认强制分别在 NumPy、CuPy 两个独立进程环境跑各项；没有 GPU 或导入失败不得报成 GPU 通过。无 CUDA 的开发机可用 `--cpu-only`，成功标记 `CPU_ONLY_PASS`。
 - 若板上不支持捕获，先保留失败包，再加 `--no-graph` 复测。缺失 CuPy 捕获 API 时记录跳过原因；仅在 `cupy.json` 有 `graph` 计时且 GPU 单测未跳过时才算重放实测。
 - 若克隆历史不含 `d0fd0c7`，请补全历史或用离线包。`python -I bench/pack.py ../ofdm-retest.zip` 可从带有完整历史的本地仓库按 HEAD 打离线包，含旧 OFDM 源码、当前实现和向量，不含第三方实验脚本。GitHub 的 Download ZIP 不含旧版。
 
-### 可选三方复测（已具备原实验框架时）
+### 原版 v2 三方对照
 
-在可写的新目录执行，脚本参数指向已有的**可信**实验环境，其中应有 `.venv/`、`tools/run_tests.py`、`tools/cpp/` 和 `srsRAN_Project-release_25_10/`：
+Orin NX 15 W，`9b495c0`，历史编号 `group3-threeway-20261215-085407`。三轮各预热 20 次、测 100 次，合并 300 个同步墙钟样本。单位 ms。
 
-```bash
-bash /path/to/ofdm-retest/bench/threeway.sh /path/to/lab-root
-```
+| 操作 | C++ 中位 | NumPy 中位 | CuPy 中位 | CuPy P95 |
+|---|---:|---:|---:|---:|
+| 512 调制 | 0.0815 | 0.2304 | 0.1483 | 0.2002 |
+| 512 解调 | 0.0890 | 0.2311 | 0.1504 | 0.1981 |
+| 4096 调制 | 0.8271 | 1.7229 | 0.2648 | 0.2975 |
+| 4096 解调 | 0.8899 | 1.7093 | 0.2682 | 0.3190 |
 
-脚本会在当前目录创建独立工作区，复制需要的本地测试源码、当前实现与向量，链接已有虚拟环境和上游源码。原实验仓库不切分支、不覆盖文件。三次独立启动 `tools/run_tests.py --modules group3 --backend both --warmup 20 --repeats 100`，检查三端四个用例的哈希、状态与样本数，生成 `ofdm-threeway.results.zip`（请在不同空目录分别执行）。只回传结果 ZIP，不要分享临时工作区。若本地实验框架结构不同，请按原框架约定在独立副本里运行同一命令，回传三轮 `numpy.json`、`cupy.json`、`cpp.json` 和版本信息。公开仓库没有附带实验室的 C++ 工具。此脚本已用模拟目录测试封装流程，仍需在实验室用实际 C++ 环境验证。
+完整检出中激活验收环境，设置 `SRSRAN_UPSTREAM_ROOT` 后运行 `bash bench/threeway.sh`。调用仓库中的框架，校验三轮相同输入和每项 100 次样本，压缩摘要写在 `artifacts/`。只含 OFDM 的离线包用于独立 A/B，不带统一框架。候选回归见 [迁移记录](migration.md)。
 
 ### 测什么、怎样算通过
 

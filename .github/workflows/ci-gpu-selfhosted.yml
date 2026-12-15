@@ -1,126 +1,51 @@
-name: GPU / Orin Verification (Self-Hosted)
+name: Orin correctness (NumPy and CuPy)
 
-# 安全设计（RFC 0002）：
-# 本仓库为公开仓库，本工作流严格禁止由外部 fork PR 自动触发。
-# 仅允许仓库维护者手动触发（workflow_dispatch），待确认实验室 Runner 稳定后再按需开启 main push 触发。
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
-    inputs:
-      runner_label:
-        description: "目标自托管 Runner 标签（gpu 或 orin）"
-        required: true
-        default: "gpu"
-        type: choice
-        options:
-          - gpu
-          - orin
-      no_graph:
-        description: "跳过可选 CUDA Graph 捕获测试（--no-graph）"
-        required: false
-        default: false
-        type: boolean
-      run_threeway:
-        description: "若本机已配置 SRSRAN_LAB_ROOT，额外执行 C++/NumPy/CuPy 三方对照"
-        required: false
-        default: false
-        type: boolean
 
-# 全局互斥，避免并发任务争抢 Orin 8 GB 共享内存与 GPU
-concurrency:
-  group: lab-gpu-self-hosted-runner
-  cancel-in-progress: false
+permissions:
+  contents: read
+
+# One dedicated runner plus a host-side lock serializes runs.
+# A shared concurrency group could discard an earlier pending commit.
 
 jobs:
-  gpu-verify:
-    name: GPU Verify (${{ inputs.runner_label }})
-    runs-on: [self-hosted, linux, "${{ inputs.runner_label }}"]
-    timeout-minutes: 20
-
+  verify:
+    if: >-
+      github.repository == 'Triwalt/srsran-cupy' &&
+      github.ref == 'refs/heads/main' &&
+      vars.SRSRAN_GPU_ENABLED == 'true'
+    runs-on: [self-hosted, linux, ARM64, srsran-cupy-orin]
+    timeout-minutes: 90
     steps:
-      - name: Checkout full history
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Resolve Python environment (reuse existing venv)
-        id: pyenv
+      # The host verifies the run, obtains the exact commit and launches offline tests.
+      # No repository code, credentials or raw logs in the networked job.
+      - name: Run isolated correctness checks
+        id: check
         shell: bash
         run: |
-          PY="${SRSRAN_CUPY_PYTHON:-$(command -v python3)}"
-          if [ ! -x "$PY" ]; then
-            echo "Python executable not found: $PY" >&2
+          set -eu
+          out=$(mktemp -d "$RUNNER_TEMP/orin.XXXXXXXX")
+          echo "out=$out" >> "$GITHUB_OUTPUT"
+          "${SRSRAN_CI_ENTRY:?Missing Orin launcher}" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$out"
+      - name: Publish numeric summary
+        if: always()
+        env:
+          OUT: ${{ steps.check.outputs.out }}
+        run: |
+          if [ -n "$OUT" ] && [ -s "$OUT/summary.md" ]; then
+            cat "$OUT/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'Orin verification did not produce a valid result.' >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
-          echo "python=$PY" >> "$GITHUB_OUTPUT"
-          "$PY" -V
-
-      - name: Run bench/verify.py (strict NumPy + CuPy)
-        shell: bash
-        run: |
-          ARGS=(--output "gpu-results-${{ github.run_id }}")
-          if [ "${{ inputs.no_graph }}" = "true" ]; then
-            ARGS+=(--no-graph)
-          fi
-          "${{ steps.pyenv.outputs.python }}" -I -B bench/verify.py "${ARGS[@]}"
-
-      - name: Optional three-way C++ / NumPy / CuPy benchmark
-        if: ${{ inputs.run_threeway }}
-        shell: bash
-        run: |
-          if [ -z "${SRSRAN_LAB_ROOT:-}" ] || [ ! -d "${SRSRAN_LAB_ROOT}" ]; then
-            echo "SRSRAN_LAB_ROOT 未在本机 Runner .env 中配置，跳过三方 C++ 对照。" >&2
-            exit 1
-          fi
-          mkdir -p "threeway-run-${{ github.run_id }}"
-          cd "threeway-run-${{ github.run_id }}"
-          bash "${GITHUB_WORKSPACE}/bench/threeway.sh" "${SRSRAN_LAB_ROOT}"
-
-      - name: Render GPU benchmark summary
-        if: always()
-        shell: bash
-        run: |
-          "${{ steps.pyenv.outputs.python }}" -I -B - <<'PY'
-          import json, os, pathlib
-          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
-          out_dir = pathlib.Path(f"gpu-results-{os.environ['GITHUB_RUN_ID']}")
-          st_file = out_dir / "status.json"
-          if not summary_path or not st_file.exists():
-              raise SystemExit(0)
-          st = json.loads(st_file.read_text(encoding="utf-8"))
-          lines = [
-              "### Layer 2 GPU / Orin Verification Summary",
-              f"- Status: **{st.get('status', 'UNKNOWN')}**",
-              f"- Commit: `{st.get('commit', '')[:12]}`",
-              f"- Checks: `{st.get('checks', {})}`",
-          ]
-          cupy_json = out_dir / "cupy.json"
-          if cupy_json.exists():
-              d = json.loads(cupy_json.read_text(encoding="utf-8"))
-              dev = d.get("meta", {}).get("device", "unknown")
-              lines += [
-                  f"- Device: `{dev}`",
-                  "",
-                  "| Case | Old CuPy (med / p95 ms) | New CuPy (med / p95 ms) | Speedup |",
-                  "|---|---:|---:|---:|",
-              ]
-              for tag, c in d.get("cases", {}).items():
-                  o = c["pooled"]["old"]
-                  n = c["pooled"]["new"]
-                  sp = o["median_ms"] / n["median_ms"] if n["median_ms"] else 0.0
-                  lines.append(
-                      f"| `{tag}` | {o['median_ms']:.3f} / {o['p95_ms']:.3f} | {n['median_ms']:.3f} / {n['p95_ms']:.3f} | **{sp:.2f}x** |"
-                  )
-          with open(summary_path, "a", encoding="utf-8") as f:
-              f.write("\n".join(lines) + "\n")
-          PY
-
-      - name: Upload GPU verification archive
-        if: always()
-        uses: actions/upload-artifact@v4
+      - name: Upload sanitized results
+        if: always() && steps.check.outputs.out != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: gpu-results-${{ inputs.runner_label }}-${{ github.run_id }}
-          path: |
-            gpu-results-${{ github.run_id }}.zip
-            threeway-run-${{ github.run_id }}/ofdm-threeway.results.zip
-          retention-days: 30
-          if-no-files-found: warn
+          name: orin-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.check.outputs.out }}/summary.json
+          if-no-files-found: error
+          retention-days: 14

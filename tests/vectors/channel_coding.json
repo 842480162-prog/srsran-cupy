@@ -1,0 +1,62 @@
+{
+  "upstream": "srsRAN Project release_25_10",
+  "license": "AGPL-3.0-or-later (see LICENSE)",
+  "delivery": "release_25_10",
+  "description": "Original delivery paths; raw file bytes, including nested archives and manifests. See docs/modules/channel_coding.md",
+  "files": [
+    {
+      "original": "tests/vectors/crc_calculator_test.cpp",
+      "path": "tests/vectors/channel_coding/crc_calculator_test.cpp",
+      "bytes": 8084,
+      "sha256": "123479026797c11f5330911a657689a3fd841fd02e4b49f39ea9e681ddd89865"
+    },
+    {
+      "original": "tests/vectors/polar_interleaver_test.cpp",
+      "path": "tests/vectors/channel_coding/polar_interleaver_test.cpp",
+      "bytes": 70061,
+      "sha256": "4b7bc389e3a14e4195e4db7d0ba1b68521c52b28c54b9c9602eba9a94f94348b"
+    },
+    {
+      "original": "tests/vectors/polar_release_25_10.json",
+      "path": "tests/vectors/channel_coding/polar_release_25_10.json",
+      "bytes": 194964,
+      "sha256": "47bce1b51b56362034435f70aa88b377aca3b694f2ba82864a255653e9f6bf2f"
+    },
+    {
+      "original": "tests/vectors/short_block_detector_test_data.h",
+      "path": "tests/vectors/channel_coding/short_block_detector_test_data.h",
+      "bytes": 4417,
+      "sha256": "eca30e4693d60138b795b6f703350ecebb0e7e1c135e9f6bb3d31daeb97f7e3e"
+    },
+    {
+      "original": "tests/vectors/short_block_detector_test_data.tar.gz",
+      "path": "tests/vectors/channel_coding/short_block_detector_test_data.tar.gz",
+      "bytes": 6642,
+      "sha256": "3e5d36518904ccb8024bc82208e87210e352ce3916302744faab57b5e1090230"
+    },
+    {
+      "original": "tests/vectors/short_block_encoder_test_data.h",
+      "path": "tests/vectors/channel_coding/short_block_encoder_test_data.h",
+      "bytes": 4248,
+      "sha256": "c05794c36e3e11cbe159a91f19b35fb74484db55698d83ede85855ff3a59f659"
+    },
+    {
+      "original": "tests/vectors/short_block_encoder_test_data.tar.gz",
+      "path": "tests/vectors/channel_coding/short_block_encoder_test_data.tar.gz",
+      "bytes": 1923,
+      "sha256": "33af195f439d29641103b52266865d368c5075e053f1efe7af2bda611eadc0bb"
+    },
+    {
+      "original": "tests/vectors/uci_decoder_test_data.h",
+      "path": "tests/vectors/channel_coding/uci_decoder_test_data.h",
+      "bytes": 22409,
+      "sha256": "21fdf03c4f0c1340822577a676c8a1fa0e41e546b9319ff4b3133e69a13bd76b"
+    },
+    {
+      "original": "tests/vectors/uci_decoder_test_data.tar.gz",
+      "path": "tests/vectors/channel_coding/uci_decoder_test_data.tar.gz",
+      "bytes": 48898,
+      "sha256": "11e0a5b40304aef0bb8ef7c0ddc860c137249122b0e1070a0b7fcb84f12097a1"
+    }
+  ]
+}

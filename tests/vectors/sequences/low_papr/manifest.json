@@ -1,0 +1,615 @@
+{
+  "srsran_release": "release_25_10",
+  "srsran_commit": "d2f4b70",
+  "outer_archive": {
+    "file": "phy_testvectors.tar",
+    "url": "https://github.com/srsran/srsRAN_Project/releases/download/release_25_10/phy_testvectors.tar"
+  },
+  "outer_sha256": "816d75db7c0d175ea906cae1c515a6ea5295d91e1db14b5285a950c452fa70b5",
+  "nested_member": "./tests/unittests/phy/upper/sequence_generators/low_papr_sequence_generator_test_data.tar.gz",
+  "nested_sha256": "d75c0dcaae7a65e58fe4e4de23a3acbc5c799edbf1bd4fd5404cb609d73c0e35",
+  "vector_count": 118,
+  "vectors": [
+    {
+      "file": "low_papr_sequence_generator_test_output0.dat",
+      "bytes": 96,
+      "sha256": "62d767f5b2f73bab4dd5d3fa68c0bf12efa75daa6804ae11dff79cec99076f3d"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output1.dat",
+      "bytes": 96,
+      "sha256": "a8ffac37bcac24e84cca7d9ab29f7d3c9560c9ca26c2748ae96c8fdeff93a2f3"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output10.dat",
+      "bytes": 576,
+      "sha256": "c4c5b02950c635495ce19f74b6627198dd2ec0107d67bab307c9c440665dddda"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output100.dat",
+      "bytes": 8832,
+      "sha256": "06c15f95a4c138eac88609cc2b7cc3004f79ad0b3ed120f94fcb7e37ef1b3da0"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output101.dat",
+      "bytes": 8832,
+      "sha256": "518d82d9a685f6941de6c69a09c7b7e37ca5c7469379e71222f0de3bfb373304"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output102.dat",
+      "bytes": 9216,
+      "sha256": "81ab3fbddb46aa3f69109533b36b76c6bb5fedc33c22db8746110f28f6277a16"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output103.dat",
+      "bytes": 9216,
+      "sha256": "ee3907389f7a4f0f1b9fb83ab04d6d6d3ff9ec814c5d4bcbb06db59d68cef218"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output104.dat",
+      "bytes": 9984,
+      "sha256": "7dc64543ca365ed95ad2f7e60057c93db74a70a0ab3e52274f2abbfaaf8d919f"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output105.dat",
+      "bytes": 9984,
+      "sha256": "41b103d70ad26ff1ed488d9362495be2b3c1a22d8801d12c75c411068077d368"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output106.dat",
+      "bytes": 10368,
+      "sha256": "ccc6d2d8577ce76d94bb3884bd5efdc0fe06ffa06ca7d6dad001c3d9ff957950"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output107.dat",
+      "bytes": 10368,
+      "sha256": "408ad1ddf05c869ba61d668a9502f2b4d00ed39ebeab8de411d8f2c788c428c6"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output108.dat",
+      "bytes": 10752,
+      "sha256": "02c1fdaedc781a2e11b6c24a8270a81a8dce3613537015a4d648d2bf7232c8eb"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output109.dat",
+      "bytes": 10752,
+      "sha256": "1f121267c3cb6effc265d7c318d06a2511756898afad91d826c2bf18b307e16e"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output11.dat",
+      "bytes": 576,
+      "sha256": "179e2ea7fd1dee453035103bfe3c3a51631f184c9d8ba2863e36433d205339b7"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output110.dat",
+      "bytes": 11520,
+      "sha256": "c7ed8c386f7b61b83478700394b7815359dd17c553a048a6c2ec8237bd1388ab"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output111.dat",
+      "bytes": 11520,
+      "sha256": "1602a0fe411eb10bd0c69e10b463b58c6f0f0284a6940ab6b529e170c642dc1a"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output112.dat",
+      "bytes": 12288,
+      "sha256": "6d0ea66765ec42f7cd125569f9a0e600719a8132cb9011661d6b275a3d9efe33"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output113.dat",
+      "bytes": 12288,
+      "sha256": "b42f571bf05fa527b82ac864ed97be17f95e2b4cec32f254b502d92cade7426f"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output114.dat",
+      "bytes": 12672,
+      "sha256": "5abd5b078ac561bbd6dfc9db4171ee30b6437ec2637b510c7fe1f67c70c50df8"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output115.dat",
+      "bytes": 12672,
+      "sha256": "357df37861ddf7beb80dea6583d444750855605e1fde92440fed043aa66a810f"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output116.dat",
+      "bytes": 13056,
+      "sha256": "1bfd2b3c06f1f06522b1967b526fec073f113fa7174dc868396f0745384b31bd"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output117.dat",
+      "bytes": 13056,
+      "sha256": "fe5f585da1b284fb6ab37da8492195e95b6e8d71e580291e89a3fd3309b6f1c1"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output12.dat",
+      "bytes": 672,
+      "sha256": "9f12cf460908995ced63d3434035b5ea40dec4841899de31d9bd022104d61a72"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output13.dat",
+      "bytes": 672,
+      "sha256": "b11dc256e208bb401aa6e354ac1491fe152b69c921297f4ce4bdc9bd8b511c52"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output14.dat",
+      "bytes": 768,
+      "sha256": "225fdccc005fedab6fde14b50c1603ae712c79ffe6d8902fa3a6fedc94d5259d"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output15.dat",
+      "bytes": 768,
+      "sha256": "7c200b7f78836c38d75b1fb5bd359a41f89978228d1c9413a0df795094688f42"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output16.dat",
+      "bytes": 864,
+      "sha256": "ca7bd5ec83e374454989b3448d0b528c29fddf3e06c81217f9530f15dd1b5f07"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output17.dat",
+      "bytes": 864,
+      "sha256": "d333fbddf115ee848bb863dc3f712dcbddb706f6738c9f4341d034a4a5d7ef58"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output18.dat",
+      "bytes": 960,
+      "sha256": "0022ae454953752ae4db594853ff874df8e1d840f5a20a4401a3913c1cb639f3"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output19.dat",
+      "bytes": 960,
+      "sha256": "5d227c3b47298293ff27cb977d5dce957bbadecf9de498d1f85e2a356ae9581d"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output2.dat",
+      "bytes": 192,
+      "sha256": "1e370a02a4b514f6176b0a5a2edf5f95896aaaa9f3332937876a62f9088b40b9"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output20.dat",
+      "bytes": 1056,
+      "sha256": "b69d69d7fdefd5446cedbcc8657cfd8edec88b59c44f77ea835c7a3bd0eb91a9"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output21.dat",
+      "bytes": 1056,
+      "sha256": "650a07614cfa445a34a5044b922fd2461a8954c2adf7e40fc00bbc4d51837be9"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output22.dat",
+      "bytes": 1152,
+      "sha256": "33604cc373b0f0a621fed3b134a26b15e312b0d7de5a2047d42ab919bf695f77"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output23.dat",
+      "bytes": 1152,
+      "sha256": "478e127bfb762fda1c2d093309d5ef09e0972f493d4e73d34dabc75afc681b44"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output24.dat",
+      "bytes": 1248,
+      "sha256": "a99d85e405f10f59ed78f8d1a02f7708409221f2d755c54d1e716d76aea87f43"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output25.dat",
+      "bytes": 1248,
+      "sha256": "1ee34b57c447cb6d6e41650772cd76bdd06e85575d69d1fa9d433287ea84a5e3"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output26.dat",
+      "bytes": 1344,
+      "sha256": "f7c2dbcee07e0c9f4f6390f40006bbd73506a9d66c1482d486be8d343019fbf0"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output27.dat",
+      "bytes": 1344,
+      "sha256": "af586f91e53a11b9222f4729cb3a27a32dc7bd93debf1dca945a956e639a91ca"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output28.dat",
+      "bytes": 1440,
+      "sha256": "be24231b89516196f542442180d650649755c68123c7df9b3afa6d3fb10c6fbf"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output29.dat",
+      "bytes": 1440,
+      "sha256": "46726abf4fb665328ac10704ee0c264c2ff8ae47c9912af13300f3ef7c7b90d0"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output3.dat",
+      "bytes": 192,
+      "sha256": "b8c040982fd5e1d10929476648e0e6bef8530a38f251a5e44f3b5f17facf267a"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output30.dat",
+      "bytes": 1536,
+      "sha256": "a07273198bec8f6ff25964efb6c7d06138dce0aee0d62a3c9e81dacca426a6d8"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output31.dat",
+      "bytes": 1536,
+      "sha256": "7199923e211f7cdb0b3adaa9f041f1f4078cf6510b1d6179d2d3580182ed7b15"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output32.dat",
+      "bytes": 1632,
+      "sha256": "6201ae9d177a3b07a76e35e44c27838ff870b764cbfd22540ddf1a7d3031ff9a"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output33.dat",
+      "bytes": 1632,
+      "sha256": "6152ac3a9446e159e039dfddca5f67e4d4fddb946910144d6bdfe7122a80426b"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output34.dat",
+      "bytes": 1728,
+      "sha256": "864487bcd82d56d07bdb49f21c34bf05c8cb205ba941c9cbfa7865e451491824"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output35.dat",
+      "bytes": 1728,
+      "sha256": "e5504d663f7b12f7d1ace80d9567f0d591db666cdc7bb550f9efbe45276a1876"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output36.dat",
+      "bytes": 1824,
+      "sha256": "5d5fc9526a2576d3ce4955a99ac4c8bd772a67e2eeba54f7dbe7c20d48737dd1"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output37.dat",
+      "bytes": 1824,
+      "sha256": "c3c4e5c634f3ef1d1a40467a6ec055f0779c2a46772f0035e55d0e91a02a19ff"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output38.dat",
+      "bytes": 1920,
+      "sha256": "bcaffd764f49a6374945e4a266683e5dcb174ea22df256624b2ba8ee399e7816"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output39.dat",
+      "bytes": 1920,
+      "sha256": "9002225fa46a10ac9f864b95a3ec628eaecc1517e69cef304ba58d3ceac052db"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output4.dat",
+      "bytes": 288,
+      "sha256": "4a36cf70f49f3e5ea0a9e400228ca11c21775118a97c69bae876929df15b4369"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output40.dat",
+      "bytes": 2016,
+      "sha256": "cfb07ad0e39f3b5adf169af2b617d33c911c149ab1951c54beda84e4ce04f00d"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output41.dat",
+      "bytes": 2016,
+      "sha256": "eea5b786db85b311c74b7d5e475a2c9dd1ccef2051527ae96e49447a3372f3ce"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output42.dat",
+      "bytes": 2112,
+      "sha256": "97b5b74dfd2fba180564b47f32f094df00bd1931f9aac5975c22bba8591d3017"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output43.dat",
+      "bytes": 2112,
+      "sha256": "790ac26252bea3288396f2b7aefc3edb467ae3b0fb7f5bed15ab8aa98c5325c8"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output44.dat",
+      "bytes": 2208,
+      "sha256": "05eb93bad126840440e37585f57944865d90781da09509a1ac2026cb606c953f"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output45.dat",
+      "bytes": 2208,
+      "sha256": "eb452dfb35315b68be73b563016e00aba5e033860410a0f2936f7f0a594f2707"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output46.dat",
+      "bytes": 2304,
+      "sha256": "f2fc543e39ad56eae23e00506f228907b60d3f518aec0e6f726fd74bdb4cd7a2"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output47.dat",
+      "bytes": 2304,
+      "sha256": "3cb18fef15a69c7b0a59c9140e6cfc701dbf0640b66ff7c3607fca8c6c8ad755"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output48.dat",
+      "bytes": 2496,
+      "sha256": "d6146dd604da3e60ede3f18155a6be6ea8471ee7dbf0f1bea49d50a170eafe70"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output49.dat",
+      "bytes": 2496,
+      "sha256": "2c30a0735e36ead94b3be54f6f081f4fcc473d1dadb45c582a24bf03e98d27c0"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output5.dat",
+      "bytes": 288,
+      "sha256": "a6a7e8ef15b6786fd1db1b615ccf258794b706cd6e065c50fd7c639279b9d1d8"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output50.dat",
+      "bytes": 2592,
+      "sha256": "9d5c32fb73f465c85cb7b521e4e08a04dc649c0fdf53ec320d4749fd710c73f0"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output51.dat",
+      "bytes": 2592,
+      "sha256": "cbe4730527120c01cf898dcf1c17de15e831db4bdcb1746904abc310a4f95d8f"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output52.dat",
+      "bytes": 2688,
+      "sha256": "26644736972913406736b338c7a494234ae2b245cee9a68bb4cef5608e705a9c"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output53.dat",
+      "bytes": 2688,
+      "sha256": "f46b000db4c9bd0197085c0073133a8eecc5096a20f752b6b4b83dedc51daa72"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output54.dat",
+      "bytes": 2880,
+      "sha256": "f192cefadb72d52d268b04d26efb8eb1bbcc57ab0067ad69c51eb0337c121e9f"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output55.dat",
+      "bytes": 2880,
+      "sha256": "2b27ba1474bdb520d752e8f91a55bacb7234330ec377dc4dc7230e2d3e14b632"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output56.dat",
+      "bytes": 3072,
+      "sha256": "9a56ec0ee08d67382f00ee52d7f7c1e0094442f4acd20f23f9f35a8f855524eb"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output57.dat",
+      "bytes": 3072,
+      "sha256": "bc97a0c279c5eb265e046b6bda45377be137b711c91118e1ea85e89b9a00af94"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output58.dat",
+      "bytes": 3168,
+      "sha256": "18b9c4a330826abfdd4c82e30a495fbd009f39804d9bd8cc8ecf8eae8e989d8f"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output59.dat",
+      "bytes": 3168,
+      "sha256": "394ff8521de7c9bc6e99f37ecfd76e2692e4da7af5bb3bfa4a46fed62d23f974"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output6.dat",
+      "bytes": 384,
+      "sha256": "1f05d9c68a4f50f083f258c71141ba765a835885911ef9c5644859baa6e0648e"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output60.dat",
+      "bytes": 3264,
+      "sha256": "b724c8a6318fc729bd8766482e02ab1c3efb864770e7896e053dfe9a7fe782ec"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output61.dat",
+      "bytes": 3264,
+      "sha256": "e70cfa19b3a851b2edfd0d84bcd07737092ea8df8e7087335902b13e6c2c02e5"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output62.dat",
+      "bytes": 3456,
+      "sha256": "26a0ef7accd741cdb583c8d2525cbfa9119e38e35f68bc82948fa41da237c65e"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output63.dat",
+      "bytes": 3456,
+      "sha256": "c46893421edcade2069c9b13bd3d97963cc3d11ccdf8f2a65f49b8783c8ec2b8"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output64.dat",
+      "bytes": 3648,
+      "sha256": "8d693f6f4f63840b3afbc758d418d6e1f655a39adab435931fbb3092fe35edfe"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output65.dat",
+      "bytes": 3648,
+      "sha256": "9c8f57924f50513fdb6de695dae94dfaf9a7e674f43533e06134967ae0aae132"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output66.dat",
+      "bytes": 3840,
+      "sha256": "d8ae356b42b28a7f1a562332ff8bc812dc6ffbd055ace81b82d1dc1c782e05d6"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output67.dat",
+      "bytes": 3840,
+      "sha256": "7b0b527503a8fb449613633b5763274a83e4640980db96a701e22e15481e680e"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output68.dat",
+      "bytes": 4032,
+      "sha256": "535b4dae7bf1c71c111a041e524682aaf00578432d06bf4acbe70212c3592b18"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output69.dat",
+      "bytes": 4032,
+      "sha256": "8fe7bfaa5583a98a2ad062fa8832d6ec748800088c550408e5a6bc179ea6b556"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output7.dat",
+      "bytes": 384,
+      "sha256": "00083279025b814042f61be193699027caa8f86e9d5d5d21c399ce5ecc541f82"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output70.dat",
+      "bytes": 4224,
+      "sha256": "221a84bb56bc7076dbc302bee534a9932c60f18da20187a0435d19b51420b40a"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output71.dat",
+      "bytes": 4224,
+      "sha256": "8832c81793e0397ddf74952c1f3d9d2235a3587afd0798e769e32e47d09ec1a6"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output72.dat",
+      "bytes": 4416,
+      "sha256": "5891695d87b0addfd6a4948324260dfb063df0de781c4be2ea4a5ad3899e9778"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output73.dat",
+      "bytes": 4416,
+      "sha256": "144031ee85473f343d219829d26b54175711dc1fb8c14c9a648fac99dfe28ecc"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output74.dat",
+      "bytes": 4608,
+      "sha256": "e844a721520cda0fdff440d4f425c30af47c4af38b37b4c307bbd2a67de56a96"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output75.dat",
+      "bytes": 4608,
+      "sha256": "b6a160d58d6f3a46925cdf795c19297b8eba30a390fc2cbdd4392b8dca8d704b"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output76.dat",
+      "bytes": 4992,
+      "sha256": "153df78e6bfaec6d79261728498fbaae99c8331a524daf3a9c1b907a241a9ded"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output77.dat",
+      "bytes": 4992,
+      "sha256": "263bf0a3c0f107fd49567df523e66ad10d72252a3401fe05889d077bcd37f331"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output78.dat",
+      "bytes": 5184,
+      "sha256": "a008e352ce1482b09e0bbbec58e60ca8b13183d8f482fb9d704fb7dc68973990"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output79.dat",
+      "bytes": 5184,
+      "sha256": "a09cbadc53870e3daa13517e8a8f2d773a21244c410cd6c57514845216a2dd26"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output8.dat",
+      "bytes": 480,
+      "sha256": "7db4cfe9aee7507997bf61b86d858910bfbd05a58d0dcc957b9c0fe2b7237958"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output80.dat",
+      "bytes": 5376,
+      "sha256": "72456b3044b7accbcb5bf82b6d70c65e8072ae530fb687ede4e21b83ef7f8a3f"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output81.dat",
+      "bytes": 5376,
+      "sha256": "e07009cf71050e3581c3eaec84fadce28acc4d3b7e8367fbb9c5b78c7ccbbf24"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output82.dat",
+      "bytes": 5760,
+      "sha256": "a08242578e427255d960912b463ffb1fffbda8c7362de93a9fb8af62abbaabe3"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output83.dat",
+      "bytes": 5760,
+      "sha256": "7fb9d506a17982aff8c9ed7928809b5338ae8a27502d14626daa858d00332fef"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output84.dat",
+      "bytes": 6144,
+      "sha256": "bb8cc2bc2d58f2c7d67bedd5e148019bab14ee0990b5e07754a3597a115a0bad"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output85.dat",
+      "bytes": 6144,
+      "sha256": "fb5313117b1c8d8343c0a7a8dffe54633fa29ad4b9de1555a07d7856444cb9b1"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output86.dat",
+      "bytes": 6336,
+      "sha256": "08645611dff0e4204dafab8fdf390d11720b6c68bd1468e9eff8d34dea2154e4"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output87.dat",
+      "bytes": 6336,
+      "sha256": "3c56cec8da513fba921964af4b424da29f7690b73c4299dd71cc2ba9fd7cdb38"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output88.dat",
+      "bytes": 6528,
+      "sha256": "56a031433d47aa7214420f85b921644a3edc2e795df838eaa7a93c3957be7dca"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output89.dat",
+      "bytes": 6528,
+      "sha256": "f6b25b49ea75ab07b06fce0b387e8affccb74773dd1201f82488d2ee11410a89"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output9.dat",
+      "bytes": 480,
+      "sha256": "ef313d33a5dff89d983511381d61a85ec8548a41b7bfa4503376997410c873af"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output90.dat",
+      "bytes": 6912,
+      "sha256": "817ee4ac29db18a462831b9b6e32ab86a78978313229b6dd533275c2eddf834f"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output91.dat",
+      "bytes": 6912,
+      "sha256": "75295b04946e42865de620a2d55a283f81913621b56a76c2b096602201f70ba0"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output92.dat",
+      "bytes": 7296,
+      "sha256": "a059f581f94634f6f5220bcd77104da1941d2500b646d8f5dc740d083d5e438b"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output93.dat",
+      "bytes": 7296,
+      "sha256": "5b81677671c5a64adcb1cd49462294ad859950f1790d7dc1e7da707021013c3e"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output94.dat",
+      "bytes": 7680,
+      "sha256": "7d27193c4dd127b7484882dd5866ee5d5e81b42cddb90ebc83f136cbbd4fa3c1"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output95.dat",
+      "bytes": 7680,
+      "sha256": "b7cbf322f4394f72cc90ee828f59308616f7c32748075984fd97e54edbfcfd46"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output96.dat",
+      "bytes": 8064,
+      "sha256": "b8dcb070992a707d4b7bbb2af74e623e30f6f1518f5c498d390de3a5bacd0e43"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output97.dat",
+      "bytes": 8064,
+      "sha256": "4854178b3dce85f912c1706a57630686a15cfd6837108691bf57f7bdd4b6ae37"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output98.dat",
+      "bytes": 8448,
+      "sha256": "974955a90d34ca2f97e8e1b4425f45c0a0af6e897e95f947a5c585800a66e3d1"
+    },
+    {
+      "file": "low_papr_sequence_generator_test_output99.dat",
+      "bytes": 8448,
+      "sha256": "09e19dee68fd06ac1e63735771e697509b4071001ce4170b92acdf07e8f203db"
+    }
+  ],
+  "source_archive": {
+    "file": "srsRAN_Project-release_25_10.zip",
+    "url": "https://github.com/srsran/srsRAN_Project/archive/refs/tags/release_25_10.zip",
+    "sha256": "621e4a3fe562208c11eb431a946737483cc95ebe2c75c795271f26d3a3818aba"
+  },
+  "test_data_header": {
+    "file": "low_papr_sequence_generator_test_data.h",
+    "source_member": "srsRAN_Project-release_25_10/tests/unittests/phy/upper/sequence_generators/low_papr_sequence_generator_test_data.h",
+    "bytes": 11482,
+    "sha256": "fd5a73f5af05bdb846270479c7aee81eb24886a95ef14bc36dd55b5503a6e062"
+  }
+}

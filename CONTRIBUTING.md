@@ -1,63 +1,17 @@
-# 贡献与协作指南（Contributing）
+# 贡献与评审
 
-欢迎各位模块负责人参与 **srsran-cupy** 的开发与联调！为保证 9 个模块能够顺畅接入 1 号统一入口，请按以下约定协作。
+首次由 1 号集中接入已交付的 4、7 号模块，适配已有 3 号 OFDM。各原作者核对公共入口、原测试覆盖和性能边界后接管维护。未交付模块按 [v0.7 目录和判据](docs/srsran-cupy项目结构与交付规范-v0.7.md) 自行接入。
 
----
+1. 在模块 Issue 写明范围、上下游和依赖。从最新公共 main 创建短期分支，如 `feat/group2-modulation`、`fix/group3-port-axis` 或 `test/group4-ofdm-grid`。首次使用 Git 见 [协作指南](docs/srsran-cupy-Git协作指南.md)。
+2. 一次 PR 解决一个可独立评审的任务。移动文件、接口适配、原测试、附加验证及文档可分次提交。性能优化单独评审。6 号 LDPC 待接入，后续独立 PR 使用规划的子包，父包导出与 7 号协商。公共后端、缓存、CI、框架和跨模块变更请 1 号与受影响人员一起复核。
+3. 从 [README](README.md) 准备 Python 3.10 环境。先在干净检出执行全仓 CPU 测试及框架，再在有设备时执行 GPU。保留原断言、参考、阈值、种子和覆盖，各端列明收集、执行、失败、跳过和待测项。无设备写待复测。验证公开包装函数和真实数组后端。
+4. 按 [模板](.github/PULL_REQUEST_TEMPLATE.md) 提供原版本、输入指纹、执行命令、依赖差异及结果，关联 `Refs #编号`。从任务分支向公共 main 提 PR。等待 Python 3.10 CPU 检查、至少一位有写权限的其他维护者批准并处理必要意见。3.8 仅为 OFDM 提示。维护者核对实际分支保护项。
+5. 合入后记录合入 SHA，作者跟进Orin GPU 回归与上下游联调，1 号安排 Orin 验收。未启用的任务标待测。不要把提交前自测沿用为合入后的结果。
 
-## 1. 开发环境准备
+## 开源合规与隐私
 
-### 仅 CPU（无 NVIDIA 显卡的开发机 / CI 验证）
+公开仓库只保存可复现的源码、必要数据和脱敏摘要。遵循[许可证](LICENSE)，保留版权和来源。
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install numpy==1.24.4 pyyaml==6.0.2
-```
-
-运行时强制使用 NumPy 后端：
-
-```bash
-SRSRAN_CUPY_BACKEND=numpy python3 tests/lower_phy/test_ofdm_vectors.py
-```
-
-### GPU 环境（本地 NVIDIA 显卡或 Jetson Orin NX）
-
-- **Jetson Orin NX**：直接复用板上已有虚拟环境，不要混装 CUDA 11 与 CUDA 12 的 CuPy 包。
-- **桌面 NVIDIA GPU**：按本地 CUDA 版本安装对应 `cupy-cuda11x==12.3.0` 或 `cupy-cuda12x==12.3.0`。
-
----
-
-## 2. 编码与接口底线（摘自 RFC 0001）
-
-1. **统一后端入口**：模块内一律 `from srsran_cupy.common.backend import xp, GPU, to_host`，不要直接写 `import cupy`。
-2. **自定义 CUDA Kernel 必须有 NumPy 回退**：使用 `cupy.RawKernel` / `ElementwiseKernel` 时，必须在 `not GPU` 分支提供等价的 NumPy 实现，确保 GitHub CPU CI 通过。
-3. **Python 3.8 语法兼容**：避免使用 `match/case`、`int | None`、`list[int]` 等 3.9+ 语法，统一使用 `typing.Optional`、`typing.List`。
-4. **设备驻留**：模块间传递和返回的数组一律保持在设备端（NumPy 后端下为 `ndarray`），热路径不得隐式拷回主机。
-5. **严禁伪造对齐**：对比 srsRAN 官方向量时，严禁通过事后拟合缩放因子或自动归一化让误差达标；必须另附至少一种独立数学参考或无噪声闭环单测。
-
----
-
-## 3. 分支、Issue 与 PR 流程
-
-1. **先认领对应模块 Issue**：在仓库 Issues 中找到自己负责的 `[Group N]` 分管任务，接口有分歧时优先在对应 Issue 或 `[RFC-0001]` 下讨论对齐。
-2. **拉取新分支开发**：
-   - 功能/模块接入：`feat/group<N>-<topic>`（例如 `feat/group4-dmrs`）
-   - 性能优化：`perf/<module>-<topic>`
-   - 文档/RFC：`docs/<topic>` 或 `rfc/<number>-<topic>`
-3. **本地自测通过后再提 PR**：
-   - 运行自己模块的官方向量测试与独立单测（CuPy 与 `SRSRAN_CUPY_BACKEND=numpy` 双后端）；
-   - 确保已有模块（如 3 号 OFDM）的回归测试仍然全绿。
-4. **提交 PR**：
-   - 按 PR 模板填写关联的 Issue 编号（如 `Refs #5` 或 `Closes #5`）；
-   - 等待 GitHub Actions **Layer 1 CPU CI** 全部变绿；
-   - 由 1 号模块负责人或相关上下游模块负责人 Review 后合并到 `main`。
-
----
-
-## 4. 开源合规与隐私提醒（必读）
-
-- 本仓库为 **Public 公开仓库**，采用 **GNU AGPL-3.0** 许可证（与上游 srsRAN Project 保持一致）。
-- **禁止提交以下内容**：
-  - 往届毕设代码、PPT 或其他未获得开源授权的第三方资料；
-  - 实验室机器内网地址、账号密码、SSH 私钥、个人 Token；
-  - 未经本人同意的同学真实姓名、学号或联系方式（文档与 Issue 中统一使用 GitHub 用户名或「N 号模块负责人」）。
+- 只提交已获公开分发授权的代码、参考资料、演示文稿及数据。来源或许可不清的材料请先留在本地核实。
+- 禁止提交内网地址、个人路径、账号凭据、密钥、访问令牌或未经本人同意的真实姓名、学号和联系方式。协作时使用 GitHub 用户名或模块编号。
+- 原始交付包、设备日志、内部验收记录和构建缓存不得入库。发到 Issue、PR 和 Actions 的日志、截图及附件也须先脱敏。原始交付和实机记录由 1 号单独归档。
