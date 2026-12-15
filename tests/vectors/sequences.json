@@ -1,0 +1,3518 @@
+{
+  "upstream": "srsRAN Project release_25_10",
+  "license": "AGPL-3.0-or-later (see LICENSE)",
+  "delivery": "0.2.0",
+  "description": "Original delivery paths; raw file bytes, including nested archives and manifests. See docs/modules/sequences.md",
+  "files": [
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_data.h",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_data.h",
+      "bytes": 4725,
+      "sha256": "7c7808d84b23c09986113b860b697263ab64e4bffaa1f5df612cc23c073b5d69"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output0.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output0.dat",
+      "bytes": 1728,
+      "sha256": "513ac814592280c508fcf6c7bbb4292b7098096422577b50993ea32a85022f72"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output1.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output1.dat",
+      "bytes": 1728,
+      "sha256": "d98f645eabc7cfd2b5e4497da8e257d42a397068c1c71306f273db6b7fcbbad6"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output10.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output10.dat",
+      "bytes": 1728,
+      "sha256": "5107bc77dd7ef1059a201e0536bbe1dc82817531f0f6396155a0f90186d5afd1"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output11.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output11.dat",
+      "bytes": 1728,
+      "sha256": "08547f8eda3e3931e1b42fd813ed74abdfe90647bd1193b4044d8456c6eee955"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output12.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output12.dat",
+      "bytes": 1728,
+      "sha256": "9b4334c0199d508cb2b80036e512245de37adf283230d30ea5a20fe6ce09a523"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output13.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output13.dat",
+      "bytes": 1728,
+      "sha256": "c06aefd321822342fdd806b463fc658390c12b935fcce127c2f4680e8cb684bb"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output14.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output14.dat",
+      "bytes": 1728,
+      "sha256": "bc3faba127090b41fe2b6688b696185ec044babf519f7fe729bbab268cb505b2"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output15.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output15.dat",
+      "bytes": 1728,
+      "sha256": "f30ea2f5b46bf480d3e8b7359c43f03444f9d3fec4edf44df637f50bc85eb3dd"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output16.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output16.dat",
+      "bytes": 1728,
+      "sha256": "a98b531b80292cd1044d5d3cf7371ac8d5c2c317179d67e6e6a91fc3eee41635"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output17.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output17.dat",
+      "bytes": 1728,
+      "sha256": "c16a141273ee936bd3d54b5794dbe3773a11462ab5a959cf60bd874afb796075"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output18.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output18.dat",
+      "bytes": 1728,
+      "sha256": "f1a034cbd65f0de8cfeaea4fbb38815ee57a772cb5fb176f8d763df1767328ea"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output19.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output19.dat",
+      "bytes": 1728,
+      "sha256": "579198920f6804015b6a25302713058b17759dd8ff1b8b50f70980546655c9db"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output2.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output2.dat",
+      "bytes": 1728,
+      "sha256": "1f0aae1a66b9d3a38b429ea3ea826cee84a446398529329dc888a00377a95e6b"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output20.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output20.dat",
+      "bytes": 1728,
+      "sha256": "1a70137f1ba24c88eba82247ed3235891bdaa5425a81d9adf1bd9640af74d3e3"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output21.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output21.dat",
+      "bytes": 1728,
+      "sha256": "c15223ca84d31c16a9208c1ba46fdb778244f1218265d770cdc38d6c1063a9bd"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output22.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output22.dat",
+      "bytes": 1728,
+      "sha256": "0a1421af60125fce0635e84d0f52d6f3cc74c9c33e4a91d6de297561bb1fbe7a"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output23.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output23.dat",
+      "bytes": 1728,
+      "sha256": "b15a62c4b35ec4b35e90c44bb5378840d30a48e4169332d30c4a2c945fd893cb"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output24.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output24.dat",
+      "bytes": 1728,
+      "sha256": "0b9f0ef9507a188935368ef0e0d57d5e832dbeeaad097e2d9ca3edd429ae1cbe"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output25.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output25.dat",
+      "bytes": 1728,
+      "sha256": "69f8c9ba69f32a46804fb0df8fe6d1fa237465a2ffcb11b824594a3177e17c39"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output26.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output26.dat",
+      "bytes": 1728,
+      "sha256": "0930a292dbba92bc85acd260fab76181583316991cee3435fb07c816aa9e4e2a"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output27.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output27.dat",
+      "bytes": 1728,
+      "sha256": "7c29a60179be983dd4181f36f3252d276a83c63bb9bcab4289ae72ff704209a4"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output28.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output28.dat",
+      "bytes": 1728,
+      "sha256": "8d73a786c261707148cc051f78ae31c5d67a85da9ad93c6854d7da94f6a4fe6e"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output29.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output29.dat",
+      "bytes": 1728,
+      "sha256": "8e36c6f70db0ce473308471cc0bfb893af511fa0b4d3865403a60bc2a9b19881"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output3.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output3.dat",
+      "bytes": 1728,
+      "sha256": "5afd2b3a79da457986aad80b64f687b7a228be3af3c46c0c8ccd47ef4a777c33"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output30.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output30.dat",
+      "bytes": 1728,
+      "sha256": "09ead18901d87986f8a118ec62604b487ce119b202b175595b5927526900e5ea"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output31.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output31.dat",
+      "bytes": 1728,
+      "sha256": "1106a6320387c0e33e87c278e6f08e26cad121b907eb8f75ebbc0d9aa8c9a98a"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output32.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output32.dat",
+      "bytes": 1728,
+      "sha256": "c916e8533779589ac03e5a24b0738323a3e28d28a6ddb38d1407d403ecb44d9b"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output33.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output33.dat",
+      "bytes": 1728,
+      "sha256": "8d098e6fa84e1db0bfab940109f477375318708db4765e9de2cbac0c59f4b1b9"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output34.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output34.dat",
+      "bytes": 1728,
+      "sha256": "f95210fdf4fd0d963684df01032452b226f55a04800c195e07f9d7bf00e67bd2"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output35.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output35.dat",
+      "bytes": 1728,
+      "sha256": "49c30b276ba67b7369fcf2deca21bb17de4897dc5b61d72bcf270edc52fa94e0"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output36.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output36.dat",
+      "bytes": 1728,
+      "sha256": "cc64d48e88657ea9944dbdfea187a5520f7ac71e3eef69686142276746bc02fb"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output37.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output37.dat",
+      "bytes": 1728,
+      "sha256": "346b15d9b2833fab894845bcebc358cba8812184d3b29bd6652d0e1600d84726"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output4.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output4.dat",
+      "bytes": 1728,
+      "sha256": "75d852799a2fcd30c60d1b5b3a607686a943f72b157eb0fb50b61a419c8e6f85"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output5.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output5.dat",
+      "bytes": 1728,
+      "sha256": "4935c22848bcb194154d3d0057681b1892826543afc1dc4adaa8fa5209259a32"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output6.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output6.dat",
+      "bytes": 1728,
+      "sha256": "155f1c710adf1bb76c96c34ae8dc89217fc6f9a5c82be8ffd201d71d62be58fc"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output7.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output7.dat",
+      "bytes": 1728,
+      "sha256": "72d0da0b4a0cd2a7e8dfd5d6200a338a0a60ad10d26bcde23d5fe42b07e2f0de"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output8.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output8.dat",
+      "bytes": 1728,
+      "sha256": "50f8a613a6873cdace0fa20de83ea71506a1ea287fe6198617ffaab841ddc651"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pbch_processor_test_output9.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pbch_processor_test_output9.dat",
+      "bytes": 1728,
+      "sha256": "6ad29851b4acfec3a71975720287a90dace93e08ce337412d47080a660c66e44"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_data.h",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_data.h",
+      "bytes": 45309,
+      "sha256": "647fa51f416f4aafb8d2e8572cbc9203ac63e79fef35049356ed042707bc8b23"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output0.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output0.dat",
+      "bytes": 6480,
+      "sha256": "d7738a0f911bbe9b542ae78e45cceeb26e5db52d17dc9b360e522ab8b476f477"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output1.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output1.dat",
+      "bytes": 6480,
+      "sha256": "ce38ffa8fb5fbf91ee2be1d689da5911b3e28138cf01039abe570920e68df6e8"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output10.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output10.dat",
+      "bytes": 8208,
+      "sha256": "43f332b6a8a4283adde239b3e4244e5ec82cfa0d159cb178dee74cb33e969c2c"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output11.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output11.dat",
+      "bytes": 8208,
+      "sha256": "066965e2762c13c07adb29d0bb0fdd2199c09e53750a5d394b34bfa177bbc210"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output12.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output12.dat",
+      "bytes": 8208,
+      "sha256": "8cb5eb2d1192680a78daa8a6bc907681123ccd2144e6aa1fefaf7a9da29d9511"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output13.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output13.dat",
+      "bytes": 8208,
+      "sha256": "22e9687a2391ba0bfd020d8fe6da83d7321ef5a425246ece1117a3633b579763"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output14.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output14.dat",
+      "bytes": 8208,
+      "sha256": "a00518a8fa6ecc70499e3611c8b66155c3c4e5b82c1e1400e829ce369c4832d1"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output15.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output15.dat",
+      "bytes": 8208,
+      "sha256": "ddb745d69ffd1a25ab12487eefa981e9e9e1c4e4f23fe3ebe3dff9d2599463c5"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output16.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output16.dat",
+      "bytes": 8208,
+      "sha256": "d1ccd3ee5420e68b420d8f680b1fdf1ab09d1991545badd26a3651017534b4c3"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output17.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output17.dat",
+      "bytes": 8208,
+      "sha256": "91ac973ca40ab4abaea76476fc5c0f40936ff43c2d4571b90e438bba09edc6a2"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output18.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output18.dat",
+      "bytes": 8208,
+      "sha256": "0f64bb1023223f257f00dd2a32aa6ba4af00b893a71e0cca6cff83fb17882779"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output19.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output19.dat",
+      "bytes": 8208,
+      "sha256": "e3e8401e2159aab137fe2324243194db9c644502cd0a37e51177ef93a9d368b6"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output2.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output2.dat",
+      "bytes": 6480,
+      "sha256": "4a4a916e6bd4cf5590a0463796e65e0cd9c061c98814696a65c961f7d57150a7"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output20.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output20.dat",
+      "bytes": 8208,
+      "sha256": "bbcc5858825917730ba935e7ec21bf91680b25454f556de0ba3f291897c6c31c"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output21.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output21.dat",
+      "bytes": 8208,
+      "sha256": "bff891ece993efe29eff0536b40ea6aaffe03152e9e01bcd051b66277772842a"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output22.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output22.dat",
+      "bytes": 8208,
+      "sha256": "5d509a150659bdc5a0197a0797ff035f1a7ae1bbb72f449ec284fc50c96f1ad4"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output23.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output23.dat",
+      "bytes": 8208,
+      "sha256": "cc28b98b01363d0480357dd312c4eba4e7eb6857b5272608f6c7524817c352a6"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output24.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output24.dat",
+      "bytes": 8208,
+      "sha256": "fb57f35e2d5c6110b869f78a58cf8ecb0a1c90e2d39b0dc58d3a1402dc0759ad"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output25.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output25.dat",
+      "bytes": 8208,
+      "sha256": "3b25621eff3c98624ca9cde3cd7d94cfc872ebd4c44b40a6c50ab2138d21a3b2"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output26.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output26.dat",
+      "bytes": 8208,
+      "sha256": "64ae2e33b82368e350fd8eb2ad6f7bcf327b8528655228d277ed94722970b2eb"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output27.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output27.dat",
+      "bytes": 8208,
+      "sha256": "b4b6cb69eb4143a0b07c5ba220d424faf6370032acfbdaaa8747103851b816a5"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output28.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output28.dat",
+      "bytes": 8208,
+      "sha256": "46b190a80dbd7d1c69b8c54c8b638c46ef8ead504b11aed6f52e8d921f22a7bb"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output29.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output29.dat",
+      "bytes": 8208,
+      "sha256": "72ccdd9c41fd6e1723b1a25e0a750ac8125d1f342d0e6b0dfa8b02a81f00d91c"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output3.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output3.dat",
+      "bytes": 6480,
+      "sha256": "dba0b3a13eece14b1efddf212b267fe4dad072ab8bc227c819b4e7e21cba1fe9"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output30.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output30.dat",
+      "bytes": 6480,
+      "sha256": "1481eb1c1e9479bba9553fd5b4b2503f652a8635c7308e2fd7f6d7b4fa585bed"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output31.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output31.dat",
+      "bytes": 6480,
+      "sha256": "5eb8428518a7bc51a2858f7e2d4699cdf0241aba00a8fb3e95dad2ad0f2ae3a2"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output32.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output32.dat",
+      "bytes": 6480,
+      "sha256": "ddc8eacb318679a0df60bdccd491ebe941a4e0ceeeefeeb8faa263190ccceae1"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output33.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output33.dat",
+      "bytes": 6480,
+      "sha256": "a75fe961103b4967d615036c31971ef19ffe216455412d26784e1fb3853897ea"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output34.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output34.dat",
+      "bytes": 6480,
+      "sha256": "1d89526a2137a86ad584d5a9ead0886fa49c7a2bb40c07395ecf6c180494f932"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output35.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output35.dat",
+      "bytes": 6480,
+      "sha256": "1aafd8530b567da9f055d64496b5e2734c57eb39c0225d0b38dc1e533fa44ef5"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output36.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output36.dat",
+      "bytes": 6480,
+      "sha256": "4ff6af85cb17a799f05de7cea990788c7fd05e515db38e0fe4cfc992f70450ef"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output37.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output37.dat",
+      "bytes": 6480,
+      "sha256": "6f11778cbc19dac063a2b84a695095fe6aebacfb031982b5aa8aa16d74ba4925"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output38.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output38.dat",
+      "bytes": 6480,
+      "sha256": "3fe8628c27d0e47000259a001586ff419ef77b06d4c0ce1ebf70aea9ddb871e4"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output39.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output39.dat",
+      "bytes": 6480,
+      "sha256": "027088e94222eb73c004f51bae2a4f0c1c8775b7166d669aaa7f3d8e37a2da9c"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output4.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output4.dat",
+      "bytes": 6480,
+      "sha256": "5399e50dcc3e84ca005a75dd3b30a8380190dc46e3f1f7334e445abdb87c237d"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output40.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output40.dat",
+      "bytes": 8208,
+      "sha256": "a9208829d454cf535aaadb97a983286c0d683c2803a3b84d6b2277637cb88ff5"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output41.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output41.dat",
+      "bytes": 8208,
+      "sha256": "379802935b00c1acf3c71eeae7f646229f3f7f19ca946ef67959938503565209"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output42.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output42.dat",
+      "bytes": 8208,
+      "sha256": "b211f3fa5edfb5097d7d6871edcdf0bf0b6f3ec7174322b17bb8a09c279b1bd2"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output43.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output43.dat",
+      "bytes": 8208,
+      "sha256": "8198beb5f58edd895a576cbe3943d7d3afeef11cdeb7fde1051e01edb910a8ba"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output44.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output44.dat",
+      "bytes": 8208,
+      "sha256": "92bfea7123f30c5857dba64db35eed8db6fc4e6269da963dd74c92dcea007852"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output45.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output45.dat",
+      "bytes": 8208,
+      "sha256": "88b4a1cd0b0f0155c3e3126e36bf7e31f26efe1583efdf4bcb4fd6d9ede040db"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output46.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output46.dat",
+      "bytes": 8208,
+      "sha256": "d2e1a4bf8cb4da6b898b38bc9a31b10e2f43db9437115f876cea6148c08e9e9f"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output47.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output47.dat",
+      "bytes": 8208,
+      "sha256": "533ea8dae00601da20b1e4d99530be6c014db4d53a16e943b824edff3ae54eda"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output48.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output48.dat",
+      "bytes": 8208,
+      "sha256": "d432c34e4ca6b8f831e6c85df10ac6b0981a5613d5f783e0af33fcefa579dca1"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output49.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output49.dat",
+      "bytes": 8208,
+      "sha256": "9f7bf063d058ec02bfdc82e6030865ec80706ba6ee264b62f702b9086673727d"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output5.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output5.dat",
+      "bytes": 6480,
+      "sha256": "a6111262c12069b1bac0aa4c0e62d63244cc3192e2ddcee77b4d56dc02fc859c"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output50.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output50.dat",
+      "bytes": 8208,
+      "sha256": "edaaa101fa118974e24fe9e324b406fe23f9f89816425c74a4d35a0294920283"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output51.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output51.dat",
+      "bytes": 8208,
+      "sha256": "09fcf89138b3800b6fcfdaf382b84b1490a1667631dce8f2b2cda8b351bd0462"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output52.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output52.dat",
+      "bytes": 8208,
+      "sha256": "08efe1d0fd69815d7110a43944043eead48836d19c68bb5bf41e29c694563f99"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output53.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output53.dat",
+      "bytes": 8208,
+      "sha256": "7e115af0b995d28704374be2f8db5e7e6806426fa1b4d1c0c4ccb70185f577d0"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output54.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output54.dat",
+      "bytes": 8208,
+      "sha256": "bf67d2c4dd973779c1bdc1556f452f5997a6c203166e0d7fcbff18ba49b76673"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output55.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output55.dat",
+      "bytes": 8208,
+      "sha256": "8d1c8696045ac5188664a3a2130a97e614aed1bc501e8b0506f57b90e0d42e1b"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output56.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output56.dat",
+      "bytes": 8208,
+      "sha256": "ed84efffd34fac6f2757d294a3e13a0470ad76c7f9503030e550bc630f9664ef"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output57.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output57.dat",
+      "bytes": 8208,
+      "sha256": "7c4047e21f460ca9659e207225aac98ec98a3482dee8ce096d60c3ab0385019b"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output58.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output58.dat",
+      "bytes": 8208,
+      "sha256": "a99b2a2ed2af43114cdf9ffd6991089da0d8618bb5cfcfb121981487faa2f897"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output59.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output59.dat",
+      "bytes": 8208,
+      "sha256": "f47c4d2e339f3f91a3b1171aeca0766ea54f7624aeb703a78273d5fb8ed5c41c"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output6.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output6.dat",
+      "bytes": 6480,
+      "sha256": "c602b3f17f366589f29fd6012923f23943100b1d3019c7ef83c517d00538a52d"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output7.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output7.dat",
+      "bytes": 6480,
+      "sha256": "f840df6538cce1c1472cde8ee32442ab69d54cdfc06480480ff60515b8f5c70a"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output8.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output8.dat",
+      "bytes": 6480,
+      "sha256": "cbeb793f33627251c52fded807ed73fd60da6958fae0d078ba18cbb53eac431c"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdcch_processor_test_output9.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdcch_processor_test_output9.dat",
+      "bytes": 6480,
+      "sha256": "7779810e7a4adcf09d87e4e07f08cda0ada64c3bcb1ca049dd5099a8c383b60f"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_data.h",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_data.h",
+      "bytes": 160979,
+      "sha256": "b5c927ffa68beba54111cb28f6211d9207b6cfd74d087da98d6b059893d8c7c7"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output0.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output0.dat",
+      "bytes": 15120,
+      "sha256": "44cc751ac978514e4bb403e35b5bcb04c7bb493e11106c8a25cecc0bc0d583ef"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output1.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output1.dat",
+      "bytes": 5472,
+      "sha256": "4878cd5af6f9de8937035213f7c512c5f322a2987081950102755a265eebbba3"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output10.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output10.dat",
+      "bytes": 28512,
+      "sha256": "9639f330347fb11d94bb4c9777fd0e79fcd91187508e9eda8b83f5d80a4e7bed"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output100.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output100.dat",
+      "bytes": 32832,
+      "sha256": "21a8e4f3373e20924094c0146657d6c0ec433ea89d7adad484990b332bcdcdf9"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output101.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output101.dat",
+      "bytes": 8736,
+      "sha256": "5fa746c23d00df971ec6c43a858c52f57cae2a18e7da14544c28721fe7b12c01"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output102.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output102.dat",
+      "bytes": 59904,
+      "sha256": "d0705015474ef569fb75ae371e8b7c8ad38fa6117b542ec15c9cab4ce01a9b92"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output103.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output103.dat",
+      "bytes": 33792,
+      "sha256": "bf79ebfe959346c941dfcef89040807b9d5ec442a4882b9009a798f9d162b469"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output104.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output104.dat",
+      "bytes": 21816,
+      "sha256": "3e6448a7bb4ebe7cff3c649113b9a704e2e1345f79b5a7b3ea02e89708069810"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output105.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output105.dat",
+      "bytes": 2592,
+      "sha256": "d737bcf0fd40f6d00c0810e1b81e4aff2c5901f93657f38151f45a71d47b75a1"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output106.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output106.dat",
+      "bytes": 38016,
+      "sha256": "45ac3ddc4418346b58f49ea553701a471e14ba1e44f5e9eb7810bf1dd452e931"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output107.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output107.dat",
+      "bytes": 25536,
+      "sha256": "fdba8929d19f98f11a756e51cca281bae6c026616d4af0f1327d9c626268d673"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output108.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output108.dat",
+      "bytes": 8352,
+      "sha256": "41a2d6d88d599897caa61cf6729feb274dccb5a203536d8c0f001f280a293ac8"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output109.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output109.dat",
+      "bytes": 5328,
+      "sha256": "d612c9666334ed6b95a0ea46967c8ab5e56bee866b6589b00fd5926e23884908"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output11.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output11.dat",
+      "bytes": 22656,
+      "sha256": "46f247af61d6279f3365ea8cb0dc263f0b604930dd37a2437403dc18191b6378"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output110.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output110.dat",
+      "bytes": 27216,
+      "sha256": "fed53bd7ffbf3b92af2b94e0d8a7183f9b6d4b19a17ceb0ac83af8b6da0f6584"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output111.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output111.dat",
+      "bytes": 13728,
+      "sha256": "a28b40ed0c145248d25ff74abf25db36f5efb88a45cef1e176950768f46bce30"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output112.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output112.dat",
+      "bytes": 10944,
+      "sha256": "0f6c13f9c9d93f815e4b44a6bb34f721b6f763fbb768ae9ab429c062bc67c96a"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output113.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output113.dat",
+      "bytes": 21792,
+      "sha256": "e8dda32e65aedfdc0782cb3b13140aa7183ea89610744376ecb7b6945b439b15"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output114.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output114.dat",
+      "bytes": 64800,
+      "sha256": "ed3965b112a55f049667b1f6c2d33628b349c96b3355e60c9a6d5fb2c0a6387c"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output115.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output115.dat",
+      "bytes": 36672,
+      "sha256": "ba6590f2f667063f0ef9d1f3cdcb7dc248fa66b145cbb38b9e7af6891145544b"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output116.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output116.dat",
+      "bytes": 27432,
+      "sha256": "2757698ae74d9e7407c41e8b74bb39b92432a6ef2627a80b057430d89d94ecca"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output117.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output117.dat",
+      "bytes": 10512,
+      "sha256": "14b62c7ff595658f3584307ebf8536fc50e893893f3818a2f03a5abf0d1b35ca"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output118.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output118.dat",
+      "bytes": 34560,
+      "sha256": "a2388394e7a0629b6db6a252913f3ff0e86d5ef94237af9e73d4b329653a441f"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output119.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output119.dat",
+      "bytes": 34368,
+      "sha256": "4a90c4fbcda54cac7ac38f280bb018374aea108f953aaf8024d5ea36651ab04a"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output12.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output12.dat",
+      "bytes": 13032,
+      "sha256": "f4f1c0465f520f6f9821c82d44ee7cf04207951a760ec767bd6e68f5780cf05d"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output120.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output120.dat",
+      "bytes": 11520,
+      "sha256": "c13de454eb4384e0b29186d5f20a03ab330b7f5e2e9d67b9a9d1eee534fb6dd2"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output121.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output121.dat",
+      "bytes": 8640,
+      "sha256": "25279e9603f47f78310853e3756fb8859124abeab2b58f51f819743bea7bf9b8"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output122.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output122.dat",
+      "bytes": 67680,
+      "sha256": "b92aa125543b0276cd5f5846b31856955221f44fc3807a1fc9f6f6d41e0a36f7"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output123.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output123.dat",
+      "bytes": 24192,
+      "sha256": "fa4bd60e5d8a20459b310a86eb1e6650ef19f78d279f40317b928295180b5afc"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output124.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output124.dat",
+      "bytes": 31104,
+      "sha256": "590020fccea0a0a3e24ee9259cab5b42f049a5202b86e81bc7eb802a74170225"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output125.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output125.dat",
+      "bytes": 32448,
+      "sha256": "52e6d5b8b24decd6b45798e6d060eb68c9ae953ca170c17121f60d02e2704ab0"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output126.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output126.dat",
+      "bytes": 96768,
+      "sha256": "b2860abe8298e4e43c55b235a85c01d9b2326c2657ddaa8f17eb4c092d822889"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output127.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output127.dat",
+      "bytes": 43392,
+      "sha256": "a8a5b9cb97793216e34327b8b9d0c1fe7798b5d15ce3c91f6f6ee8027107137f"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output128.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output128.dat",
+      "bytes": 54864,
+      "sha256": "e1718b91d5563984fd3a9b1ac3d3d168c55b5a95ebd2bc1b32bdeba0e4057290"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output129.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output129.dat",
+      "bytes": 13824,
+      "sha256": "5bce90ac07549ca496ed3f236cd07d2ce8eb7d2f8eeef6dd71083b10c1a1dd82"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output13.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output13.dat",
+      "bytes": 5520,
+      "sha256": "67b48a3be987a9e5a71675a27ba753a28eeeb680376c3b0e6684b158e25a8375"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output130.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output130.dat",
+      "bytes": 66240,
+      "sha256": "a12a5f315d02e10561d68fdeeadb2a452741c0fc2ddfef902df49ea3b8b15547"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output131.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output131.dat",
+      "bytes": 6144,
+      "sha256": "b76429ad447a0fb4ba4d2710f3b552a861528d197d5c00de3498e943c432e2a2"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output132.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output132.dat",
+      "bytes": 30240,
+      "sha256": "804a19e7c4a2595b212feba79780847f27d7e40de3763a67b8c1336408f58f3a"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output133.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output133.dat",
+      "bytes": 17376,
+      "sha256": "f9ce38913d0d6c6923b4bf2634f52e244258cdf6c2323fc9aadcb8b6a0163992"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output134.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output134.dat",
+      "bytes": 40320,
+      "sha256": "c15be222fac71e6e8e16fd4fc7aec4f43e739f66912864360bd35193f2bfa463"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output135.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output135.dat",
+      "bytes": 36864,
+      "sha256": "aa54b928261f9e5fbfbaeb764269a7019963db14e1cf3492bc5be50ef005cf2f"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output136.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output136.dat",
+      "bytes": 45504,
+      "sha256": "72826855209ad5fc5897b5fe93bf91394b2ff7490135d120e03b2a599609c9a3"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output137.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output137.dat",
+      "bytes": 2688,
+      "sha256": "9bcb53a5d7246ff85d5c7f97b2bb928fc23bc493a5e8112be4f5bdc63ea3c7b7"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output138.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output138.dat",
+      "bytes": 74880,
+      "sha256": "c45bab62dac972e857b6149a7384088f0e0f9b1995db931c6f41fbfe2bbf3166"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output139.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output139.dat",
+      "bytes": 83712,
+      "sha256": "97e3e58e1de689f05a9c2ede6e6d255f80b54ba1b626a91a0939a90b383000cc"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output14.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output14.dat",
+      "bytes": 16416,
+      "sha256": "3426af1e09ac75bece9f340fcf19153edcf0e6cdc9a35c99ed8616f21db69fb8"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output140.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output140.dat",
+      "bytes": 36720,
+      "sha256": "fac8bb74c4cd6818f4e165f17122f7add3ec32313fe51cbd1e8173a2527cd91e"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output141.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output141.dat",
+      "bytes": 21600,
+      "sha256": "8cb0718287b1d0f04e07570beb82a44dddb51a7bb814a94de31d5f4e61ff02f5"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output142.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output142.dat",
+      "bytes": 103104,
+      "sha256": "c6ead8925119999c05e331be268471045336db95b265f1da930848c8e16000cf"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output143.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output143.dat",
+      "bytes": 57600,
+      "sha256": "df1b95529cdfc5d60c3081f906aedf017815ed9157aa764d50ad0ecae8db8dd1"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output144.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output144.dat",
+      "bytes": 16848,
+      "sha256": "ae927fb4ba829e68282d7f588a16a463a0b281e555668387bbb9b693d9b40789"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output145.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output145.dat",
+      "bytes": 24624,
+      "sha256": "2b92270d7a59cdd0276ed53d333d667b7a0785801ade5824bf8bcc4a96ca5951"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output146.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output146.dat",
+      "bytes": 37584,
+      "sha256": "6dbf3e4dcbae84f9526edb23abd85a56ba00c05a53889dd1348e0c69c2c7cf70"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output147.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output147.dat",
+      "bytes": 12096,
+      "sha256": "e19ea23ef9f18bcef234ca74405fe740657d9a597732ebf582da4bcdb3b70384"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output148.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output148.dat",
+      "bytes": 45792,
+      "sha256": "55695809f117b55232d1e849e7c1957cd09249e2fc92cbdfaa9a4296e5ea032b"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output149.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output149.dat",
+      "bytes": 43488,
+      "sha256": "7ae2e99bf53c122466b888100fbc05e468521c7ee7163c16dd4f3ef9761d9923"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output15.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output15.dat",
+      "bytes": 7488,
+      "sha256": "3f6a3e0ebd67a1eaca2ce3bcc60b1fdafba5eeaf8f40434445deeef26068883c"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output150.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output150.dat",
+      "bytes": 183168,
+      "sha256": "9a66fe7aeda494cc628293c7e9432e406e7d1b07ac2737b83a7846b1af10a52d"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output151.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output151.dat",
+      "bytes": 140544,
+      "sha256": "d00ee99301ea6e1abc284168187be41017099e5aad55a88e7234f29100f11aa3"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output152.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output152.dat",
+      "bytes": 67392,
+      "sha256": "22f6c08b7c6de62dd317684e2397500ed759bedddd4cde993951bb8822cd737b"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output153.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output153.dat",
+      "bytes": 79488,
+      "sha256": "07bd5c82e147bd08f8b6a3e816e7c8a1799e646c2c21de680ec5c4527557e3f2"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output154.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output154.dat",
+      "bytes": 91584,
+      "sha256": "d67c718a153dbfea0a20fab0b1546c3ac7b68e16942e00bc755c7dd696076347"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output155.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output155.dat",
+      "bytes": 108288,
+      "sha256": "aeadffe89fcd8e729adb0161bc3a0f0c9aeeb716a281045ac54432f0a4a4d251"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output156.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output156.dat",
+      "bytes": 42120,
+      "sha256": "23c1d95462719468c1895b0e4357c034fb1e420921a5a1894c5b429191794326"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output157.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output157.dat",
+      "bytes": 19728,
+      "sha256": "069ef69bb92921996d7a4c2b57a1331ede5a807dfc564ed4327ac4098bb516ca"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output158.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output158.dat",
+      "bytes": 94176,
+      "sha256": "07a506fb22f74ac11f1ee509772d0b801326cd4e2d645583ad85a383506dd01d"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output159.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output159.dat",
+      "bytes": 28800,
+      "sha256": "291707d12e2c163ae0af238dcc5c3f2b9bc5ec812518d45f7ecad1d6e4ef1bc8"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output16.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output16.dat",
+      "bytes": 31824,
+      "sha256": "3b78e039660d753a03b1ecc5023b7c49424b975e67cd71884441c64ad8eef7d9"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output160.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output160.dat",
+      "bytes": 34560,
+      "sha256": "121807aa9b5274731db313bb8c5c08a182f632a41ec21087129b0d37c0ce3b9e"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output161.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output161.dat",
+      "bytes": 9504,
+      "sha256": "53a5aa1b799eada02fef980518330a3b212dd06db97787efe50d61ef585731ba"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output162.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output162.dat",
+      "bytes": 171072,
+      "sha256": "0053b5dfd74c9d9b58d3c5966d0a97f4ba337fb3c9b3be6e88eb3bdcdc6b77b7"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output163.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output163.dat",
+      "bytes": 77760,
+      "sha256": "fda741ab81a3e94fe1e996539bdd1d07bbff703f2b156df33a79fe6094a537c6"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output164.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output164.dat",
+      "bytes": 86832,
+      "sha256": "9d624a1b0ddcb739b50eaab79d163eff8719a61b6bbe787ffcb44d551ca98322"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output165.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output165.dat",
+      "bytes": 93312,
+      "sha256": "f3dbbdc7aed511083634796f470227fc693033a8a63008f770cd02d25504c247"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output166.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output166.dat",
+      "bytes": 21600,
+      "sha256": "77481943b28b2f69bb0c1715099c9bce620085bf2025ae7041872374805cf3fb"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output167.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output167.dat",
+      "bytes": 67392,
+      "sha256": "9e33672e3e12f5efc4be1b9d70388cea7a8018541c79306c0dbdb77dd4fb78a0"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output168.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output168.dat",
+      "bytes": 43776,
+      "sha256": "8185ea064d2434b545c4d836b0366f33136d0b050e0e0c00a4a40fed4a55be38"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output169.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output169.dat",
+      "bytes": 14208,
+      "sha256": "afeb348de12d3a0d13ff78e56ef5a63c4e8ad6446d3c651cfd1275945435453e"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output17.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output17.dat",
+      "bytes": 12576,
+      "sha256": "7025c6b93c61f890bbefa932ce94f3b5de6cfe2720bb445abed6d49b4fba386a"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output170.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output170.dat",
+      "bytes": 25920,
+      "sha256": "7f302fe6637146968a4b24ed644ed6f74663a05caa16d40f97ad164bc6b80072"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output171.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output171.dat",
+      "bytes": 47232,
+      "sha256": "8ea54991ae7e031a623d400e567351ffffe3a3a7d4653a701d91ee3dc3f53f45"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output172.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output172.dat",
+      "bytes": 100224,
+      "sha256": "1a86505ade19c0d70b1916fdcfa012f5a251d82b03c08326bf55bcd3ce7f54ab"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output173.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output173.dat",
+      "bytes": 33024,
+      "sha256": "2746321536c5e908dac7300b7c1d1ed32e967eb6fdd9a2f8140102b5a23e1662"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output174.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output174.dat",
+      "bytes": 230400,
+      "sha256": "55f1f0dea656c79eaca8bc9fa44391d14bae993a7aa84cecf6f35fc05f3306b6"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output175.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output175.dat",
+      "bytes": 105216,
+      "sha256": "dc13078a1f343466fbee2e488f2dfa9679503cb3842f856f70896e178afb4dd2"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output176.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output176.dat",
+      "bytes": 120960,
+      "sha256": "ff8831d7c00cc71ca82e4d616e9dc951f54d76ebffb27d897ef4a17ad15c0b14"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output177.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output177.dat",
+      "bytes": 36288,
+      "sha256": "5d50f20d60785df0e87446c7d737e1486ceebd670121951704972bd517df83c9"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output178.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output178.dat",
+      "bytes": 110592,
+      "sha256": "adf664a552a391dccd2325d05096f91efafd055d102150c74798809958270101"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output179.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output179.dat",
+      "bytes": 97536,
+      "sha256": "b4be424c207b21d82a54c752249554e570608a2c2028316afa4c37a4b3b8921c"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output18.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output18.dat",
+      "bytes": 55584,
+      "sha256": "6f9f8f31aee5201f808c314a5cefdce90531bf49958c979ac75bac6ea997aa0b"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output180.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output180.dat",
+      "bytes": 36864,
+      "sha256": "10112c1e85af0cad0a72fa733d4d39ff1d4a06ea0a4baa7717152ad0b209c4c1"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output181.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output181.dat",
+      "bytes": 17472,
+      "sha256": "9293e1c53abd94908ea67d3056cecaf116900e4356d90af9f855d8bca8b24cf9"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output182.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output182.dat",
+      "bytes": 129600,
+      "sha256": "8e7494e168231ee55c65b88b5e4011600da09585017dfeb379a377f684cacc13"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output183.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output183.dat",
+      "bytes": 78336,
+      "sha256": "fad0548ac23d792847e942946a3f35e90310e79fe1124a44dea9cb685721ca2b"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output184.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output184.dat",
+      "bytes": 36288,
+      "sha256": "e348463b0a3e1285bebf4ca86330cd074878071d8c1d5a48677ffb43eaa87b81"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output185.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output185.dat",
+      "bytes": 61440,
+      "sha256": "020e971c97597c5be2bedd8135ce0ed73b38538e1b28e97db903ff2e2f8a1a37"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output186.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output186.dat",
+      "bytes": 32256,
+      "sha256": "28fcdcef053eeaf9a783a173a30f721527eee6bf084eed311ee5e6ca9cf85510"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output187.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output187.dat",
+      "bytes": 60672,
+      "sha256": "590234392ccc345eac312df51e47857cd12a338bf5db12a289d8c6ecaa2c44f0"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output188.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output188.dat",
+      "bytes": 104544,
+      "sha256": "96e835c34a59cd895ea4b7d283c95c2541b1cc89afba0ca32929219e6b9afc5b"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output189.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output189.dat",
+      "bytes": 129024,
+      "sha256": "1b11dbe5d339125ff596073bf1787d1d9638baf12b0e3c095d4b0141dab3c0ef"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output19.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output19.dat",
+      "bytes": 48000,
+      "sha256": "9e0085a9c63062432719280fbd7b258dec06a85339af0d6ce958e38e55e48f27"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output190.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output190.dat",
+      "bytes": 147456,
+      "sha256": "920f42af00c08ee206b46b7a61e4ebfdc22b7e96f6600dde20469156ed1ee430"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output191.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output191.dat",
+      "bytes": 133632,
+      "sha256": "480720b1036fa9f6f0da10015509b3805cea8886823b8295baab3cf248a3ed1c"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output2.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output2.dat",
+      "bytes": 32544,
+      "sha256": "f1b77c7ab9f5eb793cd0eadd71b079cbd99b100de9780c75dda09f5fe93e4cfe"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output20.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output20.dat",
+      "bytes": 39528,
+      "sha256": "5eff37162d3c4a05cf31a65d0d996ce4aee7fe512ccdd986430f7b812284be85"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output21.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output21.dat",
+      "bytes": 20592,
+      "sha256": "7214345c89f378a7784aa086f8863b4ab6dd5f41878fd349365b513096c0adf2"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output22.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output22.dat",
+      "bytes": 54720,
+      "sha256": "5094e7d28ceacfcb04a307fd83ceeacb0367ebbbb5ff36398974b671c0c61d0f"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output23.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output23.dat",
+      "bytes": 24960,
+      "sha256": "27af7b6e944b97455dc1ecaf2e08eb6d00ef82404f63ece1bf6d33b9b9407e05"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output24.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output24.dat",
+      "bytes": 13104,
+      "sha256": "a1c68fd8acf811d2bb4c5cc9f9b7a3b8654ca37f4c99897062f8b23e18a43919"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output25.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output25.dat",
+      "bytes": 10656,
+      "sha256": "9a6bfe717f0dad18d51e1888cbcf2c0e5ff244515e35255e8aa2b136de5d8cb7"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output26.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output26.dat",
+      "bytes": 49536,
+      "sha256": "b5ac5b965d62877b7ac142eaf39cba0a63a8cf57239bb52976536dc931abc265"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output27.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output27.dat",
+      "bytes": 23808,
+      "sha256": "12d86dfbed97b0a3e4458182d202d3b0cc0c5a1a6e1e7f5c5725236c9de3a573"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output28.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output28.dat",
+      "bytes": 63072,
+      "sha256": "418eaa382ec9bf22d0822211cf2a72681f87ac406f7fbbfb5b473cba407fa670"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output29.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output29.dat",
+      "bytes": 35328,
+      "sha256": "5f78b3c96043284bd2e0bfc871dca98dcd97f9c12903929afa724cf84fcd0e7a"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output3.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output3.dat",
+      "bytes": 20448,
+      "sha256": "870cd0384af2e60f403875fbbcb2d7af2c51bb5be2081baea4fb254b75812206"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output30.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output30.dat",
+      "bytes": 112320,
+      "sha256": "f5755ab1b4b7f332f4e680361500fdb56a9e54f3d2697b09548c4a7fb058b76a"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output31.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output31.dat",
+      "bytes": 39168,
+      "sha256": "7be7db05cd3a9619970fa3265b1a2eab1d2337c44caf05dd83dadd5a33bba4ea"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output32.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output32.dat",
+      "bytes": 70848,
+      "sha256": "2ecb16a6c8168bec5b04ba99f274864632d5ffa26de1cd620b6d931864f5e4a5"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output33.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output33.dat",
+      "bytes": 35424,
+      "sha256": "ee82c693d6106c95f7ac0afde29fba97b2884d5d40727283b87315e0aab17124"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output34.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output34.dat",
+      "bytes": 102528,
+      "sha256": "0fde1cd58249d161a1cf8e5adc563dfd07937877a83e650560134d2427de11f0"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output35.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output35.dat",
+      "bytes": 59904,
+      "sha256": "71dd5520f361f93405367edf5b355a28e6b06c8f7e5ede66c54bcdae2436f085"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output36.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output36.dat",
+      "bytes": 9360,
+      "sha256": "d9c266cd914f039403a4554d50867893730b676877d628be25698551bb1a5228"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output37.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output37.dat",
+      "bytes": 25344,
+      "sha256": "c13a2b2d495f9bad11ee1d301e6c13ea5bbf466719f6bf398f1c00e1e6dc7e2c"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output38.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output38.dat",
+      "bytes": 42624,
+      "sha256": "a111aa9f46422a20b97186ad8d563d915f565d62126b5951cd52f58301acdff2"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output39.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output39.dat",
+      "bytes": 5376,
+      "sha256": "e5a9c0658d59e635f861c506ef218a11bc1cce63bcf470460ca8da5f71024f01"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output4.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output4.dat",
+      "bytes": 12240,
+      "sha256": "13a10187a1d5ece2007055f6c00a2337cbf9fdff01b511c9f4da26f2ef10b1a1"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output40.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output40.dat",
+      "bytes": 22752,
+      "sha256": "97a94f16fbd876eb30a4f7f7b812420e82a900e79df50d390439bbc702a4f973"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output41.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output41.dat",
+      "bytes": 26112,
+      "sha256": "829b4abc0f15f997ca29b70e9894e0aaeabd1ef6c9590ed841d1cf0e650cf02d"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output42.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output42.dat",
+      "bytes": 61056,
+      "sha256": "3de1b9304e5aa41849da404b6495924842a5925951ea0a04a08cc61b479db7ff"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output43.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output43.dat",
+      "bytes": 24576,
+      "sha256": "745a1863d83b9bca9c579c0fa3dcdcc35337153479d0f18fdd211ed52c3d9ed1"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output44.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output44.dat",
+      "bytes": 62640,
+      "sha256": "b718bd4971ccb5b525dd1829357801fb855342d28ebec023dc9565db82ce28df"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output45.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output45.dat",
+      "bytes": 6336,
+      "sha256": "cad1c379056d1c026a2bf93759ec8242d8969c39dbbd24de811546bb028f85f7"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output46.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output46.dat",
+      "bytes": 98496,
+      "sha256": "dc60741fa820d9c25a1643b4282237d2acdfad1f8ae3530a54f37c24117b03fd"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output47.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output47.dat",
+      "bytes": 31104,
+      "sha256": "826627fde712c52b04ea766a13e85df2ad8f9cfa5a9edbbd05b73667c9ac7d3b"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output48.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output48.dat",
+      "bytes": 29376,
+      "sha256": "7c7a77a599332b3b32467dc29bada3a52c0d53738a185d323f4754f07ba91237"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output49.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output49.dat",
+      "bytes": 30384,
+      "sha256": "488b92db9a742dd62d8dab45b3863ca434db1e84bb3bb2a9591af4f0826de4c1"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output5.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output5.dat",
+      "bytes": 5184,
+      "sha256": "2e1cdd9c409e9b2decb71e0df144bb0ddb4d7c38918d588aa58a17aecb064eac"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output50.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output50.dat",
+      "bytes": 17712,
+      "sha256": "ce4be4aea5be617d228582cf8656a5e46d451ec76203e5681267854fa2d5236e"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output51.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output51.dat",
+      "bytes": 50688,
+      "sha256": "b8f6c500851698e0031440ea22d19f0fd16cc1a78c5e45dd2b671a881a2dd823"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output52.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output52.dat",
+      "bytes": 50112,
+      "sha256": "2954ca946f32921c41010978a09c8541190193f6aef5c5569bb32c89bb0c3615"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output53.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output53.dat",
+      "bytes": 34272,
+      "sha256": "1b9226339cbe8572df5149effa908ea9be4161832990d46009c7bbb98d49496e"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output54.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output54.dat",
+      "bytes": 120096,
+      "sha256": "520374dfcc416832f88fb8631e3b8e782b302f63efc94af9dd4e7c6dc2f4d4c5"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output55.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output55.dat",
+      "bytes": 82944,
+      "sha256": "ea0f0bc2741257a4637dcffd5b3b234dda26c85d80747f45e7b6e9fce6bdf11c"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output56.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output56.dat",
+      "bytes": 36936,
+      "sha256": "fb1083a286d43bdb99cea27bd156a3162a000cd91df780a9173d6b0e8d529e5c"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output57.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output57.dat",
+      "bytes": 51840,
+      "sha256": "acde3b92b18e45d39ebaa53b41f1c104bff0481b20f8dba2a0fb124eabf60f76"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output58.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output58.dat",
+      "bytes": 121824,
+      "sha256": "4b42bac51c9c539ff1410fd52f4855f4de106680aca10275bb2384f06a88684f"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output59.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output59.dat",
+      "bytes": 137664,
+      "sha256": "4c148d06ac09191e762297603d763a6bcd90c71582ed61983f0275196764606c"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output6.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output6.dat",
+      "bytes": 41760,
+      "sha256": "257f987ab72bb6ca79c77b7aea2f2c2cb1a5950bafaf46c22386d031b95585a7"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output60.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output60.dat",
+      "bytes": 42552,
+      "sha256": "3707bc97629c10b68eb026955895fc349033aedfb8c5ecddd140d46be8337f87"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output61.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output61.dat",
+      "bytes": 11088,
+      "sha256": "769ad43b9ffdbbda090d2a8be3d4d48d9f55ba951e36fbe9dec68e5330f46cbd"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output62.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output62.dat",
+      "bytes": 45360,
+      "sha256": "f9fac7ce342fde1846be49d503c8063d969383fc19b20ee83e41147d547ef666"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output63.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output63.dat",
+      "bytes": 49536,
+      "sha256": "a3ec87da7a6bcfdd87bf52dce739f7b732906d7f05cf6196f867e47267b20ed9"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output64.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output64.dat",
+      "bytes": 97632,
+      "sha256": "d411d68f21076e45e7baf9c15351293c67c65a8831d524819fe17a0b34e78b62"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output65.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output65.dat",
+      "bytes": 66528,
+      "sha256": "4556e78ed0d53db1beb0a52b61bbe2bd5c158adb76522c148288a96c66d2bcad"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output66.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output66.dat",
+      "bytes": 122688,
+      "sha256": "6ab366dcd54683254ae4ab503b9f5a4aeca6e038d98df857e04eb03bc7f0b71e"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output67.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output67.dat",
+      "bytes": 78912,
+      "sha256": "ad90d19ef7dfa32b8eeb0f448aac11d3e05b500c8be50a60d2184c5ac9291697"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output68.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output68.dat",
+      "bytes": 68040,
+      "sha256": "c5024c821e1bedf0815bfceaaade33d08dcb6bff913d1c29dfa218244fe111a7"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output69.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output69.dat",
+      "bytes": 54864,
+      "sha256": "59b971d24867a611da46ef0ed692fd45bd24dea0bd69f5b674fde7c0494e9410"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output7.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output7.dat",
+      "bytes": 25152,
+      "sha256": "6934395ea187eaeee761a0a97f7a6ab8cfd3e1603adcbed3e3015524d7fe2e69"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output70.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output70.dat",
+      "bytes": 69984,
+      "sha256": "ae0e12ccf67c3659358770d99cea6a3d14ba557b0d6197f0de49c04c8b785f57"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output71.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output71.dat",
+      "bytes": 63936,
+      "sha256": "4ab84df846fac04ae280ed187c69cef3ae3d93f788494b4a0a01eed06f219eab"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output72.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output72.dat",
+      "bytes": 40896,
+      "sha256": "073078d1259047eea6a87b12b77fefbcea4421890c1133f89959da0917d7cd28"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output73.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output73.dat",
+      "bytes": 18048,
+      "sha256": "bb5022cb3be1ca7b7c540c24f396cc23664485abc615b34832d7a8b9efcbaf2c"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output74.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output74.dat",
+      "bytes": 55872,
+      "sha256": "47b3cb4e271826831ad80eb92764d36a266c30bd0c67a47850eba31311cd347e"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output75.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output75.dat",
+      "bytes": 80640,
+      "sha256": "f2cf1f2df7acf95c81299d3d34140828f898f7b74eeda908c1c5e95c386bda3d"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output76.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output76.dat",
+      "bytes": 49536,
+      "sha256": "2cd1c7cf41b68c0e4e1ea74a0a069461deec20ef22a47e84ce15c15e99061362"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output77.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output77.dat",
+      "bytes": 73728,
+      "sha256": "3565df27276ac6fcc26adb706effeaf6fd32315377c0bad28fa1cd32d64ecd2e"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output78.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output78.dat",
+      "bytes": 140544,
+      "sha256": "736862f977bc399a3e57ef4017bb040c5861a7989ab474185eb052fbd457466d"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output79.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output79.dat",
+      "bytes": 145920,
+      "sha256": "f745ccba911c6b155a82895beb5f75540b85ea0f41deb2fb351dfbba8e39d49b"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output8.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output8.dat",
+      "bytes": 22896,
+      "sha256": "2599b01d4d541b4fb586111c9286a2f64ee3b9369e6b77d689c07da58c66d699"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output80.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output80.dat",
+      "bytes": 146880,
+      "sha256": "99ad9aae0a784ad5eabd27c0db8a5438d4581166795a9c0b038b1c2251ea1381"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output81.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output81.dat",
+      "bytes": 101376,
+      "sha256": "a57c7a9b6a818e49d877573de62988f3f2aa85bb4c6c20422222b5ab9f6e1e46"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output82.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output82.dat",
+      "bytes": 213120,
+      "sha256": "e21cbf7485f62a4cb656d03d33e0e57b4e9634aec00276bbacc1e9146f50e630"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output83.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output83.dat",
+      "bytes": 47616,
+      "sha256": "8ebd7f58a28cc513096ab4bf0bc2dc1a928ccc9c39acb557c580e0a131f0b063"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output84.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output84.dat",
+      "bytes": 55584,
+      "sha256": "0f509cfa6a13264f0854e1ecabc70fdcc6da1c35d76882261fd7f88fa97fdea6"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output85.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output85.dat",
+      "bytes": 46272,
+      "sha256": "63d92de961cb10bcc99ad36990660c4ab004c1f12fc0a814585888c27163c299"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output86.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output86.dat",
+      "bytes": 40320,
+      "sha256": "d8cb91b3b0b7befd09601e114a865495609425f0a523f6e9d05ca3d266e1ba46"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output87.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output87.dat",
+      "bytes": 56448,
+      "sha256": "17a71b78f7b23defe255243ffe1370761d25d76b49b0fd071bb3231b7673d0cd"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output88.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output88.dat",
+      "bytes": 67392,
+      "sha256": "5208f148e2ac3fb5950cccc5a2d5b3eccbd8d3f83c5d025c822ff16ea7695fc2"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output89.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output89.dat",
+      "bytes": 44544,
+      "sha256": "d948a069e88396bdd4946fd2ef7f1356431a54038d5afec6907cd26b049d1ed0"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output9.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output9.dat",
+      "bytes": 29520,
+      "sha256": "83026ad21a485414770f2e9fdea9f1b623641fd66fb9787834a6699c457c1733"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output90.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output90.dat",
+      "bytes": 218880,
+      "sha256": "922e307952a6130af91201292b713254946428bb9c16f2ea491f90a2c8bb375e"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output91.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output91.dat",
+      "bytes": 71424,
+      "sha256": "881aad430c1894845aa1b79ef4da9ef0ee18f3231a2aac01e763ea8e835a45f4"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output92.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output92.dat",
+      "bytes": 63936,
+      "sha256": "7a0cf61999156a943dfeb0c51f06bace8f5c0d1e3f35a892b87b1dc0395676ca"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output93.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output93.dat",
+      "bytes": 86400,
+      "sha256": "585b650aacac3ea860fbba8d8cef65bdc5b052b234d9913089e806bf02a99a09"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output94.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output94.dat",
+      "bytes": 109440,
+      "sha256": "b327afcfbf7deac6b857568a8a090861aed78d852b0625ca868619f7480e8199"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output95.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output95.dat",
+      "bytes": 161280,
+      "sha256": "a4ac4b607ca03f3e065f964a909ac711486365c29d436afc5e8753e31e0ed7e7"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output96.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output96.dat",
+      "bytes": 12744,
+      "sha256": "364914bcf6b230c6d40f1880a1b8a06d03dd25cf3cca3abc0cd77226377f65f3"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output97.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output97.dat",
+      "bytes": 5856,
+      "sha256": "f672ef42e168eb56ee8cbfbeb3e8db54d6ce537d1e1a2b0a7d772ee0cb4b7b32"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output98.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output98.dat",
+      "bytes": 26928,
+      "sha256": "aaca65755a0d53415d9e62088e98513ff4c9955d1c369e32e550478c0f84ebbe"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pdsch_processor_test_output99.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pdsch_processor_test_output99.dat",
+      "bytes": 6240,
+      "sha256": "c00802ca55d5f0937ea1fcddd3359bc2721dbd9155d8640ac0b9639f08e3f7b7"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pucch_estimator_test_data.h",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pucch_estimator_test_data.h",
+      "bytes": 6449,
+      "sha256": "fb922184caadada3e1997e8d74b4f1d1ed46221b8a7c2365b681039330a00aa4"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pucch_estimator_test_output0.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pucch_estimator_test_output0.dat",
+      "bytes": 576,
+      "sha256": "3a133122f277652e26bf8520963f084c946ce1782d8dee7e53014522a3f7856d"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pucch_estimator_test_output1.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pucch_estimator_test_output1.dat",
+      "bytes": 720,
+      "sha256": "6dfa1f21675b259fee191b419a460d4a7649c0589220d97130a9bab56e93d885"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pucch_estimator_test_output10.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pucch_estimator_test_output10.dat",
+      "bytes": 288,
+      "sha256": "7d45f3eaf524a469872609f14857a38aa02899d09a6a60f1d5693c10f9e96ae7"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pucch_estimator_test_output11.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pucch_estimator_test_output11.dat",
+      "bytes": 288,
+      "sha256": "74a5ae9ecd9555b3121b782235334c5e676a368d3810197ee1fea22c5f1403be"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pucch_estimator_test_output12.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pucch_estimator_test_output12.dat",
+      "bytes": 768,
+      "sha256": "8702e9d191da8a51409724581677b95e59d3a19f339a15b7448a13bcf7e937f4"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pucch_estimator_test_output13.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pucch_estimator_test_output13.dat",
+      "bytes": 96,
+      "sha256": "b0c111e17bde442b141cc84061aa69bdbe5e9f64d92f61f39cf353d37e9a48f5"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pucch_estimator_test_output14.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pucch_estimator_test_output14.dat",
+      "bytes": 96,
+      "sha256": "cbbad3b09546d3191115f22f2622404cb660b177de23ad77003afc0de4b8f1bc"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pucch_estimator_test_output15.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pucch_estimator_test_output15.dat",
+      "bytes": 1440,
+      "sha256": "168a9536275b8192a4c2d8c0e19a75e7beda155d0bd66e92f3ef3ee0d93b3079"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pucch_estimator_test_output16.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pucch_estimator_test_output16.dat",
+      "bytes": 288,
+      "sha256": "f7dec6c39f0c2bb9dc48e790100012df664d178ff0ee3aed381ef7e23c648262"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pucch_estimator_test_output17.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pucch_estimator_test_output17.dat",
+      "bytes": 2592,
+      "sha256": "7709c8a6783f413dec9711adb0f0999b4722dbad479244400c9ed1a47d9a502d"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pucch_estimator_test_output18.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pucch_estimator_test_output18.dat",
+      "bytes": 2880,
+      "sha256": "bf36b689a89d86c93f7776ba92e0c2858ed0c15c9d56cd509c73923b2be8dd01"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pucch_estimator_test_output19.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pucch_estimator_test_output19.dat",
+      "bytes": 1440,
+      "sha256": "2b71587e2592cf46a562ecda3961842cdcfad7fa1507c6efe34822a941c6c1bf"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pucch_estimator_test_output2.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pucch_estimator_test_output2.dat",
+      "bytes": 1152,
+      "sha256": "3bbfe3aa0f2363fa99bd8215c971f5497d51b9d2f071da1578be9f41c83c35ec"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pucch_estimator_test_output20.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pucch_estimator_test_output20.dat",
+      "bytes": 576,
+      "sha256": "84f5980c3e6de782b07ca77f28711176c88f2e93f2065038cd41bc170253c1de"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pucch_estimator_test_output21.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pucch_estimator_test_output21.dat",
+      "bytes": 288,
+      "sha256": "b2ccd98265371ac7211752c3e43f70195b65786613bb8bacd26bbe4e33fbe1f2"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pucch_estimator_test_output22.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pucch_estimator_test_output22.dat",
+      "bytes": 576,
+      "sha256": "917feb7a943b1192e9bbb6c8a26ffb5046c3302e4527eb5b2f20aab0c4219f98"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pucch_estimator_test_output23.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pucch_estimator_test_output23.dat",
+      "bytes": 288,
+      "sha256": "3f87ee1b09ac31318e587ad234f701c56a96fd81c898e04217eb01cc0fd06857"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pucch_estimator_test_output3.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pucch_estimator_test_output3.dat",
+      "bytes": 1056,
+      "sha256": "83eb1637ff92c3fccc168f0706411f2c8f845e9e20da204d99b71016f94c38e4"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pucch_estimator_test_output4.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pucch_estimator_test_output4.dat",
+      "bytes": 1728,
+      "sha256": "05a1182a7beae3cfa1bb6747503b613b63d299c7482a03757b3a8f710108d4d4"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pucch_estimator_test_output5.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pucch_estimator_test_output5.dat",
+      "bytes": 1584,
+      "sha256": "fed1e4500e63a9655ce4998c0b6a9d3d38a756fd58f82a97948400a518bedca3"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pucch_estimator_test_output6.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pucch_estimator_test_output6.dat",
+      "bytes": 1728,
+      "sha256": "d21a598d118237b97828da89dc841d32be71bc7a2be0a594bb92e787b5a2d811"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pucch_estimator_test_output7.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pucch_estimator_test_output7.dat",
+      "bytes": 1152,
+      "sha256": "af5c6331a8c14a30ecc46c580cb5e9d3a755d8c94dc29954cf74b9d9497511f8"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pucch_estimator_test_output8.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pucch_estimator_test_output8.dat",
+      "bytes": 288,
+      "sha256": "f480f76dcc7d20d973c03026ea486357476dc258a17675cfd3cda0c0fe9982f1"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pucch_estimator_test_output9.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pucch_estimator_test_output9.dat",
+      "bytes": 576,
+      "sha256": "cffe61657159e491131227b35158a73515aa2b876b70f3db26c5aaa6f7a21fa5"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_data.h",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_data.h",
+      "bytes": 117690,
+      "sha256": "960ec34e08f62a18435b6a13765bc3fee3cf7132b305874e7c9d9cd316ceeaee"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input0.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input0.dat",
+      "bytes": 864,
+      "sha256": "04bb8ef40bf678c4b17211d081b98284ec0c7b6f478e2a349d46a00f9aae2a99"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input1.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input1.dat",
+      "bytes": 3888,
+      "sha256": "fb56de157a7f29e2e2d032bd22f67b3329fc7c5dd29a0e732d23680c09518be1"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input10.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input10.dat",
+      "bytes": 46080,
+      "sha256": "95cca629deb79790055499696e8ce275e9da4ea1e911afc746b4f063d8675854"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input100.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input100.dat",
+      "bytes": 864,
+      "sha256": "b50317309512c48a331be3cc1d21794c2f67cc090f25f678227ba54d97904856"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input101.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input101.dat",
+      "bytes": 38400,
+      "sha256": "45c5e2c1fcd277528993b807e9e7956f59814c4234930be1861300c0054d6a5e"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input102.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input102.dat",
+      "bytes": 9216,
+      "sha256": "4280a0b7d444fc2aad1e35ea53e80371570f760adab79ea1fad20bafa2ad7a15"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input103.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input103.dat",
+      "bytes": 34560,
+      "sha256": "9d3ad34d1c8a4fc6a1cc1d9a3aa463dee78e0a36e0a899470b5cbe8470b44374"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input104.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input104.dat",
+      "bytes": 864,
+      "sha256": "ab0c12698babf5c44f931eb4674b1555fbb088d4624278ba0a630ced07e5876b"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input105.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input105.dat",
+      "bytes": 20736,
+      "sha256": "ba59744e82e213abab9f0969d37f1a591ac56fe88ac75bfbd271554dc3db510d"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input106.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input106.dat",
+      "bytes": 3456,
+      "sha256": "1bd77c0c2cdc7ff7341e687fa4b02dcd1bc85bdf23f789e32e8fbb893280aa66"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input107.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input107.dat",
+      "bytes": 384,
+      "sha256": "77795f5cb9370c49c12ed3affd2b19e195b81a9b7a81d8bd5d98e0fe4417fdea"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input108.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input108.dat",
+      "bytes": 38880,
+      "sha256": "f0d533598ea33cdbfbcc66c86b900747efbdb61c0895f916fd6643ddee20804d"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input109.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input109.dat",
+      "bytes": 6144,
+      "sha256": "8df937aea94ec1ac26b90f8e62096d179f23d4dfa9a5c3ff479f08ef234b7d15"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input11.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input11.dat",
+      "bytes": 1728,
+      "sha256": "12ce66aedc2ba01d1728a2f2ad66aa86336caca8b019c5266186f7ccb1e81e75"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input110.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input110.dat",
+      "bytes": 34560,
+      "sha256": "4c328e9add23a9975b5b6efac9817c2520c480c79c9d49dab507a258e0c79728"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input111.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input111.dat",
+      "bytes": 17280,
+      "sha256": "6643a597b16affecfde2a39709fef96897c07920b7ca8778543d696ca41f392d"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input112.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input112.dat",
+      "bytes": 14400,
+      "sha256": "1bbe46b537f34efe7f65e537830a04958d635a49434701e84899ca417fc50834"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input113.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input113.dat",
+      "bytes": 24000,
+      "sha256": "10f50ba312dac5bdc39bf0592c90b51a758d8ca442f9711081687277ec00eb95"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input114.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input114.dat",
+      "bytes": 115200,
+      "sha256": "666eb1aea298347c1bee6c22e363087886d5ce8f408ff5b43f3ebce2d547f95d"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input115.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input115.dat",
+      "bytes": 9600,
+      "sha256": "2991b042e03e9346fc0765a8fbfb687deacabcc8287c35266b84451668deda8a"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input116.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input116.dat",
+      "bytes": 17280,
+      "sha256": "dd26b716365367419cd1ac0d37b4166c015ecdcaa46f75cd87f3118e003eed7a"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input117.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input117.dat",
+      "bytes": 1440,
+      "sha256": "4f36ee4437f360ac5437c09d3035274427ed8d4cb7445b7b9eba7a3947cf0675"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input118.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input118.dat",
+      "bytes": 27648,
+      "sha256": "eab5b2f8ffb87a70f9ed0643a322baa0d858c299c6b444d3031faf5658ae1bd4"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input119.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input119.dat",
+      "bytes": 6912,
+      "sha256": "16e6af535d41f0e483233ebf2f41b7a006e9ae3c143a8124ba27ff4d7a2f37ff"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input12.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input12.dat",
+      "bytes": 432,
+      "sha256": "86586a6761690a8788743a3a4c8ac32f7ba5a033bf2d87a032d1938dfc4ff0fd"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input120.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input120.dat",
+      "bytes": 576,
+      "sha256": "db2a66d91de7000bae78b510cf13f58627919bc7bb0413446074d912a12dc597"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input121.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input121.dat",
+      "bytes": 3456,
+      "sha256": "d0c7ac80e1dfb3772b5e3af2cf7fd7dcb70d5fb125c501d74f069595f883b474"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input122.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input122.dat",
+      "bytes": 103680,
+      "sha256": "2cbcb96e6377981f1da5e96ec83614ac20a041f1957cdb7f6105257c5d9549df"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input123.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input123.dat",
+      "bytes": 46080,
+      "sha256": "402d9168191999b009357b42b16fe7179b52c1be3cbca55ed146bd1c1ed0bf03"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input124.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input124.dat",
+      "bytes": 4608,
+      "sha256": "28f724406b8ae90029455039e84ec417ba77ac322e411e97eb77e285312c68c1"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input125.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input125.dat",
+      "bytes": 192000,
+      "sha256": "5d225c086718fc7f5ee4806919f5a2817fd4684bd723677c6abcaeba85f95e37"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input126.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input126.dat",
+      "bytes": 2304,
+      "sha256": "726b5e6184d7fa7ded433497019518b14236128c61059900667c125ab77c741b"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input127.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input127.dat",
+      "bytes": 122880,
+      "sha256": "eca1e729196bdb706aeade2eeb3fe3034f7b7578fbb55c0a931b044b57598d1b"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input128.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input128.dat",
+      "bytes": 62208,
+      "sha256": "301cd087241607192be69d07c3bbc0b1df340d76ac40fc2b4bfcddbcf94fc537"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input129.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input129.dat",
+      "bytes": 31104,
+      "sha256": "e6dbd89242d06850349e87593f58ef1e55ff8ba431e5b15108dcfb326a0d2740"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input13.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input13.dat",
+      "bytes": 12960,
+      "sha256": "2491e2afaa78c9bea5f9cd35cd19ed2d187f41aea5730fc4f0a044ea502d2b16"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input130.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input130.dat",
+      "bytes": 207360,
+      "sha256": "0205df019b95d066ca69873162b6d58e6341195ccabcf71063dff090e9716477"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input131.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input131.dat",
+      "bytes": 345600,
+      "sha256": "2235479d7456c1023ebd52c18028dcb88f476e502cfb0d433ab1ef26c3c859f1"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input132.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input132.dat",
+      "bytes": 6912,
+      "sha256": "c788402288c962d79fc81f15e7067f0bfeff60142f007841a2b846565d30190b"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input133.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input133.dat",
+      "bytes": 17280,
+      "sha256": "84ba7e1be6b021c536de0b25199c686491eb27a29c3550402830022795eb4a65"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input134.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input134.dat",
+      "bytes": 27648,
+      "sha256": "e0c0c91961f801b0f0707d9eb923f4b5cc9d927326567bba9337f9d3a6b75345"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input135.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input135.dat",
+      "bytes": 192000,
+      "sha256": "c5171120bb80d9d5e77ad48f90e968e8ff5c321b504209003f23a72d5532ebd1"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input136.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input136.dat",
+      "bytes": 13824,
+      "sha256": "9b2046a778ff42da1f1eb6116f71c58b99dca432eeb153e3aa6a4b94a1b52d09"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input137.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input137.dat",
+      "bytes": 20736,
+      "sha256": "ca1a992c8bd6c635d9d85eadceeaac320c886afd3a047bc8883e4bbcf1353d4a"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input138.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input138.dat",
+      "bytes": 115200,
+      "sha256": "d567fa921db1feeb4601f435c10f6ec25f5faa276b6636298bc7322c7997faa8"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input139.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input139.dat",
+      "bytes": 230400,
+      "sha256": "7ba89fbd108cf3d55e6aaf20eb7542e45e741b2aa6de8f34dfaa02e0b36928f6"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input14.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input14.dat",
+      "bytes": 21600,
+      "sha256": "432268c9f786aeb12c751a746af2927b8ceedb2171cca0d3ca3ae064a7299eb8"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input140.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input140.dat",
+      "bytes": 13824,
+      "sha256": "6c1222a2093e84cd620d2f3993d595fc19829bd75e0716f009f278da5c101f67"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input141.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input141.dat",
+      "bytes": 10368,
+      "sha256": "7327a6857ee626a1effc11b48daaee7a646a1a3e9a60ef471ea6b00e55b167b2"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input142.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input142.dat",
+      "bytes": 288000,
+      "sha256": "daf3520a79c2d21bbd90e0e320054c979783088550664e12371f5979036961f5"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input143.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input143.dat",
+      "bytes": 36864,
+      "sha256": "217e3e8d3bf2373aa4cc249a8af458f11160f5295fb7c403736dcfeebc9911ca"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input15.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input15.dat",
+      "bytes": 12000,
+      "sha256": "c0e71f18075377be8fd1d85adf255058d9655d36bdc3e2bbe5b2c729c5f60b8f"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input16.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input16.dat",
+      "bytes": 20736,
+      "sha256": "5d96692d33b5ed9db27a52c0ae7d658b6e12e25fe9baef7b587fd3f7cf402240"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input17.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input17.dat",
+      "bytes": 480,
+      "sha256": "0dc80a981326c6c2f3d50ac6ddd72277ee9697e3d874c2e592e43ed057237b0e"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input18.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input18.dat",
+      "bytes": 73728,
+      "sha256": "f7ba1ecfc0a721d7910a2d9791baf498c85689b1dc634322955f9a7afdc49972"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input19.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input19.dat",
+      "bytes": 3072,
+      "sha256": "d9ca0478ad256e86f74952edb2f081213f55783e263554cd3cbf75d0b1fdf83e"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input2.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input2.dat",
+      "bytes": 34992,
+      "sha256": "9398752b59044305461f1e647d491c2a64e040ad868c8827df60f1a19513b70d"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input20.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input20.dat",
+      "bytes": 34560,
+      "sha256": "f3fe58d97adddc7b531e5bc59d673fc212a387ae3d598a436251793ad5545f07"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input21.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input21.dat",
+      "bytes": 21600,
+      "sha256": "8d7516b33c5dbd3f84245fed30726b85080c6b3cbc07085fddd6e426a47f5d6a"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input22.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input22.dat",
+      "bytes": 38880,
+      "sha256": "623314decd2d273ab592b3b80ca1c55d4ccf13f9f28f66bd38a139a19b5b2e8e"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input23.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input23.dat",
+      "bytes": 19200,
+      "sha256": "5dae8f37c1ae4d170957b7a6ac2697c6cd0b4e80d45afd5f557cdf5277f0a240"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input24.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input24.dat",
+      "bytes": 21600,
+      "sha256": "35026251e8414d9f64abf614587d6527ecc3bfbb496d0f7c8a367435b48bb372"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input25.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input25.dat",
+      "bytes": 576,
+      "sha256": "11002e58598c56e994399b263a025540583ce42b8b464cab5568d82688817c34"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input26.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input26.dat",
+      "bytes": 1728,
+      "sha256": "9aff7416dd1d858a79b8dc862b3fc4ebd46180d44a853d8ae5ff20018acf57fd"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input27.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input27.dat",
+      "bytes": 5184,
+      "sha256": "9008789c3879d1a32a52e7cc5a5641b4508b527ea07cfb4d84dcdf10090cd81e"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input28.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input28.dat",
+      "bytes": 20736,
+      "sha256": "3c3fd9bafd4f18f79bf6588b3bf961b06c755afdb517f362bd5c3f24c407722b"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input29.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input29.dat",
+      "bytes": 7680,
+      "sha256": "12938e21076b837d57eb44124119c4573036a18ee2e58956cacf2f56867bd7c8"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input3.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input3.dat",
+      "bytes": 1152,
+      "sha256": "f754426599df35e6546ec482c1982d84d2c3bf8d1bd309e4ee4cb7f857a666b9"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input30.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input30.dat",
+      "bytes": 155520,
+      "sha256": "d648a9b8a085f9d44e8483b44d82714acc0376bf1e781bb97146e46b194b939d"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input31.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input31.dat",
+      "bytes": 3456,
+      "sha256": "c994ecc6ef9b0e4a053bd51a336c24706803386271ea15517d2cb1c79395da82"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input32.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input32.dat",
+      "bytes": 55296,
+      "sha256": "f4e3748c6098bc2444a356737608e2cce97b029e63164a6154db0b2eee80c5f9"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input33.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input33.dat",
+      "bytes": 2304,
+      "sha256": "f37076fb5af740b9c90336c85fb39f076299fe18dc5e0a51aecce53d44fd35b1"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input34.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input34.dat",
+      "bytes": 25920,
+      "sha256": "9b6955778749fe3e83e45ec6567a69f20c4b186eca684eedd516bfc7a016f692"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input35.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input35.dat",
+      "bytes": 30720,
+      "sha256": "8440ede888374408ad19984aa1a85eef0fe40d8861750529e8de546c2de3b73a"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input36.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input36.dat",
+      "bytes": 13824,
+      "sha256": "73cb1f9a07b77b2914ffcd7ea5f809309ce4a23cee823301f56fce83aa8a1b8d"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input37.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input37.dat",
+      "bytes": 6144,
+      "sha256": "d966189b32c9d6ec38b6099365c5ed13ddbd0848a6607f61d42ba67ca171b5ec"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input38.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input38.dat",
+      "bytes": 55296,
+      "sha256": "aed795b766c2a5d441e56b3acac7f5b198c8045ae1e7da04d4a692609311f2d1"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input39.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input39.dat",
+      "bytes": 6144,
+      "sha256": "a64ce460386f196172b29cb5a5e29660a2b84452c193c02fc0122818dafe6078"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input4.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input4.dat",
+      "bytes": 17280,
+      "sha256": "695f7da98b7d06e6c0300d3a2d05040f55c02111c8de28d63e4839c3310d87d3"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input40.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input40.dat",
+      "bytes": 36864,
+      "sha256": "8b7604ede1f6bb5cdf7c7b58d73ed482cf1c32b92a03b4ce22ca9539ed910acb"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input41.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input41.dat",
+      "bytes": 576,
+      "sha256": "de8e7cd860935714c2001361e69b56dd7f2a7d84f96714d5206e141d1f56e37d"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input42.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input42.dat",
+      "bytes": 73728,
+      "sha256": "e8c58a896f9b8448d0c9defa48e00be3d908033e7eeacaf55f74b719fd1609bf"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input43.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input43.dat",
+      "bytes": 3456,
+      "sha256": "046fbe75ed874a6741d730bc42dcfcb589465e9d1981ae9286c38c8f82bfa283"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input44.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input44.dat",
+      "bytes": 15552,
+      "sha256": "5158ff1d95239a8142e06829bb4583c2aafb6a24cc599c9996dce4ec8d06edf7"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input45.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input45.dat",
+      "bytes": 62208,
+      "sha256": "3548d1070de2ca522ef56422547e868f2b9e26b39dfe917add8acfa3e7018ad4"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input46.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input46.dat",
+      "bytes": 1728,
+      "sha256": "17e087f60de4fb062ebb57a4d3032d26d3b06a7bdc543f0f4f9d04d6bd8df193"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input47.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input47.dat",
+      "bytes": 34560,
+      "sha256": "6c61e35fb1b9b7de3b045cb6682507a36e99859669f497663cbd824b91e94342"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input48.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input48.dat",
+      "bytes": 93312,
+      "sha256": "dd11beaf26283691e074d38e82768b607f1423cbd53f9c61f1f87e6a0d9385f8"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input49.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input49.dat",
+      "bytes": 41472,
+      "sha256": "0dbe0a9ad075430d89660e1a7bcd25865db15686051d737be960aeab875e6e00"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input5.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input5.dat",
+      "bytes": 15552,
+      "sha256": "94ccb2234f91875a06530f29a223953ac2b7d54dca3a1e60b4f1bb364454a3db"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input50.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input50.dat",
+      "bytes": 27648,
+      "sha256": "463e4d52e3cf337d0995072efb8cf1f283d9c42f4b8052f678bd697e5b412c6a"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input51.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input51.dat",
+      "bytes": 24576,
+      "sha256": "423c1b14f1859d86ab995328a06a58de661b3515503f71f2462d0933f2e366d0"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input52.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input52.dat",
+      "bytes": 279936,
+      "sha256": "44efd36576b651fc0089912991f6e6c24a7de919edaa16fd4f31d0c4e9d95f27"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input53.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input53.dat",
+      "bytes": 110592,
+      "sha256": "1dea2eaafe614f1b713a2ab0d00a3080fabf1e74253588db4c4c30e44633ad65"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input54.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input54.dat",
+      "bytes": 518400,
+      "sha256": "9f763bbae30f0945ec50fd5365546c096fb67dcbc9fb0e7b00643e8afcf0c073"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input55.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input55.dat",
+      "bytes": 23040,
+      "sha256": "1de6802b50cd9fbebb688e1a5abe7a94f8d419f7cbe4dfe43b7119ff0c1b8aa4"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input56.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input56.dat",
+      "bytes": 139968,
+      "sha256": "0bb01470f488f373debae4dc1ebdd778c89eff2c6de2e2f8be4fd5aab0351d01"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input57.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input57.dat",
+      "bytes": 28800,
+      "sha256": "88888b69acf76f9f97f336dbfe11f97e12fc19c542f361be81e261bc42219a9e"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input58.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input58.dat",
+      "bytes": 442368,
+      "sha256": "10c0493bb7e9d887a7669fe3f2bfeab57236809662ad919d7812e1bd21150cfa"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input59.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input59.dat",
+      "bytes": 36864,
+      "sha256": "3d0d6519df9a17ad8b5c862be192bdc57448d58935566f28e09b70bc85235de8"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input6.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input6.dat",
+      "bytes": 27648,
+      "sha256": "fdf6eaaf4dc2c1c319525a4f50824bc13f576361e68348837ab642858891c856"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input60.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input60.dat",
+      "bytes": 15552,
+      "sha256": "3fb3e765606ea67745058d43a0f9683e67b8d41c3ad41d80f77303f6adf66045"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input61.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input61.dat",
+      "bytes": 61440,
+      "sha256": "61da207065fb61d1a9ac2d287e5f3ff345c4c0539a64e9a05c5a046703dad351"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input62.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input62.dat",
+      "bytes": 2304,
+      "sha256": "ee94ade933222e4a6883c2751ece5d2faf8891561f4a382f7ed1f286c3cc44ab"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input63.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input63.dat",
+      "bytes": 196608,
+      "sha256": "8e1bde8d9307ed614a24cbf23f277fe1239b4ae1b4495ab27343d835981cadd2"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input64.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input64.dat",
+      "bytes": 103680,
+      "sha256": "957dcccc07e11647c081f5943a0d32b1c47501fb702e45e0716a9d40ebf39f19"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input65.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input65.dat",
+      "bytes": 103680,
+      "sha256": "1a12224ac1a5336c9ecea2af08f5d0e7dbfbdb59e9bd55c44b3cc51143896ab9"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input66.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input66.dat",
+      "bytes": 248832,
+      "sha256": "1bae1f7cc1cae167cf87478e0ee6310cdbb54fcd02596c62f55515e2dca95af0"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input67.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input67.dat",
+      "bytes": 276480,
+      "sha256": "a8a4106d2636717f6a45fc85340ccafd79bf943382d670c4f42af8a02b67314f"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input68.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input68.dat",
+      "bytes": 373248,
+      "sha256": "ba1ef6988c3c3e8ac77eb8baf54de8484e52a56c953b57010d021039853a11b7"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input69.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input69.dat",
+      "bytes": 124416,
+      "sha256": "f91eea0223a0657331a88c9439bb370b749553ed3a0b877acc7dde56f1a63f50"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input7.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input7.dat",
+      "bytes": 9600,
+      "sha256": "7e47cda23f8f4b58af43579dc80be6b3338a4343f8ab918062b11c660cedd545"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input70.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input70.dat",
+      "bytes": 559872,
+      "sha256": "77e66f7c6791f1caaced6d30d9cf52fd07972dc92ac8bb983fd0daf7f301c92f"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input71.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input71.dat",
+      "bytes": 73728,
+      "sha256": "bb51b4d99e1d4d5c4051d0a7ee645f49e96a609641ea43fc26407c2fef3930e4"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input72.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input72.dat",
+      "bytes": 2880,
+      "sha256": "4c69abdc22c204b3390b78184255f7a0bff7ce8038df3ef604db31db66de1a68"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input73.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input73.dat",
+      "bytes": 11520,
+      "sha256": "cd6f981b7002c2d4cd3b631ef830bc5cc10a9e25fa40e0cc2d477973225b0011"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input74.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input74.dat",
+      "bytes": 32400,
+      "sha256": "a368c3b2cfd97f1be0ff5986e17095f87a1c0844c0d7eda59d1303a49eff926d"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input75.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input75.dat",
+      "bytes": 20736,
+      "sha256": "064f7f74a8a0ad609d1f9a49a2ef9ef05bdc4a37427c11c645b2947152e6ef0e"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input76.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input76.dat",
+      "bytes": 1152,
+      "sha256": "b1022a2931455d3d006ca0057b545043d1342264dc18c57ad7e191b39c1631e0"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input77.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input77.dat",
+      "bytes": 21600,
+      "sha256": "c85cb80a97b116732194e662197404abb54e126b9521f0b0820ca90e6a44e0e8"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input78.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input78.dat",
+      "bytes": 36000,
+      "sha256": "f3abbd763d6878066811f6fc822c0abf109024aa713293ec69a511f8e83aed26"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input79.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input79.dat",
+      "bytes": 10368,
+      "sha256": "68a6ba4289e67021338d0aa90d9a1db83c894f70e0ffb5914b6bfdf0294f26c3"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input8.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input8.dat",
+      "bytes": 432,
+      "sha256": "a234ecc5df68fb62fa2214bc8b0af1bc151e1df28bbbc54dcdffd5548daec38f"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input80.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input80.dat",
+      "bytes": 216,
+      "sha256": "764f40560bcb6ac0d3e5dc4bc19726a8a0cf368c4ea3712951bd01a46474f4dc"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input81.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input81.dat",
+      "bytes": 25920,
+      "sha256": "bac958a05a3a03e4ae88c738274b880764e9dbf83c8b0d880f09636f6d07a234"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input82.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input82.dat",
+      "bytes": 10368,
+      "sha256": "df403dc9f545f54c0d1cc573a2ee819acdeca825d71bb9658b05ba3688d0b9a9"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input83.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input83.dat",
+      "bytes": 13824,
+      "sha256": "ced4b1645006ff612246730ac4b057c51d0cbbca0d07b09cac3c6b0db728047d"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input84.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input84.dat",
+      "bytes": 3240,
+      "sha256": "ac2f77b3cf2d0c850b3cd18f1a0ab815fdf99355ab5e8b4623c9d22e8cc044cd"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input85.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input85.dat",
+      "bytes": 480,
+      "sha256": "36057e48dccf404deb994d1298c8427a2d1d863688e5f40c9c743b853853c21f"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input86.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input86.dat",
+      "bytes": 10800,
+      "sha256": "19e8ae81ef46e3c8a6d6e0d4e00e229d0eab58b418a184794a2336dce17095db"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input87.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input87.dat",
+      "bytes": 24576,
+      "sha256": "178725fd229734583a0a17b70ac236b7419e6154e2b3fd7e25c6018b427b9362"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input88.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input88.dat",
+      "bytes": 10368,
+      "sha256": "c7252458103c9869eeef16de732e5e01881f50679e91bc2f5cc39473421cd69e"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input89.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input89.dat",
+      "bytes": 21600,
+      "sha256": "40791a8f24934e80aa001bc0913016231d24bea3b5a63e7e391e81bb5e2067ed"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input9.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input9.dat",
+      "bytes": 576,
+      "sha256": "823036821fcdfed6c53b891476fce263c2b66091a5fef04ea43a9f0d101f5a88"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input90.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input90.dat",
+      "bytes": 11520,
+      "sha256": "9010e4d76a11119a12f32ae3150b2efa273c01af446c8dc8febf9be7c68b7695"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input91.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input91.dat",
+      "bytes": 2880,
+      "sha256": "9c0e2f7e17462c5830c8a6703d7b9926480e9279c9d8dad6890e54c6333ca0e6"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input92.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input92.dat",
+      "bytes": 13824,
+      "sha256": "bb9987b1ff5e351a960248ad1d31aa6072db719f17eef3b72c3acf25f71a3fd8"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input93.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input93.dat",
+      "bytes": 7776,
+      "sha256": "611501e48ad6168ad3a724343e010a5881ff96e48d4b8cf6020e4dadb82956ac"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input94.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input94.dat",
+      "bytes": 36000,
+      "sha256": "a81e12303dc5ea76eb05287524454eaac112a6ff1f353b9ad9b7d22fab4bb8d2"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input95.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input95.dat",
+      "bytes": 1920,
+      "sha256": "4a906d04c3ecbf3c47c55d5e2e103be3c750a4127f89286d121d653ca4e553e7"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input96.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input96.dat",
+      "bytes": 27648,
+      "sha256": "3ff294f06f114491268ddb5596f033bb8cb8587f40835a7f5ad95cb453baee4e"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input97.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input97.dat",
+      "bytes": 3840,
+      "sha256": "580614dc92e5a5ab0622ddf8215c0111cf138c7ea15464dec75a4ab9b51e7d2a"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input98.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input98.dat",
+      "bytes": 36000,
+      "sha256": "ba4416cc41fa9205739cfccadb86b826915daa645e3a29101b8a84125cbee797"
+    },
+    {
+      "original": "test_vectors/official/dmrs/dmrs_pusch_estimator_test_input99.dat",
+      "path": "tests/vectors/sequences/dmrs/dmrs_pusch_estimator_test_input99.dat",
+      "bytes": 1152,
+      "sha256": "91f99145b11231a1b6c99b61177a4ba03e758c55e46aa5d0e6103e4b79dd6f9c"
+    },
+    {
+      "original": "test_vectors/official/dmrs/manifest.json",
+      "path": "tests/vectors/sequences/dmrs/manifest.json",
+      "bytes": 94391,
+      "sha256": "e00a27f247247d664f7133f9c2b9c4d11159842be0779e356f8585780d282311"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_data.h",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_data.h",
+      "bytes": 11482,
+      "sha256": "fd5a73f5af05bdb846270479c7aee81eb24886a95ef14bc36dd55b5503a6e062"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output0.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output0.dat",
+      "bytes": 96,
+      "sha256": "62d767f5b2f73bab4dd5d3fa68c0bf12efa75daa6804ae11dff79cec99076f3d"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output1.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output1.dat",
+      "bytes": 96,
+      "sha256": "a8ffac37bcac24e84cca7d9ab29f7d3c9560c9ca26c2748ae96c8fdeff93a2f3"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output10.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output10.dat",
+      "bytes": 576,
+      "sha256": "c4c5b02950c635495ce19f74b6627198dd2ec0107d67bab307c9c440665dddda"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output100.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output100.dat",
+      "bytes": 8832,
+      "sha256": "06c15f95a4c138eac88609cc2b7cc3004f79ad0b3ed120f94fcb7e37ef1b3da0"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output101.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output101.dat",
+      "bytes": 8832,
+      "sha256": "518d82d9a685f6941de6c69a09c7b7e37ca5c7469379e71222f0de3bfb373304"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output102.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output102.dat",
+      "bytes": 9216,
+      "sha256": "81ab3fbddb46aa3f69109533b36b76c6bb5fedc33c22db8746110f28f6277a16"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output103.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output103.dat",
+      "bytes": 9216,
+      "sha256": "ee3907389f7a4f0f1b9fb83ab04d6d6d3ff9ec814c5d4bcbb06db59d68cef218"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output104.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output104.dat",
+      "bytes": 9984,
+      "sha256": "7dc64543ca365ed95ad2f7e60057c93db74a70a0ab3e52274f2abbfaaf8d919f"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output105.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output105.dat",
+      "bytes": 9984,
+      "sha256": "41b103d70ad26ff1ed488d9362495be2b3c1a22d8801d12c75c411068077d368"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output106.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output106.dat",
+      "bytes": 10368,
+      "sha256": "ccc6d2d8577ce76d94bb3884bd5efdc0fe06ffa06ca7d6dad001c3d9ff957950"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output107.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output107.dat",
+      "bytes": 10368,
+      "sha256": "408ad1ddf05c869ba61d668a9502f2b4d00ed39ebeab8de411d8f2c788c428c6"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output108.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output108.dat",
+      "bytes": 10752,
+      "sha256": "02c1fdaedc781a2e11b6c24a8270a81a8dce3613537015a4d648d2bf7232c8eb"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output109.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output109.dat",
+      "bytes": 10752,
+      "sha256": "1f121267c3cb6effc265d7c318d06a2511756898afad91d826c2bf18b307e16e"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output11.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output11.dat",
+      "bytes": 576,
+      "sha256": "179e2ea7fd1dee453035103bfe3c3a51631f184c9d8ba2863e36433d205339b7"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output110.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output110.dat",
+      "bytes": 11520,
+      "sha256": "c7ed8c386f7b61b83478700394b7815359dd17c553a048a6c2ec8237bd1388ab"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output111.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output111.dat",
+      "bytes": 11520,
+      "sha256": "1602a0fe411eb10bd0c69e10b463b58c6f0f0284a6940ab6b529e170c642dc1a"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output112.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output112.dat",
+      "bytes": 12288,
+      "sha256": "6d0ea66765ec42f7cd125569f9a0e600719a8132cb9011661d6b275a3d9efe33"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output113.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output113.dat",
+      "bytes": 12288,
+      "sha256": "b42f571bf05fa527b82ac864ed97be17f95e2b4cec32f254b502d92cade7426f"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output114.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output114.dat",
+      "bytes": 12672,
+      "sha256": "5abd5b078ac561bbd6dfc9db4171ee30b6437ec2637b510c7fe1f67c70c50df8"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output115.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output115.dat",
+      "bytes": 12672,
+      "sha256": "357df37861ddf7beb80dea6583d444750855605e1fde92440fed043aa66a810f"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output116.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output116.dat",
+      "bytes": 13056,
+      "sha256": "1bfd2b3c06f1f06522b1967b526fec073f113fa7174dc868396f0745384b31bd"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output117.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output117.dat",
+      "bytes": 13056,
+      "sha256": "fe5f585da1b284fb6ab37da8492195e95b6e8d71e580291e89a3fd3309b6f1c1"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output12.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output12.dat",
+      "bytes": 672,
+      "sha256": "9f12cf460908995ced63d3434035b5ea40dec4841899de31d9bd022104d61a72"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output13.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output13.dat",
+      "bytes": 672,
+      "sha256": "b11dc256e208bb401aa6e354ac1491fe152b69c921297f4ce4bdc9bd8b511c52"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output14.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output14.dat",
+      "bytes": 768,
+      "sha256": "225fdccc005fedab6fde14b50c1603ae712c79ffe6d8902fa3a6fedc94d5259d"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output15.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output15.dat",
+      "bytes": 768,
+      "sha256": "7c200b7f78836c38d75b1fb5bd359a41f89978228d1c9413a0df795094688f42"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output16.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output16.dat",
+      "bytes": 864,
+      "sha256": "ca7bd5ec83e374454989b3448d0b528c29fddf3e06c81217f9530f15dd1b5f07"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output17.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output17.dat",
+      "bytes": 864,
+      "sha256": "d333fbddf115ee848bb863dc3f712dcbddb706f6738c9f4341d034a4a5d7ef58"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output18.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output18.dat",
+      "bytes": 960,
+      "sha256": "0022ae454953752ae4db594853ff874df8e1d840f5a20a4401a3913c1cb639f3"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output19.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output19.dat",
+      "bytes": 960,
+      "sha256": "5d227c3b47298293ff27cb977d5dce957bbadecf9de498d1f85e2a356ae9581d"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output2.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output2.dat",
+      "bytes": 192,
+      "sha256": "1e370a02a4b514f6176b0a5a2edf5f95896aaaa9f3332937876a62f9088b40b9"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output20.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output20.dat",
+      "bytes": 1056,
+      "sha256": "b69d69d7fdefd5446cedbcc8657cfd8edec88b59c44f77ea835c7a3bd0eb91a9"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output21.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output21.dat",
+      "bytes": 1056,
+      "sha256": "650a07614cfa445a34a5044b922fd2461a8954c2adf7e40fc00bbc4d51837be9"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output22.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output22.dat",
+      "bytes": 1152,
+      "sha256": "33604cc373b0f0a621fed3b134a26b15e312b0d7de5a2047d42ab919bf695f77"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output23.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output23.dat",
+      "bytes": 1152,
+      "sha256": "478e127bfb762fda1c2d093309d5ef09e0972f493d4e73d34dabc75afc681b44"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output24.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output24.dat",
+      "bytes": 1248,
+      "sha256": "a99d85e405f10f59ed78f8d1a02f7708409221f2d755c54d1e716d76aea87f43"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output25.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output25.dat",
+      "bytes": 1248,
+      "sha256": "1ee34b57c447cb6d6e41650772cd76bdd06e85575d69d1fa9d433287ea84a5e3"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output26.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output26.dat",
+      "bytes": 1344,
+      "sha256": "f7c2dbcee07e0c9f4f6390f40006bbd73506a9d66c1482d486be8d343019fbf0"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output27.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output27.dat",
+      "bytes": 1344,
+      "sha256": "af586f91e53a11b9222f4729cb3a27a32dc7bd93debf1dca945a956e639a91ca"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output28.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output28.dat",
+      "bytes": 1440,
+      "sha256": "be24231b89516196f542442180d650649755c68123c7df9b3afa6d3fb10c6fbf"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output29.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output29.dat",
+      "bytes": 1440,
+      "sha256": "46726abf4fb665328ac10704ee0c264c2ff8ae47c9912af13300f3ef7c7b90d0"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output3.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output3.dat",
+      "bytes": 192,
+      "sha256": "b8c040982fd5e1d10929476648e0e6bef8530a38f251a5e44f3b5f17facf267a"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output30.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output30.dat",
+      "bytes": 1536,
+      "sha256": "a07273198bec8f6ff25964efb6c7d06138dce0aee0d62a3c9e81dacca426a6d8"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output31.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output31.dat",
+      "bytes": 1536,
+      "sha256": "7199923e211f7cdb0b3adaa9f041f1f4078cf6510b1d6179d2d3580182ed7b15"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output32.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output32.dat",
+      "bytes": 1632,
+      "sha256": "6201ae9d177a3b07a76e35e44c27838ff870b764cbfd22540ddf1a7d3031ff9a"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output33.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output33.dat",
+      "bytes": 1632,
+      "sha256": "6152ac3a9446e159e039dfddca5f67e4d4fddb946910144d6bdfe7122a80426b"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output34.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output34.dat",
+      "bytes": 1728,
+      "sha256": "864487bcd82d56d07bdb49f21c34bf05c8cb205ba941c9cbfa7865e451491824"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output35.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output35.dat",
+      "bytes": 1728,
+      "sha256": "e5504d663f7b12f7d1ace80d9567f0d591db666cdc7bb550f9efbe45276a1876"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output36.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output36.dat",
+      "bytes": 1824,
+      "sha256": "5d5fc9526a2576d3ce4955a99ac4c8bd772a67e2eeba54f7dbe7c20d48737dd1"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output37.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output37.dat",
+      "bytes": 1824,
+      "sha256": "c3c4e5c634f3ef1d1a40467a6ec055f0779c2a46772f0035e55d0e91a02a19ff"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output38.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output38.dat",
+      "bytes": 1920,
+      "sha256": "bcaffd764f49a6374945e4a266683e5dcb174ea22df256624b2ba8ee399e7816"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output39.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output39.dat",
+      "bytes": 1920,
+      "sha256": "9002225fa46a10ac9f864b95a3ec628eaecc1517e69cef304ba58d3ceac052db"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output4.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output4.dat",
+      "bytes": 288,
+      "sha256": "4a36cf70f49f3e5ea0a9e400228ca11c21775118a97c69bae876929df15b4369"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output40.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output40.dat",
+      "bytes": 2016,
+      "sha256": "cfb07ad0e39f3b5adf169af2b617d33c911c149ab1951c54beda84e4ce04f00d"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output41.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output41.dat",
+      "bytes": 2016,
+      "sha256": "eea5b786db85b311c74b7d5e475a2c9dd1ccef2051527ae96e49447a3372f3ce"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output42.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output42.dat",
+      "bytes": 2112,
+      "sha256": "97b5b74dfd2fba180564b47f32f094df00bd1931f9aac5975c22bba8591d3017"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output43.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output43.dat",
+      "bytes": 2112,
+      "sha256": "790ac26252bea3288396f2b7aefc3edb467ae3b0fb7f5bed15ab8aa98c5325c8"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output44.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output44.dat",
+      "bytes": 2208,
+      "sha256": "05eb93bad126840440e37585f57944865d90781da09509a1ac2026cb606c953f"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output45.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output45.dat",
+      "bytes": 2208,
+      "sha256": "eb452dfb35315b68be73b563016e00aba5e033860410a0f2936f7f0a594f2707"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output46.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output46.dat",
+      "bytes": 2304,
+      "sha256": "f2fc543e39ad56eae23e00506f228907b60d3f518aec0e6f726fd74bdb4cd7a2"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output47.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output47.dat",
+      "bytes": 2304,
+      "sha256": "3cb18fef15a69c7b0a59c9140e6cfc701dbf0640b66ff7c3607fca8c6c8ad755"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output48.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output48.dat",
+      "bytes": 2496,
+      "sha256": "d6146dd604da3e60ede3f18155a6be6ea8471ee7dbf0f1bea49d50a170eafe70"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output49.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output49.dat",
+      "bytes": 2496,
+      "sha256": "2c30a0735e36ead94b3be54f6f081f4fcc473d1dadb45c582a24bf03e98d27c0"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output5.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output5.dat",
+      "bytes": 288,
+      "sha256": "a6a7e8ef15b6786fd1db1b615ccf258794b706cd6e065c50fd7c639279b9d1d8"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output50.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output50.dat",
+      "bytes": 2592,
+      "sha256": "9d5c32fb73f465c85cb7b521e4e08a04dc649c0fdf53ec320d4749fd710c73f0"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output51.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output51.dat",
+      "bytes": 2592,
+      "sha256": "cbe4730527120c01cf898dcf1c17de15e831db4bdcb1746904abc310a4f95d8f"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output52.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output52.dat",
+      "bytes": 2688,
+      "sha256": "26644736972913406736b338c7a494234ae2b245cee9a68bb4cef5608e705a9c"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output53.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output53.dat",
+      "bytes": 2688,
+      "sha256": "f46b000db4c9bd0197085c0073133a8eecc5096a20f752b6b4b83dedc51daa72"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output54.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output54.dat",
+      "bytes": 2880,
+      "sha256": "f192cefadb72d52d268b04d26efb8eb1bbcc57ab0067ad69c51eb0337c121e9f"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output55.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output55.dat",
+      "bytes": 2880,
+      "sha256": "2b27ba1474bdb520d752e8f91a55bacb7234330ec377dc4dc7230e2d3e14b632"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output56.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output56.dat",
+      "bytes": 3072,
+      "sha256": "9a56ec0ee08d67382f00ee52d7f7c1e0094442f4acd20f23f9f35a8f855524eb"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output57.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output57.dat",
+      "bytes": 3072,
+      "sha256": "bc97a0c279c5eb265e046b6bda45377be137b711c91118e1ea85e89b9a00af94"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output58.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output58.dat",
+      "bytes": 3168,
+      "sha256": "18b9c4a330826abfdd4c82e30a495fbd009f39804d9bd8cc8ecf8eae8e989d8f"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output59.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output59.dat",
+      "bytes": 3168,
+      "sha256": "394ff8521de7c9bc6e99f37ecfd76e2692e4da7af5bb3bfa4a46fed62d23f974"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output6.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output6.dat",
+      "bytes": 384,
+      "sha256": "1f05d9c68a4f50f083f258c71141ba765a835885911ef9c5644859baa6e0648e"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output60.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output60.dat",
+      "bytes": 3264,
+      "sha256": "b724c8a6318fc729bd8766482e02ab1c3efb864770e7896e053dfe9a7fe782ec"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output61.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output61.dat",
+      "bytes": 3264,
+      "sha256": "e70cfa19b3a851b2edfd0d84bcd07737092ea8df8e7087335902b13e6c2c02e5"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output62.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output62.dat",
+      "bytes": 3456,
+      "sha256": "26a0ef7accd741cdb583c8d2525cbfa9119e38e35f68bc82948fa41da237c65e"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output63.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output63.dat",
+      "bytes": 3456,
+      "sha256": "c46893421edcade2069c9b13bd3d97963cc3d11ccdf8f2a65f49b8783c8ec2b8"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output64.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output64.dat",
+      "bytes": 3648,
+      "sha256": "8d693f6f4f63840b3afbc758d418d6e1f655a39adab435931fbb3092fe35edfe"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output65.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output65.dat",
+      "bytes": 3648,
+      "sha256": "9c8f57924f50513fdb6de695dae94dfaf9a7e674f43533e06134967ae0aae132"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output66.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output66.dat",
+      "bytes": 3840,
+      "sha256": "d8ae356b42b28a7f1a562332ff8bc812dc6ffbd055ace81b82d1dc1c782e05d6"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output67.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output67.dat",
+      "bytes": 3840,
+      "sha256": "7b0b527503a8fb449613633b5763274a83e4640980db96a701e22e15481e680e"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output68.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output68.dat",
+      "bytes": 4032,
+      "sha256": "535b4dae7bf1c71c111a041e524682aaf00578432d06bf4acbe70212c3592b18"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output69.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output69.dat",
+      "bytes": 4032,
+      "sha256": "8fe7bfaa5583a98a2ad062fa8832d6ec748800088c550408e5a6bc179ea6b556"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output7.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output7.dat",
+      "bytes": 384,
+      "sha256": "00083279025b814042f61be193699027caa8f86e9d5d5d21c399ce5ecc541f82"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output70.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output70.dat",
+      "bytes": 4224,
+      "sha256": "221a84bb56bc7076dbc302bee534a9932c60f18da20187a0435d19b51420b40a"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output71.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output71.dat",
+      "bytes": 4224,
+      "sha256": "8832c81793e0397ddf74952c1f3d9d2235a3587afd0798e769e32e47d09ec1a6"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output72.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output72.dat",
+      "bytes": 4416,
+      "sha256": "5891695d87b0addfd6a4948324260dfb063df0de781c4be2ea4a5ad3899e9778"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output73.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output73.dat",
+      "bytes": 4416,
+      "sha256": "144031ee85473f343d219829d26b54175711dc1fb8c14c9a648fac99dfe28ecc"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output74.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output74.dat",
+      "bytes": 4608,
+      "sha256": "e844a721520cda0fdff440d4f425c30af47c4af38b37b4c307bbd2a67de56a96"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output75.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output75.dat",
+      "bytes": 4608,
+      "sha256": "b6a160d58d6f3a46925cdf795c19297b8eba30a390fc2cbdd4392b8dca8d704b"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output76.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output76.dat",
+      "bytes": 4992,
+      "sha256": "153df78e6bfaec6d79261728498fbaae99c8331a524daf3a9c1b907a241a9ded"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output77.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output77.dat",
+      "bytes": 4992,
+      "sha256": "263bf0a3c0f107fd49567df523e66ad10d72252a3401fe05889d077bcd37f331"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output78.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output78.dat",
+      "bytes": 5184,
+      "sha256": "a008e352ce1482b09e0bbbec58e60ca8b13183d8f482fb9d704fb7dc68973990"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output79.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output79.dat",
+      "bytes": 5184,
+      "sha256": "a09cbadc53870e3daa13517e8a8f2d773a21244c410cd6c57514845216a2dd26"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output8.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output8.dat",
+      "bytes": 480,
+      "sha256": "7db4cfe9aee7507997bf61b86d858910bfbd05a58d0dcc957b9c0fe2b7237958"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output80.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output80.dat",
+      "bytes": 5376,
+      "sha256": "72456b3044b7accbcb5bf82b6d70c65e8072ae530fb687ede4e21b83ef7f8a3f"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output81.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output81.dat",
+      "bytes": 5376,
+      "sha256": "e07009cf71050e3581c3eaec84fadce28acc4d3b7e8367fbb9c5b78c7ccbbf24"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output82.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output82.dat",
+      "bytes": 5760,
+      "sha256": "a08242578e427255d960912b463ffb1fffbda8c7362de93a9fb8af62abbaabe3"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output83.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output83.dat",
+      "bytes": 5760,
+      "sha256": "7fb9d506a17982aff8c9ed7928809b5338ae8a27502d14626daa858d00332fef"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output84.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output84.dat",
+      "bytes": 6144,
+      "sha256": "bb8cc2bc2d58f2c7d67bedd5e148019bab14ee0990b5e07754a3597a115a0bad"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output85.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output85.dat",
+      "bytes": 6144,
+      "sha256": "fb5313117b1c8d8343c0a7a8dffe54633fa29ad4b9de1555a07d7856444cb9b1"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output86.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output86.dat",
+      "bytes": 6336,
+      "sha256": "08645611dff0e4204dafab8fdf390d11720b6c68bd1468e9eff8d34dea2154e4"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output87.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output87.dat",
+      "bytes": 6336,
+      "sha256": "3c56cec8da513fba921964af4b424da29f7690b73c4299dd71cc2ba9fd7cdb38"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output88.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output88.dat",
+      "bytes": 6528,
+      "sha256": "56a031433d47aa7214420f85b921644a3edc2e795df838eaa7a93c3957be7dca"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output89.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output89.dat",
+      "bytes": 6528,
+      "sha256": "f6b25b49ea75ab07b06fce0b387e8affccb74773dd1201f82488d2ee11410a89"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output9.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output9.dat",
+      "bytes": 480,
+      "sha256": "ef313d33a5dff89d983511381d61a85ec8548a41b7bfa4503376997410c873af"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output90.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output90.dat",
+      "bytes": 6912,
+      "sha256": "817ee4ac29db18a462831b9b6e32ab86a78978313229b6dd533275c2eddf834f"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output91.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output91.dat",
+      "bytes": 6912,
+      "sha256": "75295b04946e42865de620a2d55a283f81913621b56a76c2b096602201f70ba0"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output92.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output92.dat",
+      "bytes": 7296,
+      "sha256": "a059f581f94634f6f5220bcd77104da1941d2500b646d8f5dc740d083d5e438b"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output93.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output93.dat",
+      "bytes": 7296,
+      "sha256": "5b81677671c5a64adcb1cd49462294ad859950f1790d7dc1e7da707021013c3e"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output94.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output94.dat",
+      "bytes": 7680,
+      "sha256": "7d27193c4dd127b7484882dd5866ee5d5e81b42cddb90ebc83f136cbbd4fa3c1"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output95.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output95.dat",
+      "bytes": 7680,
+      "sha256": "b7cbf322f4394f72cc90ee828f59308616f7c32748075984fd97e54edbfcfd46"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output96.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output96.dat",
+      "bytes": 8064,
+      "sha256": "b8dcb070992a707d4b7bbb2af74e623e30f6f1518f5c498d390de3a5bacd0e43"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output97.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output97.dat",
+      "bytes": 8064,
+      "sha256": "4854178b3dce85f912c1706a57630686a15cfd6837108691bf57f7bdd4b6ae37"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output98.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output98.dat",
+      "bytes": 8448,
+      "sha256": "974955a90d34ca2f97e8e1b4425f45c0a0af6e897e95f947a5c585800a66e3d1"
+    },
+    {
+      "original": "test_vectors/official/low_papr/low_papr_sequence_generator_test_output99.dat",
+      "path": "tests/vectors/sequences/low_papr/low_papr_sequence_generator_test_output99.dat",
+      "bytes": 8448,
+      "sha256": "09e19dee68fd06ac1e63735771e697509b4071001ce4170b92acdf07e8f203db"
+    },
+    {
+      "original": "test_vectors/official/low_papr/manifest.json",
+      "path": "tests/vectors/sequences/low_papr/manifest.json",
+      "bytes": 22991,
+      "sha256": "496c9f9ec54af795e2a22368bb5650054ad7367a06156214c903fdbb44849f99"
+    },
+    {
+      "original": "test_vectors/gold/README.md",
+      "path": "tests/vectors/sequences/gold/README.md",
+      "bytes": 1122,
+      "sha256": "97d2a0cf627ab786a4ef4b73e2f06c6587e60ea0d86e2a352079110f2724a86b"
+    }
+  ]
+}
