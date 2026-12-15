@@ -1,2 +1,4 @@
 * text=auto eol=lf
 *.dat binary
+tests/vectors/channel_processors/** -text -diff
+tests/vectors/channel_processors.json -text
