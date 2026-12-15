@@ -66,9 +66,11 @@ def verify(sha):
     root = runs[0].parent if len(runs) == 1 else OUTPUT / "missing"
     for name in MODULES:
         pair = read_result(root / name / "results.json")
+        # A missing peer fails the run without changing the other backend’s verdict.
+        ok = ok and pair.get("overall") == "PASS"
         for backend in ("numpy", "cupy"):
             result = read_result(root / name / f"{backend}.json")
-            valid = (pair.get("overall") == "PASS" and result.get("status") == "PASS"
+            valid = (result.get("status") == "PASS" and result.get("exit_code") == 0
                      and result.get("backend") == backend and result.get("module") == name
                      and result.get("git_commit") == sha)
             rows.append(row(name, backend, result.get("tests", {}), valid))

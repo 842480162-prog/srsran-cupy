@@ -78,3 +78,36 @@ def test_orin_workflow_contract():
     assert job["steps"][-1]["with"]["path"].endswith("/summary.json")
     assert job["steps"][-1]["with"]["retention-days"] == "14"
     assert "run_threeway" not in path.read_text()
+
+
+def test_missing_gpu_preserves_cpu_verdict(monkeypatch, tmp_path):
+    import orin_ci
+
+    out = tmp_path / "artifacts"
+    monkeypatch.setattr(orin_ci, "ROOT", tmp_path)
+    monkeypatch.setattr(orin_ci, "OUTPUT", out)
+    monkeypatch.setattr(orin_ci.subprocess, "check_output", lambda *a, **k: SHA)
+    stats = {"total": 2, "passed": 2}
+
+    def simulate(log, *args, backend="numpy"):
+        if log == "modules.log":
+            run = out / "run"
+            run.mkdir()
+            (run / "framework.json").write_text("{}")
+            for name in MODULES:
+                (run / name).mkdir()
+                (run / name / "results.json").write_text('{"overall":"FAIL"}')
+                cpu = dict(status="PASS", exit_code=0, backend="numpy", module=name,
+                           git_commit=SHA, tests=stats)
+                (run / name / "numpy.json").write_text(json.dumps(cpu))
+            return False
+        if backend == "numpy":
+            (out / "pytest-numpy.json").write_text(json.dumps(stats))
+            return True
+        return False
+
+    monkeypatch.setattr(orin_ci, "run", simulate)
+    assert not orin_ci.verify(SHA)
+    data = json.loads((out / "public/summary.json").read_text())
+    assert not data["ok"]
+    assert all(row["ok"] == (row["backend"] == "numpy") for row in data["rows"])
