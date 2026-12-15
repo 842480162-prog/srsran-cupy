@@ -1,5 +1,8 @@
 # srsran-cupy
 
+[![CPU CI](https://github.com/Triwalt/srsran-cupy/actions/workflows/ci-cpu.yml/badge.svg?branch=main)](https://github.com/Triwalt/srsran-cupy/actions/workflows/ci-cpu.yml)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
+
 课程实践以 CuPy 转写为基础目标，选取 [srsRAN Project](https://github.com/srsran/srsRAN_Project) release_25_10 的部分 NR 物理层算法。团队另做 NumPy 参考、可选 C++ 对照、同机延迟与工程集成。本次覆盖三个离线模块及 DMRS 到 OFDM 的接口回环。
 
 ## 在干净检出运行

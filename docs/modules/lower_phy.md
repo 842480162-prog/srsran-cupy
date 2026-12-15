@@ -13,6 +13,8 @@ restored = demodulate_grid(OfdmDemodulator(1, 12, 256, scale=1/256), samples, 1)
 xp.testing.assert_allclose(restored, grid, rtol=1e-5, atol=1e-5)
 ```
 
+调用 `modulate_grid` 和 `demodulate_grid` 前，请把输入准备为当前后端的数组（CPU 使用 `numpy.ndarray`，GPU 使用 `cupy.ndarray`），类型为 `complex64`。不接受普通 Python 列表。主机与设备之间的数据传输由调用方显式完成。
+
 包装函数最后一项为 `slot_idx=0`。调制接收单时隙 complex64 [P,S,K]，返回 [P,T]，解调反向。单端口也保留 P 轴。T 由配置、CP 和时隙确定。原对象按实例持有复用资源，调用方在同一设备复用实例，批量与单时隙独立比较。
 
 [向量旁表](../../tests/vectors/lower_phy.json)覆盖原 ofdm_mod、ofdm_dem 共 100 个文件。每端调制和解调各 25 组，最大绝对误差须小于参考峰值除以 4096 与下限的较大值，两个下限分别为 1e-6、1e-5。保留长度校验。独立测试 10 / 12 项，另加两项向量入口和两项端口回环，合计 14 / 16 项。
