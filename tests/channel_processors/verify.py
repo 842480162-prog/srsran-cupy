@@ -1,4 +1,4 @@
-"""运行全部处理器向量和两个同方向闭环，按需保存逐阶段结果。"""
+"""运行全部处理器向量、两个同向闭环和一个人工跨向闭环，保存逐阶段结果。"""
 
 import argparse
 import hashlib
@@ -60,17 +60,71 @@ def official(direction, index, folder=None):
     return row
 
 
+def cross_configs():
+    """人工对齐的单层测试，保留真实的下行 0 dB 和上行参考 +3 dB。"""
+    common = dict(
+        grid_n_rb=24,
+        numerology=0,
+        slot_index=6,
+        cp="normal",
+        rnti=1234,
+        n_id=321,
+        bwp_start_rb=0,
+        bwp_size_rb=24,
+        rb_start=4,
+        rb_count=12,
+        start_symbol=0,
+        nof_symbols=14,
+        modulation="QPSK",
+        nof_layers=1,
+        base_graph=2,
+        rv=0,
+        tbs_bits=1032,
+        tbs_lbrm_bytes=159749,
+        dmrs_type=1,
+        dmrs_scrambling_id=4321,
+        n_scid=1,
+        dmrs_symbols=[2],
+        cdm_groups_without_data=2,
+        reserved=[],
+        dmrs_reference="CRB0",
+        dc_position=None,
+        transform_precoding=False,
+        uci_harq_bits=0,
+        uci_csi1_bits=0,
+        uci_csi2_bits=0,
+        new_data=True,
+    )
+    return (
+        dict(common, direction="pdsch", rx_ports=[]),
+        dict(
+            common,
+            direction="pusch",
+            rx_ports=[0],
+            target_code_rate=273.5,
+            alpha=1.0,
+            beta_harq=20.0,
+            beta_csi1=6.25,
+            beta_csi2=6.25,
+            low_papr_n_id=None,
+        ),
+    )
+
+
 def loopback(direction, folder=None):
     dl = direction == "pdsch"
-    cfg = fixture(direction, 1 if dl else 0)[0]
+    if direction == "cross":
+        cfg, rx_cfg = cross_configs()
+    else:
+        cfg = rx_cfg = fixture(direction, 1 if dl else 0)[0]
     tb = ((xp.arange(cfg["tbs_bits"] // 8, dtype=xp.int32) * 37 + 19) % 256).astype(xp.uint8)
     original = to_host(tb).copy()
-    tx = (sch.pdsch_tx if dl else sch.pusch_tx_offline)(tb, cfg)
+    tx = (sch.pdsch_tx if cfg["direction"] == "pdsch" else sch.pusch_tx_offline)(tb, cfg)
     n = 1 << (12 * cfg["grid_n_rb"]).bit_length()
     link = sch.OfflineSlot(cfg["numerology"], cfg["grid_n_rb"], n)
     trace = link.roundtrip(tx.grid, cfg["slot_index"])
     xp.testing.assert_allclose(trace.rx_grid, tx.grid, rtol=1e-5, atol=1e-5)
-    rx = (sch.pdsch_rx_offline if dl else sch.pusch_rx)(trace.rx_grid, cfg)
+    rx = (sch.pdsch_rx_offline if dl else sch.pusch_rx)(trace.rx_grid, rx_cfg)
     check(rx.tb_crc_ok and np.array_equal(original, to_host(rx.tb_bytes)), direction + " TB/CRC")
     check(
         np.array_equal(
@@ -78,8 +132,16 @@ def loopback(direction, folder=None):
         ),
         direction + " independent CRC",
     )
-    row = dict(direction=direction, passed=True, bits=cfg["tbs_bits"], fft=n, config=cfg,
-               tb_crc_ok=bool(rx.tb_crc_ok), input_sha256=hashlib.sha256(original.tobytes()).hexdigest())
+    row = dict(
+        direction=direction,
+        passed=True,
+        bits=cfg["tbs_bits"],
+        fft=n,
+        config=cfg,
+        rx_config=rx_cfg,
+        tb_crc_ok=bool(rx.tb_crc_ok),
+        input_sha256=hashlib.sha256(original.tobytes()).hexdigest(),
+    )
     if folder:
         stages = {"tx_" + k: v for k, v in tx.stages.items()}
         stages.update({"rx_" + k: v for k, v in rx.stages.items()})
@@ -101,18 +163,24 @@ def main():
             row = official(direction, i, args.output)
             print(row["name"], "PASS", flush=True)
             rows.append(row)
-    loops = [loopback(d, args.output) for d in COUNTS]
+    loops = [loopback(d, args.output) for d in (*COUNTS, "cross")]
     report = dict(
         backend=xp.__name__,
         version=xp.__version__,
         python=sys.version.split()[0],
         device=xp.cuda.runtime.getDeviceProperties(xp.cuda.Device().id)["name"].decode()
-        if xp.__name__ == "cupy" else "CPU",
+        if xp.__name__ == "cupy"
+        else "CPU",
         hashes={
             p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-            for p in sorted([*ROOT.glob("src/srsran_cupy/**/*.py"),
-                             *ROOT.glob("src/srsran_cupy/**/*.json"), *HERE.glob("*.py"),
-                             ROOT / "tests/vectors/channel_processors.json"])
+            for p in sorted(
+                [
+                    *ROOT.glob("src/srsran_cupy/**/*.py"),
+                    *ROOT.glob("src/srsran_cupy/**/*.json"),
+                    *HERE.glob("*.py"),
+                    ROOT / "tests/vectors/channel_processors.json",
+                ]
+            )
         },
         release="release_25_10",
         cases=rows,

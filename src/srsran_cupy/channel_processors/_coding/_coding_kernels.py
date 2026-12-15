@@ -1,6 +1,7 @@
 """在 CUDA 上处理信道编码数据，各 CB 由独立 CTA 译码；主机端不做载荷比特运算。"""
 
-import cupy as cp
+from functools import lru_cache
+from ...common.backend import xp as cp
 
 SOURCE = r'''
 extern "C" __global__ void recover(const signed char* x, const int* idx,
@@ -226,8 +227,6 @@ extern "C" __global__ void llr_stats(const signed char* x, int* stats, int n) {
  }
 }
 '''
-_module = cp.RawModule(code=SOURCE, options=('--std=c++11',))
-
-
+@lru_cache(maxsize=32)
 def kernel(name):
-    return _module.get_function(name)
+    return cp.RawKernel(SOURCE, name, options=('--std=c++11',))

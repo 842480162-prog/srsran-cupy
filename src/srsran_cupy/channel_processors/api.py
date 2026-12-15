@@ -3,7 +3,7 @@
 迁移自本地 channel_processors_交付/src/rfai_sch/api.py，沿用项目 AGPL-3.0 许可。"""
 
 from dataclasses import dataclass, field, fields
-from typing import Any, Literal, Mapping
+from typing import Any, Dict, Literal, Mapping, Optional, Tuple
 import math
 
 
@@ -12,8 +12,8 @@ class ReservedRE:
     rb_begin: int
     rb_end: int
     rb_stride: int
-    re_offsets: tuple[int, ...]
-    symbols: tuple[int, ...]
+    re_offsets: Tuple[int, ...]
+    symbols: Tuple[int, ...]
 
     @classmethod
     def from_dict(cls, value: Mapping):
@@ -59,12 +59,12 @@ class SchConfig:
     dmrs_type: Literal[1, 2]
     dmrs_scrambling_id: int
     n_scid: int
-    dmrs_symbols: tuple[int, ...]
+    dmrs_symbols: Tuple[int, ...]
     cdm_groups_without_data: int
-    reserved: tuple[ReservedRE, ...]
+    reserved: Tuple[ReservedRE, ...]
     dmrs_reference: Literal['CRB0', 'PRB0']
-    rx_ports: tuple[int, ...]
-    dc_position: int | None
+    rx_ports: Tuple[int, ...]
+    dc_position: Optional[int]
     transform_precoding: bool
     uci_harq_bits: int
     uci_csi1_bits: int
@@ -152,13 +152,13 @@ class DecoderOptions:
 @dataclass
 class TxResult:
     grid: Any
-    stages: dict[str, Any] = field(default_factory=dict)
-    diagnostics: dict[str, Any] = field(default_factory=dict)
+    stages: Dict[str, Any] = field(default_factory=dict)
+    diagnostics: Dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass
 class RxResult:
     tb_bytes: Any
     tb_crc_ok: bool
-    stages: dict[str, Any] = field(default_factory=dict)
-    diagnostics: dict[str, Any] = field(default_factory=dict)
+    stages: Dict[str, Any] = field(default_factory=dict)
+    diagnostics: Dict[str, Any] = field(default_factory=dict)

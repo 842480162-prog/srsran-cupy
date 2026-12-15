@@ -67,11 +67,15 @@ def load(direction):
     cases = []
     for i, (line, keys) in enumerate(zip(lines, names)):
         dl = direction == "pdsch"
-        roles = ("input_transport_block", "output_grid") if dl else (
-            "input_grid", "tb", "harq", "csi1", "csi2"
+        roles = (
+            ("input_transport_block", "output_grid")
+            if dl
+            else ("input_grid", "tb", "harq", "csi1", "csi2")
         )
-        check(keys == [f"{direction}_processor_test_{role}{i}.dat" for role in roles],
-              "case numbering or role")
+        check(
+            keys == [f"{direction}_processor_test_{role}{i}.dat" for role in roles],
+            "case numbering or role",
+        )
         parts = [raw[k] for k in keys]
         cfg = parse_dl(line, len(parts[0]))[0] if dl else parse_ul(line, len(parts[1]) * 8)
         cases.append((cfg, parts))

@@ -12,6 +12,9 @@ from srsran_cupy import channel_processors as sch
 
 
 class TestProcessors(unittest.TestCase):
+    def test_cross_direction_identity_channel(self):
+        loopback("cross")
+
     def test_changed_payload_keeps_pilots(self):
         cfg, tb, _ = fixture("pdsch", 1)
         plan = sch.plan_resources(cfg)
@@ -19,10 +22,12 @@ class TestProcessors(unittest.TestCase):
         changed[0] ^= 128
         before = sch.pdsch_tx(xp.asarray(tb.copy()), cfg).grid
         after = sch.pdsch_tx(xp.asarray(changed), cfg).grid
-        xp.testing.assert_array_equal(before[:, plan.dmrs_l, plan.dmrs_k[0]],
-                                      after[:, plan.dmrs_l, plan.dmrs_k[0]])
-        self.assertTrue(bool(xp.any(before[:, plan.data_l, plan.data_k] !=
-                                    after[:, plan.data_l, plan.data_k])))
+        xp.testing.assert_array_equal(
+            before[:, plan.dmrs_l, plan.dmrs_k[0]], after[:, plan.dmrs_l, plan.dmrs_k[0]]
+        )
+        self.assertTrue(
+            bool(xp.any(before[:, plan.data_l, plan.data_k] != after[:, plan.data_l, plan.data_k]))
+        )
 
     def test_wrong_rnti_fails_crc(self):
         cfg, grid, _ = fixture("pusch", 0)
