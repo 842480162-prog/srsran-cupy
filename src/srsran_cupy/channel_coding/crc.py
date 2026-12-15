@@ -50,7 +50,7 @@ def crc_bits(bits, kind, *, xp=None):
     """Return CRC bits in transmission order."""
     xp = array_module(xp)
     polynomial = POLYNOMIALS[kind]
-    shifts = xp.arange(polynomial.bit_length() - 2, -1, -1, dtype=xp.uint32)
+    shifts = xp.arange(polynomial.bit_length() - 2, -1, -1, dtype=xp.int32).astype(xp.uint32)
     return ((crc_remainder(bits, kind, xp=xp)[..., None] >> shifts) & 1).astype(xp.uint8)
 
 
