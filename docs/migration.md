@@ -95,4 +95,4 @@ python -B tools/run_tests.py --modules group7 --backend both --warmup 5 --repeat
 
 ## 评审与后续
 
-公共接口、CI 方案及模块说明仍待团队评审。GitHub Actions、独立普通 GPU Runner、Python 3.8 的 OFDM 提示任务及合入后复测均需单列。完整链路、常驻显存目标与 RFSoC 留待后续验证。本表不作为未来主线提交的实测。
+公共接口、CI 方案及模块说明仍待团队评审。GitHub Actions、Orin 自动回归、Python 3.8 的 OFDM 提示任务及合入后复测均需单列。完整链路、常驻显存目标与 RFSoC 留待后续验证。本表不作为未来主线提交的实测。

@@ -70,7 +70,7 @@ flowchart LR
 
 ### Milestone 1（M1）：公共接口与 CI 基础设施定稿
 - 定稿 [`RFC 0001`](../rfcs/0001-common-interface.md)（解决 5 项未决接口问题：批处理维度、多端口约定、LLR 类型、显存预算、公共 dataclass 位置）。
-- 定稿 [`RFC 0002`](../rfcs/0002-ci-and-hardware-verification.md)，跑通 Layer 1 GitHub Actions CPU CI，并由 1 号评估是否接入实验室 Layer 2 Self-Hosted Runner。
+- 定稿 [`RFC 0002`](../rfcs/0002-ci-and-hardware-verification.md)，跑通 Layer 1 GitHub Actions CPU CI，由 1 号负责 Orin 自动回归和独立正式验收。
 - 完成 3 号模块 v2（`9b495c0`）在 Orin NX 上的实机三方复测（CuPy vs NumPy vs srsRAN C++）。
 
 ### Milestone 2（M2）：各核心模块接入与单模块验收

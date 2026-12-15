@@ -17,7 +17,7 @@ SRSRAN_CUPY_BACKEND=numpy python -m pytest -q -ra -m "not gpu"
 python -B tools/run_tests.py --backend numpy --no-bench
 ```
 
-在已准备好匹配 CUDA 的 CuPy 环境中，先激活环境，再运行以下命令。Orin 沿用已有环境。显式请求 GPU 时必须完成设备实算。运行产物在 `artifacts/`，每次新建目录。注册模块通过统一框架运行，公共测试、联调与框架自测另跑。
+在已准备好匹配 CUDA 的 CuPy 环境中，先激活环境，再运行以下命令。Orin 正式验收沿用原环境，[合入后正确性回归](docs/ci-self-hosted-setup.md)使用独立环境，默认关闭。显式请求 GPU 时必须完成设备实算。运行产物在 `artifacts/`，每次新建目录。注册模块通过统一框架运行，公共测试、联调与框架自测另跑。
 
 ```bash
 python -B tools/run_tests.py --backend both --no-bench

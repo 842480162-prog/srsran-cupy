@@ -19,7 +19,7 @@
 | Orin 归档 `group4-orin-20261215-125826` | **已完成并归档**。`stdlib-direct` 分进程调用原测试函数及夹具，NumPy 745 项、CuPy 511 项，合计 1,256 项通过，0 失败，0 跳过 |
 | 历史原版 `run_acceptance.py` | 前次缺少 pytest。此前补测时原环境已有 pytest 9.2.0，正式入口通过 745 + 511，0 失败、0 跳过。保留 `orin_acceptance.json` |
 | 补充验证 | 两份原性能脚本及 CPU、GPU 单 RB 示例均运行成功。C++ 对照 9/9，仅覆盖 Gold 4 项、低 PAPR 4 项和 PBCH 生成并映射 1 项 |
-| 迁移版 | 见[迁移核对](migration.md)。保留原 6 文件，新增 3 项公共调用，每端分别核对。合入后须另记实际 SHA、普通 GPU、Orin 和联调状态 |
+| 迁移版 | 见[迁移核对](migration.md)。保留原 6 文件，新增 3 项公共调用，每端分别核对。合入后须另记实际 SHA、Orin 自动回归、正式验收 和联调状态 |
 
 
 原交付记录只作历史基线。读者可在公共检出中通过 [统一框架](../tools/README.md) 核对 585 份原文件和实际执行覆盖，无需交付目录或运行归档。
@@ -265,4 +265,4 @@ python -B tools/run_tests.py --modules group4 --backend both --no-cpp --warmup 5
 
 ## 7. PR 与验收记录
 
-在[模板](../.github/PULL_REQUEST_TEMPLATE.md)关联 `Refs #6`，附原交付版本、[向量旁表](../tests/vectors/sequences.json)、本次提交、命令、每端计数和双端原始输出位置。分开记录 745 → 748 与 511 → 514，解释新增项。性能仅覆盖 Gold 四项、低 PAPR 四项、PBCH 生成与映射一项。记录实际输入摘要和同步范围。上游接口确认、合入 SHA、普通 GPU、合入后的 Orin 各占独立栏，未完成的项目保留待测。
+在[模板](../.github/PULL_REQUEST_TEMPLATE.md)关联 `Refs #6`，附原交付版本、[向量旁表](../tests/vectors/sequences.json)、本次提交、命令、每端计数和双端原始输出位置。分开记录 745 → 748 与 511 → 514，解释新增项。性能仅覆盖 Gold 四项、低 PAPR 四项、PBCH 生成与映射一项。记录实际输入摘要和同步范围。上游接口确认、合入 SHA、Orin 自动回归、合入后的正式验收 各占独立栏，未完成的项目保留待测。
