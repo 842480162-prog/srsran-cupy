@@ -1,0 +1,36 @@
+# RFC 0004 共享信道处理器与离线链路
+
+- 状态为草案，关联 [任务 #11](https://github.com/Triwalt/srsran-cupy/issues/11)
+- 9 号起草，供 1–9 号接口负责人评审，整体联调由 1 号协调
+- 创建于 2026-12-15
+
+## 1. 动机
+
+资源分配、导频功率、控制信息和预编码约定会影响链路两端。统一入口要能分开验证下行发射、上行接收和 OFDM 环回，保留定位差异所需的原始数组。
+
+## 2. 拟议接口
+
+- 调用方在导入前选择公共后端。处理器使用[模块说明](../docs/modules/channel_processors.md)中的四个函数，配置和结果字段见 [api.py](../src/srsran_cupy/channel_processors/api.py)、[ul.py](../src/srsran_cupy/channel_processors/ul.py)。字典承载完整链路配置，SchConfig 只验证基础单层字段。接口返回的 stages 不复用为下一次调用的输出缓存。
+- 共享网格为 complex64[P,14,K]，K 从 Point A 起算。3 号 OFDM 是网格和波形之间唯一的转换边界。收端补一次 1/N。端口数不改变上行码字长度。
+- TB 在入口和出口按 MSB 在前打包。编码、调制和短块输出按位用 uint8。LLR 正值倾向 0，零表示未知。量化限幅 ±120，编码适配层另识别固定 ±127。CRC 生成按名称选择 CRC16、CRC24A、CRC24B。
+- 上行先均衡、解调、解扰，再解复用。小 ACK 穿孔保留 UL-SCH 位置并把对应 LLR 清零。TB 校验和各控制字段状态分别上报。上层应同时核对 CRC 和预期比特。
+
+## 3. 对照 srsRAN
+
+以 release_25_10 的 tests/unittests/phy/upper/channel_processors/{pdsch,pusch} 中 processor 声明和原始归档为输入，路径与哈希见[清单](../tests/vectors/channel_processors.json)。每个下行例有打包 TB 和目标网格，上行例有输入网格、TB、HARQ、CSI1、CSI2。网格每记录 12 字节，依次为端口 u8、符号 u8、子载波小端 u16 和小端 complex64。空位置补零，重复坐标或非法记录直接报错。
+
+lib/ran/precoding/precoding_codebooks.cpp 的 make_identity(L) 约定为 I/√L。保留该默认值。归档回放在配置中统一显式提供 I，按每端口幅度核验。两者多层时不同，禁止根据输出拟合增益。当前只处理方形缩放单位阵。
+
+## 4. 验收
+
+[向量测试](../tests/channel_processors/test_processor_vectors.py) 直接运行或由 pytest 收集。下行 24 例要求支撑集一致，原始和 BF16 兼容网格最大复误差均严格小于 √2/256。上行 27 例按字节和逐位核对 TB、控制字段及状态，另独立复算 CRC。无噪声测试要求原始 TB 完全恢复，并核对附加的 CRC 比特。另测改变 TB 不改变导频、错误 RNTI 不能通过 CRC。保存方式和复跑命令见模块说明。
+
+## 5. 备选方案
+
+若只做同向环回，可以保留各方向完整的导频功率约定，但无法检查任务单指定的跨向调用。因此补充一例人工对齐资源的跨向 QPSK 环回，分别报告结果。上行参考导频较下行高 3 dB，此时星座幅度有系统差异，不能推广到高阶 QAM。
+
+## 6. 未决问题
+
+- 1 号确认注册表、处理器函数与可复用对象边界，以及 Orin 显存和同步预算。
+- 2、4、5、6、7、8 号确认各自公共实现替换范围、数据寿命和误差检查。8、9 号需先约定非对角预编码矩阵的层和端口维。
+- 1、9 号确认是否需要跨向高阶 QAM，若需要，应先确定收发两端导频功率配置。
