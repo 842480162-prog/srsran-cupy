@@ -14,8 +14,9 @@
 | [OFDM](../tests/vectors/lower_phy.json) | 100 | 上游 `tests/unittests/phy/lower/modulation/` 中的 `ofdm_modulator_test_data.tar.gz`、`ofdm_demodulator_test_data.tar.gz`。各有 25 对输入与输出，沿用公共提交 `9b495c0` |
 | [序列](../tests/vectors/sequences.json) | 585 | 458 个 DMRS 文件、118 个低 PAPR 文件、6 个参数头、2 份提取清单和 1 份 [Gold 依据](../tests/vectors/sequences/gold/README.md)。Gold 的[独立递推](../tests/sequences/test_gold.py)在线生成 60 组期望值 |
 | [公共编码](../tests/vectors/channel_coding.json) | 9 | 3 个官方子包、3 个参数头、2 份上游 C++ 测试源和 1 份 [Polar 生成结果](../tests/vectors/channel_coding/polar_release_25_10.json)。短块编码、检测与 UCI 译码分别包含 19、19、160 对输入和输出 |
+| [共享信道处理器](../tests/vectors/channel_processors.json) | 4 | 两份参数头与两个归档，含 183 个数据文件，覆盖 PDSCH 24 例及 PUSCH 27 例 |
 
-共 694 个原文件和 3 份旁表。旁表记录原相对路径、仓库路径、大小和原始 SHA-256。原文中的旧路径保留在原件内，实际导入及目录映射见[序列说明](modules/sequences.md)。默认验证同时核对缺失、多余、重复及损坏的文件。
+统一框架核验前三项共 694 个原文件和 3 份旁表。9 号由 [处理器测试](../tests/channel_processors/test_processor_vectors.py)独立核验。全仓合计 698 个文件和 4 份旁表。旁表记录原相对路径、仓库路径、大小和原始 SHA-256。原文中的旧路径保留在原件内，实际导入及目录映射见[序列说明](modules/sequences.md)。默认验证同时核对缺失、多余、重复及损坏的文件。
 
 ```bash
 python -B tools/run_tests.py --backend numpy --no-bench

@@ -19,7 +19,7 @@ xp.testing.assert_array_equal(bits, x)
 
 [向量旁表](../../tests/vectors/channel_coding.json)对应 release_25_10 的三个原子包、三个参数头、两个 C++ 测试源、Polar 参考 JSON。原 9 个 TestCase 方法仍按逐位、CRC 和有效标志断言，内部共 458 次输入记录。保留种子 25、46、47，逐类计数见[适配器](../../tools/adapters/channel_coding.py)。pytest 的 subtests 单列，新增 1 个公共批量用例。16 项 UCI 延迟按原批量 1、32 分列。
 
-作者接管前请复核双端输入摘要、Polar 各阶段、短块特殊值与 UCI 无效路径。[6 号 LDPC](https://github.com/Triwalt/srsran-cupy/issues/8) 待接入。后续独立 PR 再核对公共 CRC 与该模块的同输入结果。本次仅验证公共 CRC 和 UCI 等模块内功能。
+作者接管前请复核双端输入摘要、Polar 各阶段、短块特殊值与 UCI 无效路径。[6 号 LDPC](https://github.com/Triwalt/srsran-cupy/issues/8) 待接入。后续独立 PR 再核对公共 CRC 与该模块的同输入结果。[9 号联调](../../tests/integration/test_processor_bridges.py)另测公共 CRC16、CRC24A 和 CRC24B。
 
 ## 独立复核
 

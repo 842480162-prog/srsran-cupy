@@ -3,7 +3,7 @@
 [![CPU CI](https://github.com/Triwalt/srsran-cupy/actions/workflows/ci-cpu.yml/badge.svg?branch=main)](https://github.com/Triwalt/srsran-cupy/actions/workflows/ci-cpu.yml)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
 
-课程实践以 CuPy 转写为基础目标，选取 [srsRAN Project](https://github.com/srsran/srsRAN_Project) release_25_10 的部分 NR 物理层算法。团队另做 NumPy 参考、可选 C++ 对照、同机延迟与工程集成。本次覆盖三个离线模块及 DMRS 到 OFDM 的接口回环。
+课程实践以 CuPy 转写为基础目标，选取 [srsRAN Project](https://github.com/srsran/srsRAN_Project) release_25_10 的部分 NR 物理层算法。团队另做 NumPy 参考、可选 C++ 对照、同机延迟与工程集成。统一框架已注册 3、4、7 号模块。全仓 pytest 还覆盖 [9 号共享信道处理器](docs/modules/channel_processors.md)和跨模块回环。
 
 ## 在干净检出运行
 
@@ -22,7 +22,7 @@ python -B tools/run_tests.py --backend numpy --no-bench
 ```bash
 python -B tools/run_tests.py --backend both --no-bench
 python -B tools/run_tests.py --backend both --no-cpp
-SRSRAN_CUPY_BACKEND=cupy python -m pytest -q -m "not cpu" tests/common tests/integration tools/tests
+SRSRAN_CUPY_BACKEND=cupy python -m pytest -q -m "not cpu" tests/common tests/integration tests/channel_processors tools/tests
 ```
 
 | 注册键 | 公共包 `srsran_cupy.` 下的入口 | 说明 |
@@ -35,7 +35,7 @@ SRSRAN_CUPY_BACKEND=cupy python -m pytest -q -m "not cpu" tests/common tests/int
 
 ## 维护与复现
 
-1 号负责首次集中迁移、公共接口、验收框架和资源协调。算法及原测试归原作者，作者复核后接管所属模块。2、5、8、9 号提交时参照 [4 号接入范例](docs/srsran-cupy标准模块接入范例-4号序列与DMRS.md)。
+1 号负责首次集中迁移、公共接口、验收框架和资源协调。算法及原测试归原作者，作者复核后接管所属模块。2、5、8 号提交时参照 [4 号接入范例](docs/srsran-cupy标准模块接入范例-4号序列与DMRS.md)。
 
 [交付规范 v0.7](docs/srsran-cupy项目结构与交付规范-v0.7.md) · [贡献流程](CONTRIBUTING.md) · [分工与链路](docs/architecture-and-roadmap.md) · [RFC](rfcs/README.md) · [统一测试与 C++](tools/README.md) · [迁移复核](docs/migration.md)
 

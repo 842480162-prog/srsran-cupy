@@ -7,7 +7,7 @@
 ## 1. 目标平台与统一技术约束
 
 - **硬件平台**：NVIDIA Jetson Orin NX 8GB（Ampere `sm_87`，1024 CUDA Cores，8 GB CPU/GPU 共享 LPDDR5 内存）
-公共验收使用 Python 3.10，3.8 仅保留 OFDM 兼容提示。双端接口遵循 [RFC 0001](../rfcs/0001-common-interface.md)。下图为目标链路，当前可复现 3、4、7 号模块及 DMRS 网格与 OFDM 的联调。
+公共验收使用 Python 3.10，3.8 仅保留 OFDM 兼容提示。双端接口遵循 [RFC 0001](../rfcs/0001-common-interface.md)。下图为目标链路，当前可复现 3、4、7、9 号模块及 DMRS 网格与 OFDM 的联调。
 - **开源合规**：遵循上游 srsRAN Project 协议采用 **AGPL-3.0**；**严禁**向公开仓库提交未授权材料、实验室私有密钥或个人隐私信息。
 
 ---
@@ -62,7 +62,7 @@ flowchart LR
 | **6 号** | `channel_coding/ldpc/` | `channel_coding/ldpc` | LDPC、码块分段、速率匹配/反匹配、译码 | BG1/BG2 选定参数通过官方对照；无噪声恢复原比特并通过 CRC | 依赖 7 号公共 CRC；对接 2、9 号 | 待接入，独立 PR |
 | **7 号** | `channel_coding/` | `channel_coding` | 公共 CRC、Polar、交织、短块与 UCI 编码 | CRC 及编解码比特一致；交织、速率匹配和译码分别具备独立验证 | 为 6、9 号提供公共 CRC | 已迁移，待作者复核 |
 | **8 号** | `precoding/` | `generic_functions/precoding` | 层映射、预编码、变换预编码、选定码本 | 层/端口顺序、矩阵方向和归一化正确，与 5 号完成选定 2×2 离线验证 | 与 5 号联合验证 2×2；对接 2、3、9 号 | 待接入本仓 |
-| **9 号** | `channel_processors/` | `channel_processors` | PDSCH 发送、PUSCH 接收链装配及离线测试对端，配合 1 号联调 | 官方信道向量通过；保存逐阶段结果，无噪声恢复输入比特并通过 CRC，向 1 号提交链路测试入口 | 集成 2–8 号全部模块，交付 1 号实机验证 | 待上游模块齐备后装配 |
+| **9 号** | `channel_processors/` | `channel_processors` | PDSCH 发送、PUSCH 接收链装配及离线测试对端，配合 1 号联调 | 官方信道向量通过；保存逐阶段结果，无噪声恢复输入比特并通过 CRC，向 1 号提交链路测试入口 | 集成 2–8 号全部模块，交付 1 号实机验证 | [已接入离线链路](modules/channel_processors.md)，待统一框架注册 |
 
 ---
 

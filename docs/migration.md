@@ -1,6 +1,6 @@
 # 首批模块迁移与验证
 
-以公共主线 `d45f48b` 为基点。1 号负责公共接口、统一框架、CI、集成与板上复测。3、4、7 号保留算法及原测试的维护权，待各作者复核后接管。6 号 LDPC 待接入，后续通过独立 PR 提交，暂不开展与公共 CRC 的跨模块验证。其余接入安排见[路线图](architecture-and-roadmap.md)。
+首次迁移以公共主线 `d45f48b` 为基点，评审期间同步了 [PR #14](https://github.com/Triwalt/srsran-cupy/pull/14) 合入后的 `1e19889`。1 号负责公共接口、统一框架、CI、集成与板上复测。3、4、7 号保留算法及原测试的维护权，待各作者复核后接管。6 号 LDPC 待接入，后续通过独立 PR 提交，暂不开展与公共 CRC 的跨模块验证。其余接入安排见[路线图](architecture-and-roadmap.md)。
 
 ## 变更与复核重点
 
@@ -8,6 +8,10 @@
 - [4 号序列](modules/sequences.md)从 0.2.0 迁入。保留独立 Gold 递推、低 PAPR 公式与全部 DMRS 坐标、增益及功率断言。作者复核种子批量、偏移、PUSCH 增益和映射保护。
 - [7 号公共编码](modules/channel_coding.md)保留 9 个 unittest 方法，按内部 458 次输入逐项记录，另测公共 CRC 和 UCI 批量回环。作者复核特殊占位值、Polar 各阶段与无效路径。
 - 新的[联调测试](../tests/integration/test_dmrs_ofdm.py)在 12 RB 网格的首尾 RB、两个符号映射 24 个 PDSCH 导频。通过公共 OFDM 调制、解调，检查整个网格和提取顺序。完整 PDSCH/PUSCH 链路另行验收。
+
+## 评审期间的联调
+
+[9 号处理器](modules/channel_processors.md)已纳入全仓 pytest，统一框架仍单独核验 3、4、7 号。新增[联调用例](../tests/integration/test_processor_bridges.py)检查 4 号 Gold 和 7 号 CRC 的调用及后端，并将该路径的弃用警告视为失败。CRC 位移量先以 int32 递减生成，再转为 uint32，避免将负步长直接转换为无符号数。下方历史测试和计时保留对应提交的原始范围。
 
 ## 复现与环境
 
@@ -47,7 +51,7 @@ python -B tools/run_tests.py --modules group7 --backend both --warmup 5 --repeat
 
 - OFDM 最大绝对误差按原日志精度，调制两端均为 1.06e-3，解调分别为 6.87e-6 和 6.96e-6。每组均严格小于该组原阈值。
 - DMRS 依次覆盖 PBCH 38、PDCCH 60、PDSCH 192、PUSCH 144 和 PUCCH 24 组。两端头文件增益下最大绝对误差均为 1.37621e-5，来自 PUSCH。按[原增益差判据](srsran-cupy标准模块接入范例-4号序列与DMRS.md)和精确 √2 双检，后者最大误差 1.333e-7。Gold 逐位一致，低 PAPR 官方向量绝对误差上限 1e-5。
-- 公共编码两端内部输入摘要同为 `19b50828fb08026bfafb59826030f6d22b33994ed1fe293ceef6bee060ce70af`。CuPy 报告 105 条整数越界转换弃用警告，其中原测试 101 条、公共测试 4 条。升级前由 7 号复核。
+- 公共编码两端内部输入摘要同为 `19b50828fb08026bfafb59826030f6d22b33994ed1fe293ceef6bee060ce70af`。CuPy 报告 105 条整数越界转换弃用警告，其中原测试 101 条、公共测试 4 条。这是修复前的记录。
 
 ## 同机计时
 

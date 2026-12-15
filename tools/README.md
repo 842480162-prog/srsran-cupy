@@ -11,7 +11,7 @@ python -B tools/run_tests.py --modules group4 --backend both --no-cpp
 SRSRAN_UPSTREAM_ROOT="$UPSTREAM" python -B tools/run_tests.py --modules group3 --backend both --warmup 20 --repeats 100
 ```
 
-最后一行需先将 UPSTREAM 设为 release_25_10 源码根目录。按环境逐条选用命令。`--backend` 取 numpy、cupy、both（默认）。`--modules` 省略时运行所有已注册模块，按 3、4、7 号和所选后端启动独立 worker。公共测试、框架自测和 [DMRS → OFDM](../tests/integration/test_dmrs_ofdm.py) 在全仓 pytest 中另跑。6 号 LDPC 待接入。`--no-bench` 只做正确性，`--no-cpp` 只关闭原生对照。未指定上游目录时，基本计时不依赖编译环境。
+最后一行需先将 UPSTREAM 设为 release_25_10 源码根目录。按环境逐条选用命令。`--backend` 取 numpy、cupy、both（默认）。`--modules` 省略时运行所有已注册模块，按 3、4、7 号和所选后端启动独立 worker。公共测试、框架自测、[9 号处理器](../docs/modules/channel_processors.md)和[跨模块联调](../tests/integration)在全仓 pytest 中另跑。6 号 LDPC 待接入。`--no-bench` 只做正确性，`--no-cpp` 只关闭原生对照。未指定上游目录时，基本计时不依赖编译环境。
 
 ## 怎样查失败
 
