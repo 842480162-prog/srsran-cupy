@@ -13,7 +13,7 @@ body:
         - Group 3（OFDM 调制解调 / CP / 资源网格）
         - Group 4（Gold / 低 PAPR / DMRS 序列与映射）
         - Group 5（信道与噪声估计 / 插值 / 均衡）
-        - Group 6（LDPC / 分段 / 速率匹配 / 译码）
+        - Group 6（待接入，LDPC / 分段 / 速率匹配 / 译码）
         - Group 7（CRC / Polar / 交织 / 短块 / UCI）
         - Group 8（层映射 / 预编码 / 变换预编码 / 码本）
         - Group 9（PDSCH / PUSCH 链路装配与对端）
@@ -23,7 +23,7 @@ body:
     id: srsran_entry
     attributes:
       label: 对应 srsRAN 官方源码入口
-      placeholder: "例如：lower/modulation 或 channel_coding/ldpc"
+      placeholder: "例如：lower/modulation 或 channel_coding/polar"
     validations:
       required: true
   - type: textarea
@@ -40,7 +40,7 @@ body:
       value: |
         - [ ] 通过 srsRAN 官方单元测试向量（CuPy + NumPy 双后端）
         - [ ] 完成至少一项独立参考验证（数学公式 / MATLAB 参考 / 无噪声闭环）
-        - [ ] 通过 GitHub Actions Layer 1 CPU CI（Python 3.8 & 3.10）
+        - [ ] 通过 GitHub Actions Layer 1 CPU CI（Python 3.10 必测，3.8 仅 OFDM 提示）
         - [ ] 完成与上下游模块或 1 号统一入口的接口对齐
         - [ ] 完成 Jetson Orin NX 实机验证并记录耗时/显存/误差
     validations:
