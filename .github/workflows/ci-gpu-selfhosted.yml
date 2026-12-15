@@ -8,9 +8,8 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: srsran-cupy-orin
-  queue: max
+# One dedicated runner plus a host-side lock serializes runs.
+# A shared concurrency group could discard an earlier pending commit.
 
 jobs:
   verify:
