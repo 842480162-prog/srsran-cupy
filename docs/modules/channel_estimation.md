@@ -7,9 +7,12 @@
 
 ## 1. 当前交付范围与公共接口
 
-本阶段完成 `equalization` 模块的双后端（NumPy / CuPy）迁入与验证：
-- **公共函数入口**：`srsran_cupy.channel_estimation.equalize(rx_symbols, ch_estimates, noise_var, algorithm="ZF", tx_scaling=1.0)`
+本阶段完成 `equalization` 与 `channel_estimator` 双后端（NumPy / CuPy）迁入与验证：
+- **均衡公共入口**：`srsran_cupy.channel_estimation.equalize(rx_symbols, ch_estimates, noise_var, algorithm="ZF", tx_scaling=1.0)`
   - 返回 `(eq_symbols, eq_noise_vars)`，保留在当前后端设备上（`complex64` 与 `float32`）。
+- **估计器公共入口**：`srsran_cupy.channel_estimation.estimate_channel(rx_grid, pilots, cfg, dmrs_subcarriers=None)`
+  - 输入 `rx_grid` `[Rx, S, K]` 与 `pilots` `[L, M, W]`（支持 1 层及 2 层 FD-OCC 正交导频）；
+  - 输出 `ChannelEstimateResult(channel_estimates=[Rx, L, S, K], noise_variances=[Rx], cfo_normalized=[Rx, L])`。
 - **面向对象入口**：`ZFDetector`、`MMSEDetector`、`DetectionConfig`、`DetectionAlgorithm`、`EqualizationResult`。
 - **支持维度**：
   - 逐 RE 接口：`rx_symbols` `[Rx, RE]` + `ch_estimates` `[Rx, L, RE]`（或 2D 固定信道 `[Rx, L]`）→ 输出 `[L, RE]`；

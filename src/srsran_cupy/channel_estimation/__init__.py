@@ -11,8 +11,15 @@ from .equalization import (
     float32_to_bf16,
     is_supported,
 )
+from .estimator import (
+    ChannelEstimateResult,
+    ChannelEstimatorConfig,
+    estimate_channel,
+)
 
 __all__ = [
+    "ChannelEstimateResult",
+    "ChannelEstimatorConfig",
     "DetectionAlgorithm",
     "DetectionConfig",
     "EqualizationResult",
@@ -20,6 +27,7 @@ __all__ = [
     "ZFDetector",
     "apply_cbf16",
     "equalize",
+    "estimate_channel",
     "float32_to_bf16",
     "is_supported",
 ]
