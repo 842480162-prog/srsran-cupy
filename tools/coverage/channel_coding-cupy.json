@@ -1,0 +1,12 @@
+[
+  "tests/channel_coding/test_public.py::test_default_backend_and_batch",
+  "tests/channel_coding/test_upstream_vectors.py::UpstreamVectors::test_cpp_polar_stages",
+  "tests/channel_coding/test_upstream_vectors.py::UpstreamVectors::test_cpp_uci_encoder_and_crc_failure",
+  "tests/channel_coding/test_upstream_vectors.py::UpstreamVectors::test_crc_all_polynomials",
+  "tests/channel_coding/test_upstream_vectors.py::UpstreamVectors::test_polar_interleaver_gold_and_roundtrips",
+  "tests/channel_coding/test_upstream_vectors.py::UpstreamVectors::test_polar_rate_matching_modes_and_roundtrip",
+  "tests/channel_coding/test_upstream_vectors.py::UpstreamVectors::test_short_detector",
+  "tests/channel_coding/test_upstream_vectors.py::UpstreamVectors::test_short_encoder",
+  "tests/channel_coding/test_upstream_vectors.py::UpstreamVectors::test_uci_decoder",
+  "tests/channel_coding/test_upstream_vectors.py::UpstreamVectors::test_uci_encoder_decoder_roundtrips"
+]
