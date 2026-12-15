@@ -1,0 +1,31 @@
+{
+  "upstream": "srsRAN Project release_25_10",
+  "license": "AGPL-3.0-or-later (see LICENSE)",
+  "archive_sha256": "816d75db7c0d175ea906cae1c515a6ea5295d91e1db14b5285a950c452fa70b5",
+  "files": [
+    {
+      "original": "tests/unittests/phy/upper/channel_processors/pdsch/pdsch_processor_test_data.h",
+      "path": "tests/vectors/channel_processors/pdsch_processor_test_data.h",
+      "bytes": 20596,
+      "sha256": "17477833ef93a69e45ef3db5a686ecba706c636616cf901c85c7e7d348773d63"
+    },
+    {
+      "original": "tests/unittests/phy/upper/channel_processors/pdsch/pdsch_processor_test_data.tar.gz",
+      "path": "tests/vectors/channel_processors/pdsch_processor_test_data.tar.gz",
+      "bytes": 361556,
+      "sha256": "4397386192c4a8480c67e6e4eed4d3d9f10cffac6f62d505ccf3b41dff102f4f"
+    },
+    {
+      "original": "tests/unittests/phy/upper/channel_processors/pusch/pusch_processor_test_data.h",
+      "path": "tests/vectors/channel_processors/pusch_processor_test_data.h",
+      "bytes": 19020,
+      "sha256": "ca247f7db7616c3f3ace0f58ecf067d38ca9154566fb1c0b923dbd0f94741718"
+    },
+    {
+      "original": "tests/unittests/phy/upper/channel_processors/pusch/pusch_processor_test_data.tar.gz",
+      "path": "tests/vectors/channel_processors/pusch_processor_test_data.tar.gz",
+      "bytes": 3253087,
+      "sha256": "883da082acb554fba1e785062cae5230038f8efe406bc53987ba2b736bcd98a9"
+    }
+  ]
+}
