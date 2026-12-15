@@ -18,7 +18,10 @@ def main():
     parser.add_argument('output', type=Path)
     args = parser.parse_args()
     head = git('rev-parse', 'HEAD').decode().strip()
-    paths = git('ls-tree', '-r', '--name-only', head, '--', 'src', 'tests', 'bench',
+    paths = git('ls-tree', '-r', '--name-only', head, '--',  'src/srsran_cupy/__init__.py',
+                'src/srsran_cupy/common', 'src/srsran_cupy/lower_phy', 'tests/lower_phy',
+                'tests/vectors/ofdm_mod', 'tests/vectors/ofdm_dem', 'tests/vectors/lower_phy.json',
+                'bench/ofdm_ab.py', 'bench/verify.py', 'bench/inputs.json',
                 'docs/ofdm.md', 'LICENSE', 'README.md').decode().splitlines()
     entries = {'BUILD.txt': (head+'\n').encode(),
                'baseline_d0fd0c7.py': git('show', BASE+':src/srsran_cupy/lower_phy/ofdm.py')}

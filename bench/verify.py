@@ -39,11 +39,11 @@ def main():
     parser.add_argument('--baseline', type=Path, help='offline baseline source')
     args = parser.parse_args()
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
-    out = (args.output or Path('ofdm-results-'+stamp)).resolve()
+    out = (args.output or ROOT/'artifacts'/('ofdm-results-'+stamp)).resolve()
     archive = out.with_name(out.name+'.zip')
     if archive.exists():
         parser.error('output ZIP already exists')
-    out.mkdir(exist_ok=False)
+    out.mkdir(parents=True, exist_ok=False)
     status = dict(start_utc=stamp, cpu_only=args.cpu_only, no_graph=args.no_graph,
                   before=snapshot(), checks={}, status='FAIL')
     rev = ROOT/'BUILD.txt'
@@ -54,7 +54,8 @@ def main():
         status['modified'] = bool(subprocess.check_output(
             ['git', 'status', '--porcelain', '--', 'src', 'tests', 'bench'], cwd=ROOT))
     status['vectors'] = {f.relative_to(ROOT).as_posix(): hashlib.sha256(f.read_bytes()).hexdigest()
-                         for f in sorted((ROOT/'tests/vectors').rglob('*.dat'))}
+                         for name in ('ofdm_mod', 'ofdm_dem')
+                         for f in sorted((ROOT/'tests/vectors'/name).glob('*.dat'))}
     env = dict(os.environ, OPENBLAS_NUM_THREADS='1', MKL_NUM_THREADS='1', OMP_NUM_THREADS='1')
     env.pop('OFDM_SKIP_GRAPH', None)
     if args.no_graph:

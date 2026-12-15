@@ -85,7 +85,8 @@ def run(args, old, new, backend):
                 config=dict(mu=1, slot=0, cp='NORMAL', tx_scale=1, rx_scale='1/N',
                             center_freq_hz=3500000000, window_offset=0),
                 source_sha256={str(p.relative_to(ROOT).as_posix()): hashlib.sha256(p.read_bytes()).hexdigest()
-                               for p in sorted((ROOT/'src').rglob('*.py'))},
+                               for folder in ('common', 'lower_phy')
+                               for p in sorted((ROOT/'src/srsran_cupy'/folder).rglob('*.py'))},
                 bench_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
     if backend.GPU:
         dev = xp.cuda.Device()

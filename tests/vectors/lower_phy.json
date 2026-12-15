@@ -1,0 +1,608 @@
+{
+  "upstream": "srsRAN Project release_25_10",
+  "license": "AGPL-3.0-or-later (see LICENSE)",
+  "delivery": "9b495c002d75dfcf33055e76075d13ecf9ac8843",
+  "description": "Original delivery paths; raw file bytes, including nested archives and manifests. See docs/modules/lower_phy.md",
+  "files": [
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_input0.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_input0.dat",
+      "bytes": 24192,
+      "sha256": "e7642a89d1c9703596a7d5091edbaa212ac1f5cd35e1d095da122856fd60f0ca"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_input1.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_input1.dat",
+      "bytes": 48384,
+      "sha256": "8c29d059e512a1618b66be966a8c50cf994a05dc5e4a5a1bda7b2a512b647ae2"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_input10.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_input10.dat",
+      "bytes": 24192,
+      "sha256": "0810e8fddf98f6a04a666d1d7274917673e7d664871ac1159c6be3d77f0b7d2e"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_input11.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_input11.dat",
+      "bytes": 20736,
+      "sha256": "8201622f94cf566da5df2d0d0e44052069b881da60be8ab8e753aca4d7d5ca15"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_input12.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_input12.dat",
+      "bytes": 48384,
+      "sha256": "433c6d44a8f278b0c393e9bb4cce8cd314ca225ac44219fbcb60afb6aec411fd"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_input13.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_input13.dat",
+      "bytes": 41472,
+      "sha256": "315d0e02de4fb03c111a5bc1fb42c038af5c436cf6fd36494803bed143b7a812"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_input14.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_input14.dat",
+      "bytes": 96768,
+      "sha256": "ce8aa130e0f324a7497b42f72ec182ca4beff50f33ddc539beb49e02a6c521cc"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_input15.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_input15.dat",
+      "bytes": 82944,
+      "sha256": "aa1a8034b3e1a484ab4fe646b840c9441232cad31143cac120bf491b303dd8b4"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_input16.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_input16.dat",
+      "bytes": 193536,
+      "sha256": "df3c40965371aacf48272e8457890cdd4ee9997a743d939b076f19f750eaecfd"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_input17.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_input17.dat",
+      "bytes": 165888,
+      "sha256": "96d10b898e2b14b3cfa482ddaa03337d577a405c4d8e8134a63676ca009e9dea"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_input18.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_input18.dat",
+      "bytes": 387072,
+      "sha256": "4b78e5e1d365c89c57ee66f5277b536c1dfd23450e6ed14c51b967147caf0665"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_input19.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_input19.dat",
+      "bytes": 331776,
+      "sha256": "b817a36f0060c198944ca8a136456a4231d22ea094d5bdd5573a5acbd6ec707f"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_input2.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_input2.dat",
+      "bytes": 96768,
+      "sha256": "8f3b2aa203cf3f20ef5f82e971c54a8d515f186e67320eda05912c4b8a535d3c"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_input20.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_input20.dat",
+      "bytes": 24192,
+      "sha256": "08cee6b2f8540b1393374154a0ddd3ff9ff38aab9d160ff76a5b48b3426c8829"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_input21.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_input21.dat",
+      "bytes": 48384,
+      "sha256": "d98dd27c32388476bbe194f11352e58f5d895806c7dd6c3c1c8a713f6aa31b6c"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_input22.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_input22.dat",
+      "bytes": 96768,
+      "sha256": "ec594685acdf86434e9b7007373c3846694395ec1e8caad3fa6d5d0f0afd5ace"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_input23.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_input23.dat",
+      "bytes": 193536,
+      "sha256": "008b0a40892ddebe6cd9518732e070dca18cc94c77f1eacbd50a7f2eb8fce149"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_input24.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_input24.dat",
+      "bytes": 387072,
+      "sha256": "e1ce138f54cfe6041fa4d996072ab3a91dbb05c2e0891538ed43edcc675e7506"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_input3.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_input3.dat",
+      "bytes": 193536,
+      "sha256": "1930eb933b420403d8d8c665accf1a824258c0e2405583cab9742e4f0f0e3c55"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_input4.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_input4.dat",
+      "bytes": 387072,
+      "sha256": "15fb4b537c0137d3eeb395cda5ec2506924c8d1417a3539cacbea99e83c4682f"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_input5.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_input5.dat",
+      "bytes": 24192,
+      "sha256": "3896f6b5bc52dd78120e2731d63612f635b121bf656f7aa5b3dac060294c7751"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_input6.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_input6.dat",
+      "bytes": 48384,
+      "sha256": "0623af380c4832e35d0db63e66ea0e7dc6cd807d5f4c9e8dc66a037d833a4488"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_input7.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_input7.dat",
+      "bytes": 96768,
+      "sha256": "06423d0d93baad7da747e1c47f03760d0f65fee44414bf99636c4fcff350b1b3"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_input8.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_input8.dat",
+      "bytes": 193536,
+      "sha256": "ee02948d732812c6f5d9a9748940376d612101370e40f27c339aaac463aa7ae7"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_input9.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_input9.dat",
+      "bytes": 387072,
+      "sha256": "4c1598a0e1097076acc1cee67d1884b8c5bceb5e7da5a5e629d0856c1e91aebf"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_output0.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_output0.dat",
+      "bytes": 30720,
+      "sha256": "f56813146af93245ea43ecd84c8b6b77064e929ce8e5482f9c30f0d0d48ed282"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_output1.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_output1.dat",
+      "bytes": 61440,
+      "sha256": "b9d2a5398179bfed439a752f5a7dc8d90115cdfe3126a17dbd1829dc2ec9637f"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_output10.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_output10.dat",
+      "bytes": 30688,
+      "sha256": "f25d6c824c64d5a5bd1211628b90f0d37865a9b348d3acecee55362f27305ece"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_output11.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_output11.dat",
+      "bytes": 30720,
+      "sha256": "89b9dca55c0949d63df0fba29efedc3811a12b3a0f4cd3deb355522ff3fb5d77"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_output12.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_output12.dat",
+      "bytes": 61376,
+      "sha256": "ad57d17851ca1820a1d02fad98472ff85acbfe16015404151a19412f65bf2390"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_output13.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_output13.dat",
+      "bytes": 61440,
+      "sha256": "15fd73162799250eb45fb4969f29ad4542de5b4fe930171c24c9a2adcf1087ae"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_output14.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_output14.dat",
+      "bytes": 122752,
+      "sha256": "322746119a70a21fd87db6e9651f0098d4c34107c090cfbeabc77e81e3498690"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_output15.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_output15.dat",
+      "bytes": 122880,
+      "sha256": "06bd8c683b4947aca309211ef30692b86a3a37cdb01ee9b0cd410adc055b725e"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_output16.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_output16.dat",
+      "bytes": 245504,
+      "sha256": "91f52af3cbb3ddff4236088af83c03cbe2660bcd4eacffc00184edff5b1f825e"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_output17.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_output17.dat",
+      "bytes": 245760,
+      "sha256": "419ad818fa6805eeb1338b4c0dc5fa23b1a56449598b08ae23ef47a1ae32156f"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_output18.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_output18.dat",
+      "bytes": 491008,
+      "sha256": "548e204a46b7fbfbb5b3c317417b04ca2ec15551af563c19105ad2972c7038a2"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_output19.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_output19.dat",
+      "bytes": 491520,
+      "sha256": "750d5f66d5e2ed6daefe227d901c07f36831d1301ecdeb707f57002c7d075d3d"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_output2.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_output2.dat",
+      "bytes": 122880,
+      "sha256": "4e5c80df2b0186cadfa4130a5d7ce4d7a4abfafa62b2aee78218121cdd3d3b37"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_output20.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_output20.dat",
+      "bytes": 30688,
+      "sha256": "9375cc1ad70908db27f295fac3840dc22db29542567af8d0f0d1aa28595732fd"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_output21.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_output21.dat",
+      "bytes": 61376,
+      "sha256": "9f86799380efa06c8ae8476151b804fa21215a969e45d1a6ca66f56b6c884bed"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_output22.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_output22.dat",
+      "bytes": 122752,
+      "sha256": "dbe5c312d79b224f9eda6fbfd1e47a4dabb521bfe8d1b0337590b57ab9bf6f1e"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_output23.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_output23.dat",
+      "bytes": 245504,
+      "sha256": "0a44a2cfdf3756b9f1c5018cf43d3cf9359a87d5df46fde33a46a0ca31f8e216"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_output24.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_output24.dat",
+      "bytes": 491008,
+      "sha256": "411b9a501c75b4ff6e02beae8cbdd989c29a221ae4b9cb417c46fcf9c2fe501e"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_output3.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_output3.dat",
+      "bytes": 245760,
+      "sha256": "3ce4f3606630c872203b2e020acacefdeac55e1664c88eb6fb97a766f8600706"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_output4.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_output4.dat",
+      "bytes": 491520,
+      "sha256": "26b0c7e1af4cef17991a04467dbe9d14f2035de8141c1b2d12ef256d41ba3eeb"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_output5.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_output5.dat",
+      "bytes": 30720,
+      "sha256": "288549c2f3a55919ca362fcfa366bac42953386a98c5c6d39c6655795c52c227"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_output6.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_output6.dat",
+      "bytes": 61440,
+      "sha256": "c5e5fcc4e23138e639dfce24ef396a0a6105c1bf4543795f0ff740025ec63218"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_output7.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_output7.dat",
+      "bytes": 122880,
+      "sha256": "c0775e4ce0312958aa1c0b1276256416647fdb6c3dbf015d3864dc20b1796d5d"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_output8.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_output8.dat",
+      "bytes": 245760,
+      "sha256": "d3bfd8672fa81be39b692ccb32917a07092520743c6c58e3da471b286e9c3595"
+    },
+    {
+      "original": "tests/vectors/ofdm_mod/ofdm_modulator_test_output9.dat",
+      "path": "tests/vectors/ofdm_mod/ofdm_modulator_test_output9.dat",
+      "bytes": 491520,
+      "sha256": "ad65543c8abac3eecf96864bb1168bc6817c01ef9bd0a0eecd7b7674184c73cc"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input0.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input0.dat",
+      "bytes": 30720,
+      "sha256": "c4dd32e1034a928e4434146fa488491c6b1509a2b5adc4a32ec7e6c4a933503c"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input1.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input1.dat",
+      "bytes": 61440,
+      "sha256": "cdb370ada61d0d8ac2bb3e292e74ea68d11fa1b48c7ca05361fb9a212aed52c1"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input10.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input10.dat",
+      "bytes": 30688,
+      "sha256": "496a08553b2a2ea8a782caa15448912061f73f55d714d2b2be2972a5e66b6e29"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input11.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input11.dat",
+      "bytes": 30720,
+      "sha256": "e1642942ba9271b4b200eb02fee32be83ef8866d2ed2c2af9ae56f87ab575e9a"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input12.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input12.dat",
+      "bytes": 61376,
+      "sha256": "930b9a6a668c4f4188f683fa8af59de5ebfc06b91d222aede6c4b842305a97fa"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input13.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input13.dat",
+      "bytes": 61440,
+      "sha256": "5f4be1eb63292b960535153215284abd70ad6c59a072479891c5f81a28bdbef1"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input14.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input14.dat",
+      "bytes": 122752,
+      "sha256": "ca7e465ac6d07d34f1027e2d497892d3b9ba0d7afcb5c3a2b5c834ddd09cbfc4"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input15.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input15.dat",
+      "bytes": 122880,
+      "sha256": "8bdf23c7e75135eff2672fd22cd6686d533f9b511ab6c787645fa703e2892b7e"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input16.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input16.dat",
+      "bytes": 246016,
+      "sha256": "4a911af6b87e7adcaa845f1036e033debb37356744a852afccaef7df7309d958"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input17.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input17.dat",
+      "bytes": 245760,
+      "sha256": "2dc06536dc3276098a92f2b2a0aabf52c4f90f3d817a2a77e33d589aabb959f4"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input18.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input18.dat",
+      "bytes": 492032,
+      "sha256": "a5abeb19675d3802d677e705b25693eb7b7428732f941e0d73798078a43478e7"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input19.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input19.dat",
+      "bytes": 491520,
+      "sha256": "ab9942541e6da31c940990e04976839f701456fa47ba8ccf06c5984072940ebb"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input2.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input2.dat",
+      "bytes": 122880,
+      "sha256": "c4e1a53c443d7ee302e341d950c0f79b752380ad0bb745f1512c0d94cb6f2375"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input20.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input20.dat",
+      "bytes": 30688,
+      "sha256": "6d14e2b78a67da5ab765d51eccbab49926be96efd74976b771fc1a92252d14e3"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input21.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input21.dat",
+      "bytes": 61632,
+      "sha256": "16b3367815734af8be138e9ce4e459df58951a56b89e866a404196cd7958c19a"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input22.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input22.dat",
+      "bytes": 122752,
+      "sha256": "64d7c5ea35a938b1ffc48847656cc118f2ed678a359658bee0da8260c463d2a2"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input23.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input23.dat",
+      "bytes": 245504,
+      "sha256": "8b7630cf7e32ccbaad101d903fee1d561df1b1611047968a8880cc9e8db844fa"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input24.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input24.dat",
+      "bytes": 493056,
+      "sha256": "6121c88b282850a218adf6451d81e6be7948e28bfaa4627084ecda43f6f0f0e3"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input3.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input3.dat",
+      "bytes": 245760,
+      "sha256": "7fde8756264083e8ad50f88fe22c20afcb133f44a98166c0e8dc2a214b461b5a"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input4.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input4.dat",
+      "bytes": 491520,
+      "sha256": "9383fc001172403fa1f9ec7757cc378bced9926bc95e5621265a17045dd41b45"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input5.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input5.dat",
+      "bytes": 30720,
+      "sha256": "a6edb2120f966937dc8cf9a5f350a3c46fc80b14d3d36f9c1fbfb6af691cdfff"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input6.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input6.dat",
+      "bytes": 61440,
+      "sha256": "ec256c65cd48ff74591870e29e35aab13d719124abad04fb172ed0f3fbf73191"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input7.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input7.dat",
+      "bytes": 122880,
+      "sha256": "d2ddd3c2021bbce2cbb19b4b80c80781e18ade2bc1284837d633c830b18de6b9"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input8.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input8.dat",
+      "bytes": 245760,
+      "sha256": "2887dcdd5a23008885a7a26870c15c85c547c7388e690c8d0383bec10130c354"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input9.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_input9.dat",
+      "bytes": 491520,
+      "sha256": "ce845142431b843031fbb3055bbbf50d8336284ceff47c0db75e641ad0bf44ec"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output0.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output0.dat",
+      "bytes": 24192,
+      "sha256": "6c17a2b24afd109bd5f14f017df0d09951e240b58ceff779a9f6a9057d94d8e9"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output1.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output1.dat",
+      "bytes": 48384,
+      "sha256": "9c7060297ee86170296e9d897723095f73c41767002d1c5d41139e06f67f7948"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output10.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output10.dat",
+      "bytes": 24192,
+      "sha256": "80bd4a97f929162dac086b0f4d709b9b659a212816b73d3cb75d785a764b3fb1"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output11.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output11.dat",
+      "bytes": 20736,
+      "sha256": "273527e44f7e2a68f68cfad89ee3172d8bc923b5d1f3a454f9f01949c6300cb5"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output12.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output12.dat",
+      "bytes": 48384,
+      "sha256": "5bf7354d27c701ca9cf6a9cc0d22fcd74d7e690040b2047699385d9facbd677a"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output13.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output13.dat",
+      "bytes": 41472,
+      "sha256": "69ea4310b20af8acf1a4cd5b7e093c02cfd6cea2f31b14ad1e43e72fc3750ca2"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output14.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output14.dat",
+      "bytes": 96768,
+      "sha256": "2b56390350cad7c5ee47e508c2b01bd519068147ba3ba034e379f1f28b1a3ff3"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output15.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output15.dat",
+      "bytes": 82944,
+      "sha256": "385424a52a9c83fa6e54b95da3207c44722db60dac77315f7bcf2aa27bfc5c1b"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output16.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output16.dat",
+      "bytes": 193536,
+      "sha256": "00e2066dff824d241af09f743825b18b8db852d9ffc2a1569a8f2d7dc9a33f3e"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output17.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output17.dat",
+      "bytes": 165888,
+      "sha256": "e13bcd74c0f2047baa5aef4c18e92f54348056db5f108df90df88a40b20da0c9"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output18.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output18.dat",
+      "bytes": 387072,
+      "sha256": "7b00c4bbe85d069da9b1d12dbbd6a162ee847262e6c64a18311b332884266457"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output19.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output19.dat",
+      "bytes": 331776,
+      "sha256": "f41cc30532424777687c3b9fd96ddd743f803d181e5f06338f2acb700e176676"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output2.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output2.dat",
+      "bytes": 96768,
+      "sha256": "310d68dae42a352584646840eea182065e516e50a8aaeb6e9a19dc1765dcbde5"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output20.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output20.dat",
+      "bytes": 24192,
+      "sha256": "da63310e781b6e42e4e8ef5e21522b5a5b6ea83b5fe7530023f636ca8b093393"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output21.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output21.dat",
+      "bytes": 48384,
+      "sha256": "ff408a2785873dc7d4802fc421947bd0e357fae5ba58d389b45d50a6fb6a9af7"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output22.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output22.dat",
+      "bytes": 96768,
+      "sha256": "ec06723ba429e9feec69f027cdd26ac27b28dd0488b4de4d88f5da1945bb9ebe"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output23.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output23.dat",
+      "bytes": 193536,
+      "sha256": "3fe4955cb243226ed2815c09cb005e835eb56375b24a896b908078a917901537"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output24.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output24.dat",
+      "bytes": 387072,
+      "sha256": "9feece079cab6b34c50866984004f7f7782cb1ec04a92734f0949cf082acb850"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output3.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output3.dat",
+      "bytes": 193536,
+      "sha256": "957f5438da4f1e4fb7e9717e77949ff847de039952f6dcb7d23e328b3ba5ea5d"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output4.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output4.dat",
+      "bytes": 387072,
+      "sha256": "dbc8012f92f845a4fd70e28d6f68a7d97864376c79e8624dca8e337d6e39adfd"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output5.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output5.dat",
+      "bytes": 24192,
+      "sha256": "1aec6ade48145f1a62da7af4dc2101fdc7b3298444a3f5bb363ba443586a5147"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output6.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output6.dat",
+      "bytes": 48384,
+      "sha256": "0eedd940a9df67adc00a62c08b786c4f7545afab624c722a2524432d2cb8ae79"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output7.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output7.dat",
+      "bytes": 96768,
+      "sha256": "a16deed3fd026bda621ab63ff1b4b2114b38556183c2124ff8140d8b0069a15e"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output8.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output8.dat",
+      "bytes": 193536,
+      "sha256": "566b299898f99a452a06b2a3c3702f031119595175fc7f000e6f03281872befe"
+    },
+    {
+      "original": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output9.dat",
+      "path": "tests/vectors/ofdm_dem/ofdm_demodulator_test_output9.dat",
+      "bytes": 387072,
+      "sha256": "1375a836afa5358565629a3dec74a819f9a11adb6dba787470e52e84e79ff071"
+    }
+  ]
+}

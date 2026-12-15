@@ -75,3 +75,11 @@ if __name__ == "__main__":
     a, b = run_mod(), run_dem()
     print(f"modulator {a}/{len(MOD)}  demodulator {b}/{len(DEM)}")
     sys.exit(0 if a == len(MOD) and b == len(DEM) else 1)
+
+
+def test_modulation_vectors():
+    assert run_mod() == len(MOD) == 25
+
+
+def test_demodulation_vectors():
+    assert run_dem() == len(DEM) == 25
