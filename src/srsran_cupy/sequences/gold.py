@@ -18,11 +18,6 @@ from typing import Any, Literal
 
 import numpy as np
 
-try:  # CuPy is optional for CPU-only development and CI.
-    import cupy as cp
-except (ImportError, OSError):  # pragma: no cover - environment dependent.
-    cp = None  # type: ignore[assignment]
-
 
 NC = 1600
 MAX_C_INIT = (1 << 31) - 1
@@ -59,8 +54,10 @@ def _cpu_seeds(c_init: Any) -> tuple[np.ndarray, bool]:
 
 
 def _require_cupy():
-    if cp is None:
-        raise RuntimeError("CuPy is required for the GPU backend")
+    try:
+        import cupy as cp
+    except (ImportError, OSError) as exc:
+        raise RuntimeError("CuPy is required for the GPU backend") from exc
     return cp
 
 
