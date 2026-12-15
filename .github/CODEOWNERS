@@ -1,0 +1,40 @@
+# Code Owners — 模块自治与跨模块审阅路由
+# 后续 2、4、5、6、7、8 号模块负责人在 GitHub 加入协作后，按对应路径补充认领即可。
+
+# 公共基础设施、CI、RFC 与项目文档（核心维护者共管）
+/AGENTS.md                               @Triwalt @Leinno2
+/CLAUDE.md                               @Triwalt @Leinno2
+/README.md                               @Triwalt @Leinno2
+/CONTRIBUTING.md                         @Triwalt @Leinno2
+/.github/                                @Triwalt @Leinno2
+/rfcs/                                   @Triwalt @Leinno2
+/docs/                                   @Triwalt @Leinno2
+/src/srsran_cupy/common/                 @Triwalt @Leinno2
+/tools/                                  @Leinno2 @Triwalt
+
+# Group 3: 底层 OFDM 调制解调与基准
+/src/srsran_cupy/lower_phy/              @Triwalt
+/tests/lower_phy/                        @Triwalt
+/tests/vectors/ofdm_mod/                 @Triwalt
+/tests/vectors/ofdm_dem/                 @Triwalt
+/bench/ofdm_ab.py                        @Triwalt
+/bench/verify.py                         @Triwalt
+/bench/pack.py                           @Triwalt
+/docs/ofdm.md                            @Triwalt
+/rfcs/0003-lower-phy-ofdm.md             @Triwalt
+
+# Group 9: PDSCH/PUSCH 共享信道处理器与离线对端
+/src/srsran_cupy/channel_processors/     @zhangzw0170 @Triwalt
+/tests/channel_processors/               @zhangzw0170 @Triwalt
+/tests/vectors/channel_processors/       @zhangzw0170 @Triwalt
+/tests/vectors/channel_processors.json   @zhangzw0170 @Triwalt
+/docs/modules/channel_processors.md      @zhangzw0170 @Triwalt
+/rfcs/0004-channel-processors.md         @zhangzw0170 @Triwalt
+
+# 待认领模块（PR #13 及后续模块接入后由原作者补充 GitHub 账号）
+# /src/srsran_cupy/modulation/           @<group2>
+# /src/srsran_cupy/sequences/            @<group4>
+# /src/srsran_cupy/channel_estimation/   @<group5>
+# /src/srsran_cupy/channel_coding/ldpc/  @<group6>
+# /src/srsran_cupy/channel_coding/       @<group7>
+# /src/srsran_cupy/precoding/            @<group8>

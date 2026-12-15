@@ -1,0 +1,77 @@
+name: PR Auto Label
+
+# 安全说明：仅通过 GitHub REST API 读取 PR 变更路径列表并打标签，
+# 严禁在本工作流中检出（actions/checkout）或执行任何来自 PR 分支的代码。
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  label:
+    name: Auto-label PR by changed paths
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - name: Apply module and category labels via API
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const prNumber = context.payload.pull_request.number;
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: prNumber,
+              per_page: 100,
+            });
+
+            const rules = [
+              { label: "ci/infra", patterns: [/^\.github\//, /^tools\//, /^AGENTS\.md$/, /^CLAUDE\.md$/, /^pyproject\.toml$/, /^requirements\.txt$/] },
+              { label: "rfc", patterns: [/^rfcs\//] },
+              { label: "benchmark", patterns: [/^bench\//] },
+              { label: "integration", patterns: [/^tests\/integration\//] },
+              { label: "group-1", patterns: [/^src\/srsran_cupy\/common\//, /^tests\/common\//, /^tools\//] },
+              { label: "group-2", patterns: [/^src\/srsran_cupy\/modulation\//, /^tests\/modulation\//] },
+              { label: "group-3", patterns: [/^src\/srsran_cupy\/lower_phy\//, /^tests\/lower_phy\//, /^docs\/ofdm\.md$/] },
+              { label: "group-4", patterns: [/^src\/srsran_cupy\/sequences\//, /^tests\/sequences\//] },
+              { label: "group-5", patterns: [/^src\/srsran_cupy\/channel_estimation\//, /^tests\/channel_estimation\//] },
+              { label: "group-6", patterns: [/^src\/srsran_cupy\/channel_coding\/ldpc\//] },
+              { label: "group-7", patterns: [/^src\/srsran_cupy\/channel_coding\//, /^tests\/channel_coding\//] },
+              { label: "group-8", patterns: [/^src\/srsran_cupy\/precoding\//, /^tests\/precoding\//] },
+              { label: "group-9", patterns: [/^src\/srsran_cupy\/channel_processors\//, /^tests\/channel_processors\//, /^docs\/modules\/channel_processors\.md$/] },
+            ];
+
+            const matched = new Set();
+            for (const f of files) {
+              for (const rule of rules) {
+                if (rule.patterns.some((re) => re.test(f.filename))) {
+                  matched.add(rule.label);
+                }
+              }
+            }
+
+            if (matched.size === 0) {
+              core.info("No matching auto-labels.");
+              return;
+            }
+
+            const existingRepoLabels = await github.paginate(github.rest.issues.listLabelsForRepo, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              per_page: 100,
+            });
+            const valid = new Set(existingRepoLabels.map((l) => l.name));
+            const toAdd = [...matched].filter((l) => valid.has(l));
+
+            if (toAdd.length > 0) {
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: prNumber,
+                labels: toAdd,
+              });
+              core.info(`Applied labels: ${toAdd.join(", ")}`);
+            }

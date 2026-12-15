@@ -1,0 +1,237 @@
+name: PR Hygiene & Guardrails
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-hygiene-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  guardrails:
+    name: PR Hygiene & Guardrails
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install PyYAML for workflow validation
+        run: python -m pip install --quiet PyYAML==6.0.2
+
+      - name: 1. Check Python syntax across src/tests/tools
+        run: |
+          python -I -B - <<'PY'
+          import compileall, pathlib, sys
+          ok = True
+          for name in ("src", "tests", "tools", "bench"):
+              p = pathlib.Path(name)
+              if p.is_dir():
+                  if not compileall.compile_dir(str(p), quiet=1):
+                      ok = False
+          if not ok:
+              sys.exit(1)
+          print("Syntax compileall OK")
+          PY
+
+      - name: 2. Enforce backend isolation (no top-level CuPy imports in src/)
+        run: |
+          python -I -B - <<'PY'
+          import ast, pathlib, sys
+
+          ALLOWED = {pathlib.Path("src/srsran_cupy/common/backend.py")}
+          errors = []
+
+          for path in sorted(pathlib.Path("src").rglob("*.py")):
+              if path in ALLOWED:
+                  continue
+              tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+              for node in tree.body:
+                  if isinstance(node, ast.Import):
+                      for alias in node.names:
+                          root = alias.name.split(".")[0]
+                          if root in ("cupy", "cupyx"):
+                              errors.append(f"{path}:{node.lineno}: forbidden top-level `import {alias.name}`")
+                  elif isinstance(node, ast.ImportFrom):
+                      root = (node.module or "").split(".")[0]
+                      if root in ("cupy", "cupyx"):
+                          errors.append(f"{path}:{node.lineno}: forbidden top-level `from {node.module} import ...`")
+
+          if errors:
+              print("::error::Backend isolation violated. Use srsran_cupy.common.backend.xp or lazy import inside `if GPU:` / functions.")
+              for e in errors:
+                  print("  -", e)
+              sys.exit(1)
+          print("Backend isolation OK (0 top-level cupy/cupyx imports outside backend.py)")
+          PY
+
+      - name: 3. Check file size limits & archive hygiene
+        run: |
+          python -I -B - <<'PY'
+          import pathlib, subprocess, sys
+
+          MAX_GENERAL = 1 * 1024 * 1024     # 1 MiB for code/docs
+          MAX_VECTOR = 10 * 1024 * 1024     # 10 MiB per vector file
+          FORBIDDEN_EXT = {".rar", ".7z", ".ppt", ".pptx", ".pdf", ".pt", ".pth", ".onnx", ".ckpt"}
+
+          files = subprocess.check_output(["git", "ls-files", "-z"]).split(b"\0")
+          errors = []
+          for raw in files:
+              if not raw:
+                  continue
+              rel = raw.decode("utf-8")
+              p = pathlib.Path(rel)
+              if not p.is_file():
+                  continue
+              size = p.stat().st_size
+              ext = p.suffix.lower()
+              if ext in FORBIDDEN_EXT:
+                  errors.append(f"{rel}: forbidden file extension {ext}")
+              limit = MAX_VECTOR if rel.startswith("tests/vectors/") else MAX_GENERAL
+              if size > limit:
+                  errors.append(f"{rel}: size {size / 1024 / 1024:.2f} MiB exceeds limit {limit / 1024 / 1024:.0f} MiB")
+
+          if errors:
+              print("::error::Repository file hygiene check failed:")
+              for e in errors:
+                  print("  -", e)
+              sys.exit(1)
+          print("File size & extension hygiene OK")
+          PY
+
+      - name: 4. Check GitHub Actions workflow YAML & security invariants
+        run: |
+          python -I -B - <<'PY'
+          import pathlib, re, sys, yaml
+
+          errors = []
+          for path in sorted(pathlib.Path(".github").rglob("*.yml")):
+              text = path.read_text(encoding="utf-8")
+              try:
+                  data = yaml.safe_load(text)
+              except yaml.YAMLError as exc:
+                  errors.append(f"{path}: invalid YAML: {exc}")
+                  continue
+
+              if path.parent.name != "workflows" or not isinstance(data, dict):
+                  continue
+
+              on_cfg = data.get("on", data.get(True, {}))
+              triggers = set(on_cfg.keys()) if isinstance(on_cfg, dict) else (set(on_cfg) if isinstance(on_cfg, list) else {on_cfg})
+
+              # Invariant A: pull_request_target workflows must NEVER checkout code
+              jobs = data.get("jobs", {}) or {}
+              if "pull_request_target" in triggers:
+                  for jname, jcfg in jobs.items():
+                      if not isinstance(jcfg, dict):
+                          continue
+                      for step in jcfg.get("steps", []) or []:
+                          uses = str(step.get("uses", "")) if isinstance(step, dict) else ""
+                          if uses.startswith("actions/checkout"):
+                              errors.append(f"{path} ({jname}): pull_request_target must not use actions/checkout (Pwn Request risk)")
+
+              # Invariant B: self-hosted runner jobs must NEVER auto-trigger on pull_request / pull_request_target
+              if triggers.intersection({"pull_request", "pull_request_target"}):
+                  for jname, jcfg in jobs.items():
+                      if not isinstance(jcfg, dict):
+                          continue
+                      runs_on = jcfg.get("runs-on", "")
+                      labels = runs_on if isinstance(runs_on, list) else [runs_on]
+                      if any("self-hosted" in str(lb) for lb in labels):
+                          errors.append(f"{path} ({jname}): self-hosted runner job must not trigger on pull_request events")
+
+          if errors:
+              print("::error::Workflow security/YAML check failed:")
+              for e in errors:
+                  print("  -", e)
+              sys.exit(1)
+          print("GitHub workflow YAML & security invariants OK")
+          PY
+
+      - name: 5. Scan added lines for secrets, private paths, and internal IPs
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python -I -B - <<'PY'
+          import os, re, subprocess, sys
+
+          SKIP_FILES = {
+              "AGENTS.md",
+              "CONTRIBUTING.md",
+              ".github/copilot-instructions.md",
+              ".github/workflows/pr-hygiene.yml",
+              "docs/ci-self-hosted-setup.md",
+          }
+
+          PATTERNS = [
+              ("GitHub token", re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b|\bgithub_pat_[A-Za-z0-9_]{20,}\b")),
+              ("Private key header", re.compile(r"-----BEGIN (?:OPENSSH |RSA |EC |DSA )?PRIVATE KEY-----")),
+              ("AWS access key", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
+              ("Personal local path", re.compile(r"/home/ccguest/|/Users/[A-Za-z0-9._-]+/|[A-Za-z]:\\\\(?:Users|Project)\\\\")),
+              ("Lab internal IP", re.compile(r"\b172\.(?:18|26)\.\d{1,3}\.\d{1,3}\b")),
+          ]
+
+          event = os.environ.get("EVENT_NAME", "")
+          base = os.environ.get("BASE_SHA", "")
+          head = os.environ.get("HEAD_SHA", "")
+
+          if event == "pull_request" and base and head:
+              diff = subprocess.check_output(
+                  ["git", "diff", "--unified=0", "--no-color", f"{base}...{head}", "--", ":!*.dat", ":!*.tar.gz", ":!*.zip"],
+                  text=True, errors="replace",
+              )
+              cur_file = ""
+              findings = []
+              for line in diff.splitlines():
+                  if line.startswith("+++ b/"):
+                      cur_file = line[6:]
+                      continue
+                  if not line.startswith("+") or line.startswith("+++") or cur_file in SKIP_FILES:
+                      continue
+                  content = line[1:]
+                  for label, pat in PATTERNS:
+                      if pat.search(content):
+                          findings.append(f"{cur_file}: matched [{label}]")
+          else:
+              tracked = subprocess.check_output(["git", "ls-files", "-z"]).split(b"\0")
+              findings = []
+              for raw in tracked:
+                  if not raw:
+                      continue
+                  rel = raw.decode("utf-8")
+                  if rel in SKIP_FILES or rel.endswith((".dat", ".tar.gz", ".zip")):
+                      continue
+                  try:
+                      text = open(rel, "r", encoding="utf-8").read()
+                  except (UnicodeDecodeError, OSError):
+                      continue
+                  for lineno, content in enumerate(text.splitlines(), 1):
+                      for label, pat in PATTERNS:
+                          if pat.search(content):
+                              findings.append(f"{rel}:{lineno}: matched [{label}]")
+
+          if findings:
+              print("::error::Sensitive data or private path detected:")
+              for item in findings[:20]:
+                  print("  -", item)
+              sys.exit(1)
+          print("Privacy & secret scan OK")
+          PY
