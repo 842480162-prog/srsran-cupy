@@ -1,0 +1,13 @@
+{
+  "upstream": "srsRAN Project release_25_10",
+  "license": "AGPL-3.0-or-later (see LICENSE)",
+  "archive_sha256": "816d75db7c0d175ea906cae1c515a6ea5295d91e1db14b5285a950c452fa70b5",
+  "files": [
+    {
+      "original": "tests/unittests/phy/upper/equalization/channel_equalizer_test_data.tar.gz",
+      "path": "tests/vectors/channel_estimation/channel_equalizer_test_data.tar.gz",
+      "bytes": 4018119,
+      "sha256": "d12e7bd53bac33ac34aa6ee11296647fff91cad44cee1fe82495177fe5c770a5"
+    }
+  ]
+}

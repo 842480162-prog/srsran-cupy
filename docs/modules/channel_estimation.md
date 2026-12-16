@@ -38,7 +38,9 @@ SRSRAN_CUPY_BACKEND=numpy python -B -m pytest -q -ra tests/channel_estimation/
 SRSRAN_CUPY_BACKEND=cupy python -B -m pytest -q -ra tests/channel_estimation/
 ```
 
-## 4. 待后续 PR 补齐事项
+## 4. 待后续跟进事项
 
-- 接入基于 DMRS 的 `channel_estimator`（信道估计、噪声方差估计与时频插值）源码与 srsRAN `release_25_10` 官方估计器向量。
-- 与 8 号（`precoding`）完成选定 `2×2` MIMO 离线闭环联调，并在 Jetson Orin NX 上完成实机 GPU 复测。
+- 补充 srsRAN `release_25_10` 官方 `channel_estimator` 测试向量（`port_channel_estimator`）并纳入向量清单；
+- 与 8 号（`precoding`）在 `tests/integration/` 完成真实 `2×2` MIMO 跨模块离线闭环联调；
+- 在 Jetson Orin NX 上完成 `SRSRAN_CUPY_BACKEND=cupy` 实机 GPU 复测并记录耗时、误差与显存占用；
+- 跨模块接口约定（如信道矩阵布局、均衡输出维度）随 Issue #1 讨论定稿后同步更新。

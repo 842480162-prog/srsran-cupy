@@ -169,13 +169,19 @@ def _max_rel_error(actual: np.ndarray, expected: np.ndarray) -> float:
     return float(np.max(np.abs(a_f - e_f) / denom)) if len(a_f) else 0.0
 
 
+SUPPORTED_CASES = [
+    c for c in TEST_CASE_DEFINITIONS if ce.is_supported(c[5], c[2], c[1])
+]
+UNSUPPORTED_CASES = [
+    c for c in TEST_CASE_DEFINITIONS if not ce.is_supported(c[5], c[2], c[1])
+]
+
+
 @pytest.mark.vectors
-@pytest.mark.parametrize("case_def", TEST_CASE_DEFINITIONS)
+@pytest.mark.parametrize("case_def", SUPPORTED_CASES)
 def test_official_equalizer_vectors(case_def, vector_archive):
     """逐例核对均衡符号与输出等效噪声方差（严格 srsRAN 容差 1/16 与 1/64）。"""
     nof_re, nof_layers, nof_rx_ports, noise_var, scaling, eq_type, test_id = case_def
-    if not ce.is_supported(eq_type, nof_rx_ports, nof_layers):
-        pytest.skip(f"srsRAN unsupported config: {eq_type} {nof_layers}x{nof_rx_ports}")
 
     xp = backend.xp
     rx_np = _read_member(vector_archive, f"channel_equalizer_test_input_rx_symbols{test_id}.dat", np.complex64).reshape(nof_rx_ports, nof_re)
@@ -195,3 +201,17 @@ def test_official_equalizer_vectors(case_def, vector_archive):
 
     assert _max_rel_error(act_sym, exp_sym) <= 1.0 / 16.0
     assert _max_rel_error(act_nv, exp_nv) <= 1.0 / 64.0
+
+
+@pytest.mark.vectors
+@pytest.mark.parametrize("case_def", UNSUPPORTED_CASES)
+def test_unsupported_equalizer_configs(case_def):
+    """核对 srsRAN 不支持的拓扑/算法组合（2-4 层 MMSE、3-4 层 ZF）被明确拒绝。"""
+    nof_re, nof_layers, nof_rx_ports, noise_var, scaling, eq_type, _ = case_def
+    assert not ce.is_supported(eq_type, nof_rx_ports, nof_layers)
+
+    xp = backend.xp
+    rx = xp.zeros((nof_rx_ports, nof_re), dtype=xp.complex64)
+    ch = xp.zeros((nof_rx_ports, nof_layers, nof_re), dtype=xp.complex64)
+    with pytest.raises(RuntimeError):
+        ce.equalize(rx, ch, noise_var, algorithm=eq_type, tx_scaling=scaling)
