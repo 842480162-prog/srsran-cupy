@@ -15,6 +15,9 @@ test = ["pytest>=8,<10", "PyYAML>=6,<7"]
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+"srsran_cupy.channel_coding.ldpc" = ["_tables.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests", "tools/tests"]
 pythonpath = ["src"]

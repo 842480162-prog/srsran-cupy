@@ -51,7 +51,11 @@ def verify(result, directory):
         from srsran_cupy.common.resources import pool_usage
         result["pool_after_tests"] = pool_usage()
     print("Test seconds:", result["test_seconds"], "CuPy pool peak bytes:", result["pool_peak_bytes"])
-    if not args.no_bench:
+    if args.check_stages and result["module"] == "group9":
+        from adapters.channel_processors import verify_stages
+        verify_stages(result, directory)
+    if not args.no_bench and spec.operations:
+        result["benchmark"] = "FAIL"
         fixtures = directory / ".inputs" if result.get("export_inputs") else None
         workloads = importlib.import_module(f"bench.{spec.folder}.cases").workloads
         result["timings"] = measure(xp, args, workloads(xp), fixtures)
@@ -59,6 +63,7 @@ def verify(result, directory):
             result["pool_after_bench"] = pool_usage()
         if len(result["timings"]) != spec.operations:
             raise ValueError("Incomplete benchmark coverage")
+        result["benchmark"] = "PASS"
     result["status"] = "PASS"
 
 

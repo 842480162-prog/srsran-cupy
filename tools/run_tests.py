@@ -3,17 +3,15 @@ import argparse
 import json
 import os
 from datetime import datetime
-from pathlib import Path
 import shutil
 import subprocess
 import sys
 
-from registry import MODULES
+from registry import MODULES, PYTEST_ONLY, TOOLS
 from comparison import compare, compare_cpp
 from cpp_runner import SOURCES
 from records import COLUMNS, fingerprint, log_filename, summary, write_json
 
-TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 
 
@@ -26,7 +24,11 @@ def arguments():
     parser.add_argument("--repeats", type=int, default=20)
     parser.add_argument("--no-bench", action="store_true", help="Only run correctness tests")
     parser.add_argument("--no-cpp", action="store_true", help="Skip the upstream C++ benchmark")
+    parser.add_argument("--check-registry", action="store_true", help="Validate and collect without running tests")
+    parser.add_argument("--check-stages", action="store_true", help="Also export and reload processor stages")
     args = parser.parse_args()
+    if args.check_stages and ("group9" not in args.modules or args.check_registry):
+        parser.error("--check-stages requires a run including group9")
     if min(args.warmup, args.repeats) < 1 or len(args.modules) != len(set(args.modules)):
         parser.error("Use unique modules and positive warmup/repeats")
     return args
@@ -40,6 +42,14 @@ def run_backend(name, directory, args, framework_hash, backend, log, *, split, e
     result = dict(module=name, requested=backend, run=directory.name, status="FAIL",
                   framework_sha256=framework_hash, project=str(project),
                   export_inputs=export, options=options)
+    spec = MODULES[name]
+    result["benchmark"] = ("unavailable" if not spec.operations else
+                           "not_requested" if args.no_bench else "not_run")
+    result["cpp"] = ("unavailable" if not spec.cpp else
+                     "not_requested" if args.no_bench or args.no_cpp else
+                     "not_configured" if not os.environ.get("SRSRAN_UPSTREAM_ROOT") else "requested")
+    if name == "group9":
+        result["stages"] = {"status": "not_run"}
     write_json(path, result)
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONNOUSERSITE="1",
                PYTHONPATH=os.pathsep.join(map(str, (project / "src", project))),
@@ -85,7 +95,7 @@ def run_one(name, directory, args, framework_hash):
     output.mkdir()
     dual = args.backend == "both"
     backends = ("numpy", "cupy") if dual else (args.backend,)
-    native = (not (args.no_bench or args.no_cpp) and name in SOURCES
+    native = (not (args.no_bench or args.no_cpp) and MODULES[name].cpp and name in SOURCES
               and bool(os.environ.get("SRSRAN_UPSTREAM_ROOT")))
     split = dual or native
     inputs = output / ".inputs"
@@ -132,10 +142,16 @@ def run_one(name, directory, args, framework_hash):
 
 def main():
     args = arguments()
+    if args.check_registry:
+        from preflight import check
+        check(args.backend)
+        return 0
     directory = ROOT / "artifacts" / datetime.now().astimezone().strftime("%Y%m%d-%H%M%S-%f%z")
     directory.mkdir(parents=True)
-    framework = fingerprint(TOOLS, [*TOOLS.rglob("*.py"), *TOOLS.glob("coverage/*.json"), *TOOLS.glob("cpp/*/*.cpp"),
+    framework = fingerprint(TOOLS, [TOOLS / "modules.json", *TOOLS.rglob("*.py"),
+                                    *TOOLS.glob("coverage/*.json"), *TOOLS.glob("cpp/*/*.cpp"),
                                     *TOOLS.glob("cpp/common/*.h")])
+    framework.update(registered=list(MODULES), pytest_only=list(PYTEST_ONLY))
     write_json(directory / "framework.json", framework)
     results = []
     comparisons = []

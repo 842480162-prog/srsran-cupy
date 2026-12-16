@@ -5,13 +5,16 @@
 ```bash
 SRSRAN_CUPY_BACKEND=numpy python -m pytest -q -ra -m 'not gpu'
 python -B tools/run_tests.py --backend numpy --no-bench
-python -B tools/run_tests.py --modules group3 group4 group7 --backend both --no-bench
+python -B tools/run_tests.py --check-registry --backend both
+python -B tools/run_tests.py --backend both --no-bench
+python -B tools/run_tests.py --modules group8 --backend numpy --no-bench
+python -B tools/run_tests.py --modules group9 --backend both --no-bench --check-stages
 SRSRAN_CUPY_BACKEND=cupy python -m pytest -q -ra -m 'not cpu' tests/common tests/integration tools/tests
 python -B tools/run_tests.py --modules group4 --backend both --no-cpp
 SRSRAN_UPSTREAM_ROOT="$UPSTREAM" python -B tools/run_tests.py --modules group3 --backend both --warmup 20 --repeats 100
 ```
 
-最后一行需先将 UPSTREAM 设为 release_25_10 源码根目录。按环境逐条选用命令。`--backend` 取 numpy、cupy、both（默认）。`--modules` 省略时运行所有已注册模块，按 3、4、7 号和所选后端启动独立 worker。公共测试、框架自测、[9 号处理器](../docs/modules/channel_processors.md)和[跨模块联调](../tests/integration)在全仓 pytest 中另跑。6 号 LDPC 待接入。`--no-bench` 只做正确性，`--no-cpp` 只关闭原生对照。未指定上游目录时，基本计时不依赖编译环境。
+最后一行需先将 UPSTREAM 设为 release_25_10 源码根目录。按环境逐条选用命令。`--backend` 取 numpy、cupy、both（默认）。`--modules` 省略时运行所有已注册模块，按[清单](modules.json)顺序及所选后端启动独立 worker。公共测试、框架自测和[跨模块联调](../tests/integration)在全仓 pytest 中另跑。`--no-bench` 只做正确性，`--no-cpp` 只关闭原生对照。未指定上游目录时，基本计时不依赖编译环境。
 
 ## 怎样查失败
 
@@ -23,7 +26,12 @@ SRSRAN_UPSTREAM_ROOT="$UPSTREAM" python -B tools/run_tests.py --modules group3 -
 |---|---|---|---|
 | group3 | 14 / 16 | 调制和解调各 25 组，按原编号、长度及误差判据 | 单端口两档 FFT 共 4 项，A/B 套件单独运行 |
 | group4 | 748 / 514 | 458 DMRS、118 低 PAPR、60 Gold，检查集合及信道计数 | 9 项，PBCH、低 PAPR、Gold |
+| group6 | 350 / 350 | Encoder 1020 消息、Segmenter TX/RX 各 11、Rate matcher 75 次输入、Decoder 4400 次及边界 204 次 | 6 项，编码/匹配/译码的单条与批量 |
 | group7 | 10 / 10 | 9 个 unittest 方法中的 458 次循环与输入摘要，另加 1 项公共调用 | 16 项 UCI 编码与译码 |
+| group8 | 53 / 53 | 1,001 份文件，53 组变换、288 组 TPMI 和 576 次秩检查、70 组解调输入、45 组参考 ZF、12 项 2×2 | 暂无 |
+| group9 | 86 / 86 | PDSCH 24、PUSCH 27、两个同向闭环和一个人工跨向闭环 | 暂无 |
+
+9 号注册首验与 Orin 专项都要执行 `--check-stages`。每端由原始 `verify.py` 落盘并重读 2,939 个官方阶段数组及三个闭环，逐一核对形状、类型、字节与文件哈希。日常回归仍跑 86 项并标 `not_run`，不能用过去的首验替代本次重读。8 号所用 ZF 是组内参考，9 号只有部分调用使用其他公共模块。真实跨组结论只覆盖实际直接调用的接口。
 
 ## 计时、传输和资源
 
@@ -54,4 +62,15 @@ mkdir -p artifacts/rebuild/channel_coding
 python tools/vectors/channel_coding/generate_polar_reference.py "$UPSTREAM"
 ```
 
-新模块按[交付规范](../docs/srsran-cupy项目结构与交付规范-v0.7.md)创建公共包、独立参考、向量清单和模块文档。在 registry 中登记包名、测试目录、向量根和操作数，补 `adapters/<目录>.py` 的 check、`bench/<目录>/cases.py` 的 workloads、两端覆盖清单及框架测试。`python -m pytest -q tools/tests` 复核失败路径。新增 C++ 适配另议。原始记录由 1 号按成员隔离、检查链接和 SHA-256 后归档。
+### 接入步骤
+
+1. 按[交付规范](../docs/srsran-cupy项目结构与交付规范-v0.7.md)提交模块代码、原始测试和依据。`modules.json` 版本 1 只接受 `group2` 至 `group9`。代码先到时，在 `pytest_only` 写入键和 `{"folder":"modulation","package":"modulation"}` 这样的路径信息。仅在目录实际交付时声明。全仓每端必须有选中项且零跳过。待注册模块单列，不能通过 `--modules` 调度或计入框架通过。
+2. 正式接入时移入 `registered`。`package` 相对 `srsran_cupy`，末段为 `folder`。`entries` 是从包导出的可调用对象，`dependencies` 记录直接使用的已注册公共模块，`integration` 对应 `tests/integration/<名称>.py`。模块文档 `docs/modules/<folder>.md` 说明轴序、位序、dtype、实际设备、缓存生命周期、同步与传输边界。调度器不替成员改算法、转换错误输出或放宽原断言。
+3. `vectors` 指向 `tests/vectors/` 下互不重叠的目录。核对旁表、测试文件和数据来源，再分别在两个全新进程按原标记收集 `tests/<folder>/`。先检查原始 node ID 无重复，按字典序将 JSON 数组提交到 `tools/coverage/<folder>-{numpy,cupy}.json`。变更必须审查新增和消失的每项。`tools/adapters/<folder>.py` 的 `check(audit, result)` 复核实际运行的内部循环、参数与输入，并记录到 `tests.coverage`。
+4. `operations` 为独立性能操作数，0 表示尚无统一计时。非零需提供 `bench/<folder>/cases.py` 的 `workloads(xp)`。仅具备同输入、同工作量、同计时边界和输出验证的原生入口才能设 `cpp=true`，同时维护 `cpp_runner.SOURCES` 与 `cpp/<group>/main.cpp`。`unavailable` 表示尚无能力，`not_requested` 表示未要求，`not_configured` 表示缺少外部路径。仅配对成功的实测生成比值。
+5. 提交前运行预检、框架自测 `python -B -m pytest -q tools/tests`、全仓与单组双端命令。CPU CI 先验静态清单和 CPU 收集，Orin 先验双端收集。框架只调度正式注册项。新增模块无需修改工作流，已注册模块不得移除或降级。按版本分开记录全仓、模块、联调、自动回归、专项、性能和 C++ 的实际状态。
+
+### 后续交付检查
+
+- **2 号**　比对公共 Gold、加扰解扰、MSB 优先的 `uint8` 硬比特和软判决。固定种子核实正 LLR 倾向 0、零值、有限区间、固定比特、短块占位符及 LDPC filler 254。量化、舍入和饱和由相关负责人对齐，重复映射和 HARQ 分别验边界。
+- **5 号**　保持全部均衡配置的编号与原参考。明确每个配置的输出或不支持时的接口契约，禁止跳过或静默忽略。验证信道估计 `[Rx,L,S,K]` 和选取 RE 后的轴序。由 8 号 `[L,RE]` 和非对角复权重 `[L,P]` 经无共轭转置得到 `[P,RE]`，接入真实 2×2 均衡，逐项核对符号、噪声和设备。单独记录 9 号实际支持的层数及调用路径。
