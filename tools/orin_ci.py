@@ -8,7 +8,8 @@ import sys
 from ci_summary import publish
 from pytest_gate import Audit
 from records import write_json
-from registry import MODULES
+from registry import MODULES, PYTEST_ONLY
+from preflight import check_selection
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "artifacts"
@@ -17,11 +18,18 @@ OUTPUT = ROOT / "artifacts"
 def full_suite(backend):
     import pytest
 
+    # The external sandbox interpreter has no project installation or PYTHONPATH.
+    sys.path.insert(0, str(ROOT / "src"))
+    from srsran_cupy.common import backend as actual
+    if backend not in ("numpy", "cupy") or actual.xp.__name__ != backend:
+        raise ValueError("Unexpected backend")
+    OUTPUT.mkdir(exist_ok=True)
     audit = Audit()
     marker = "not gpu" if backend == "numpy" else "not cpu"
     code = pytest.main(["-q", "-ra", "-m", marker, "-p", "no:cacheprovider"], plugins=[audit])
     stats = audit.summary()
     write_json(OUTPUT / f"pytest-{backend}.json", stats)
+    check_selection(ROOT, stats["selected"], backend)
     return int(bool(code or stats["problems"] or not stats["total"]
                     or len(set(stats["selected"])) != stats["total"]
                     or stats["passed"] != stats["total"]))
@@ -46,7 +54,8 @@ def read_result(path):
 
 def row(name, backend, stats, ok):
     return dict(suite=name, backend=backend, passed=stats.get("passed", 0),
-                total=stats.get("total", 0), ok=ok and not stats.get("problems"))
+                total=stats.get("total", 0), ok=bool(ok and not stats.get("problems") and not any(
+                    stats.get(k) for k in ("skipped", "failed", "errors", "xfailed", "xpassed"))))
 
 
 def verify(sha):
@@ -56,6 +65,9 @@ def verify(sha):
     OUTPUT.mkdir(exist_ok=True)
     if any(OUTPUT.iterdir()):
         raise ValueError("Expected an empty artifacts directory")
+    if not run("preflight.log", "tools/run_tests.py", "--check-registry", "--backend", "both"):
+        write_json(OUTPUT / "preflight-failed.json", {"sha": sha})
+        return False
     rows = []
     for backend in ("numpy", "cupy"):
         ok = run(f"pytest-{backend}.log", __file__, "--pytest", backend, backend=backend)
@@ -75,7 +87,7 @@ def verify(sha):
                      and result.get("git_commit") == sha)
             rows.append(row(name, backend, result.get("tests", {}), valid))
     report = dict(sha=sha, rows=rows, ok=ok)
-    return publish(report, sha, MODULES, OUTPUT / "public")
+    return publish(report, sha, MODULES, OUTPUT / "public", pending=PYTEST_ONLY)
 
 
 if __name__ == "__main__":

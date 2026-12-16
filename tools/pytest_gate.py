@@ -67,7 +67,8 @@ def require_complete(stats, collected, required):
         raise ValueError("Empty, duplicate or inconsistent pytest selection")
     if sorted(ids) != required:
         raise ValueError("Selected tests differ from reviewed inventory")
-    if stats["problems"] or stats["passed"] != len(ids) or stats["exit_code"]:
+    if (stats["problems"] or stats["passed"] != len(ids) or stats["exit_code"]
+            or any(stats.get(k) for k in ("failed", "errors", "skipped", "xfailed", "xpassed"))):
         raise ValueError("Required pytest cases failed, skipped or incomplete")
 
 
@@ -84,8 +85,8 @@ def session(spec, directory, key, stats, marker):
     audit = Audit()
     code = pytest.main(flags, plugins=[audit])
     stats.update(audit.summary(), exit_code=int(code))
-    required = Path("tools/coverage") / f"{spec.folder}-{key}.json"
-    require_complete(stats, collected, json.loads(required.read_bytes()))
+    from registry import required_ids
+    require_complete(stats, collected, required_ids(Path.cwd(), spec, key))
     return audit
 
 
