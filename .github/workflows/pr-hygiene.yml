@@ -176,16 +176,20 @@ jobs:
           # Start at the local file URI scheme, not the third slash. Keep web
           # URLs and relative paths out of the Unix home-directory check.
           local_path = re.compile(
-              r"(?<![\w./-])(?i:file://(?:localhost)?)?/(?:home|Users)/(?:[\w.$ -]|%[0-9a-fA-F]{2})+/"
+              r"(?<![\w./-])(?:-[IL]|(?i:file://(?:localhost)?))?"
+              r"/(?:home|Users)/(?:[\w.$ -]|%[0-9a-fA-F]{2})+/"
               r"|(?i:\b[a-z]:[\\/]+(?:Users|Project)[\\/]+)"
           )
           for example in ("/home/" + "user-2/data", "/Users/" + "测试 用户/data",
                           "file:///home/" + "user-2/data", "file:///Users/" + "test%20user/data",
                           "FILE://localhost/Users/" + "test/data",
+                          "CXXFLAGS=-I" + "/Users/" + "guest/include", "g++ -L" + "/Users/" + "guest/lib",
+                          "cc -I" + "/home/" + "guest/include", "-L" + "/home/" + "guest/lib",
                           "C:" + r"\Users\test\data", "D:" + r"\\Project\\repo", "e:" + "/users/test"):
               if not local_path.search(example):
                   sys.exit("Local path check missed a private path fixture")
           for example in ("/home/...", "src/home/test/file", "https://example.org/Users/test/file",
+                          "-Iinclude", "-Isrc/home/guest/include", "https://example.org/-I/home/guest/lib",
                           "project/data", "C:Users/test", "C:/Projects/test"):
               if local_path.search(example):
                   sys.exit("Local path check rejected a non-private path fixture")
