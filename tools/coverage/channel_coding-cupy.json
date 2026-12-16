@@ -1,4 +1,5 @@
 [
+  "tests/channel_coding/test_cache.py::test_stream_local_tables",
   "tests/channel_coding/test_public.py::test_default_backend_and_batch",
   "tests/channel_coding/test_upstream_vectors.py::UpstreamVectors::test_cpp_polar_stages",
   "tests/channel_coding/test_upstream_vectors.py::UpstreamVectors::test_cpp_uci_encoder_and_crc_failure",
