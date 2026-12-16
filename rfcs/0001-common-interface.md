@@ -23,7 +23,7 @@ GPU 数据数组保留在设备上，配置和控制标量可来自主机。文�
 
 ## 3. 待确认的接口决策
 
-讨论统一在 [#1](https://github.com/Triwalt/srsran-cupy/issues/1)。以下是候选规则，不改变本版代码或原始断言。按 [RFC 0002](0002-ci-and-hardware-verification.md) 复跑，把可区分两种约定的反例和受测 SHA 一同附上。
+讨论统一在 [#1](https://github.com/Triwalt/srsran-cupy/issues/1)。[1 号分项评审](https://github.com/Triwalt/srsran-cupy/pull/25#issuecomment-7771345867)认可 D1 布局及调用侧适配、D3 的 Gold 分工；9 号的权重转换、各阶段特殊值和 D2 的具体算术规则仍待确认。评审中报告的本地联调结果不等于主线已覆盖。按 [RFC 0002](0002-ci-and-hardware-verification.md) 复跑，把能区分候选规则的反例和受测 SHA 一同附上。
 
 ### D1 · 信道、层和端口（5、8、9 号）
 

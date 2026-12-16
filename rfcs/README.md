@@ -15,8 +15,8 @@
 |---|---|---|---|---|
 | [0000](0000-template.md) | RFC 写作模板 | 模板 | 全部 | Triwalt |
 | [0001](0001-common-interface.md) | 公共接口与边界用例 | 评审中 · [#1](https://github.com/Triwalt/srsran-cupy/issues/1) | 1–9 号 | Triwalt（代拟） |
-| [0002](0002-ci-and-hardware-verification.md) | 分层 CI 与实机验证 | 评审中，提请定稿 · [#2](https://github.com/Triwalt/srsran-cupy/issues/2) | 全组 | Triwalt |
-| [0003](0003-lower-phy-ofdm.md) | OFDM 模块契约 | 评审中，提请定稿 · [#5](https://github.com/Triwalt/srsran-cupy/issues/5) | 1、3、4、5、8、9 号 | Triwalt（3 号） |
+| [0002](0002-ci-and-hardware-verification.md) | 分层 CI 与实机验证 | 评审中，1 号同意定稿、待签收 · [#2](https://github.com/Triwalt/srsran-cupy/issues/2) | 全组 | Triwalt |
+| [0003](0003-lower-phy-ofdm.md) | OFDM 模块契约 | 评审中，1 号同意定稿、待签收 · [#5](https://github.com/Triwalt/srsran-cupy/issues/5) | 1、3、4、5、8、9 号 | Triwalt（3 号） |
 | [0004](0004-channel-processors.md) | 共享信道处理器与离线链路 | 评审中 · [#11](https://github.com/Triwalt/srsran-cupy/issues/11) | 1–9 号 | 9 号 |
 | [0005](0005-public-chain-acceptance.md) | 全公共模块端到端集成与验收 | 草案 · [#24](https://github.com/Triwalt/srsran-cupy/issues/24) | 1–9 号 | Triwalt（3 号） |
 

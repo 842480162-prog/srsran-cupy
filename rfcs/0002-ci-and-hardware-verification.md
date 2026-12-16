@@ -1,8 +1,8 @@
 # RFC 0002 分层 CI 与实机验证
 
-评审中（提请定稿） · Triwalt（3 号）原拟，1 号修订 · 2026-12-16 · [讨论 #2](https://github.com/Triwalt/srsran-cupy/issues/2)
+评审中（1 号同意本范围定稿，待正式签收） · Triwalt（3 号）原拟，1 号修订 · 2026-12-16 · [讨论 #2](https://github.com/Triwalt/srsran-cupy/issues/2)
 
-**提请确认的边界**：PR 审核看云端必过项；主线正确性另看对应 SHA 的 Orin 回归；性能、资源与整链结论须有专项证据。三者不得替代。
+**定稿范围**：[1 号评审意见](https://github.com/Triwalt/srsran-cupy/pull/25#issuecomment-7771345867)确认分层验收：PR 审核看云端必过项；主线正确性另看对应 SHA 的 Orin 回归；性能、资源与整链结论须有专项证据。三者不得替代。核心用例保护、新用例自动纳入和 2、5 号正式注册由后续实现 PR 单独验证，不作为本次已上线功能。
 
 | 阶段 | 触发与范围 | 判据 |
 |---|---|---|
