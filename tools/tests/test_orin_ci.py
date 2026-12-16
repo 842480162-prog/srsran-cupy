@@ -90,6 +90,8 @@ def test_missing_gpu_preserves_cpu_verdict(monkeypatch, tmp_path):
     stats = {"total": 2, "passed": 2}
 
     def simulate(log, *args, backend="numpy"):
+        if log == "preflight.log":
+            return True
         if log == "modules.log":
             run = out / "run"
             run.mkdir()

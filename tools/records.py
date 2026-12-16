@@ -32,7 +32,7 @@ def fingerprint(root, paths):
 
 
 def provenance(root, spec):
-    from registry import inventory
+    from registry import inventory, MODULES
     commit = None
     if (root / ".git").exists():
         commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root,
@@ -42,10 +42,24 @@ def provenance(root, spec):
               *(package / "common").rglob("*.py")]
     sources = [*(root / "tests" / spec.folder).rglob("*.py"),
                *(root / "bench" / spec.folder).rglob("*.py")]
-    folder = package.joinpath(*spec.package.split("."))
-    sources.extend(folder.glob("*.py") if spec.package == "channel_coding" else folder.rglob("*.py"))
-    if "." in spec.package:
-        common.append(folder.parent / "__init__.py")
+    # Include runtime tables and declared dependencies, excluding separately owned subpackages.
+    seen = set()
+
+    def add_source(module):
+        if module.package in seen:
+            return
+        seen.add(module.package)
+        folder = package.joinpath(*module.package.split("."))
+        excluded = [package.joinpath(*s.package.split(".")) for s in MODULES.values()
+                    if s.package.startswith(module.package + ".")]
+        sources.extend(p for p in folder.rglob("*") if p.suffix in {".py", ".json"}
+                       and not any(p.is_relative_to(child) for child in excluded))
+        if "." in module.package:
+            common.append(folder.parent / "__init__.py")
+        for name in module.dependencies:
+            add_source(MODULES[name])
+
+    add_source(spec)
     return dict(git_commit=commit, common=fingerprint(root, common),
                 source=fingerprint(root, sources), vectors=inventory(root, spec))
 
@@ -63,7 +77,7 @@ def environment():
 
 def write_csv(path, rows):
     with path.open("w", newline="", encoding="utf-8-sig") as output:
-        writer = csv.DictWriter(output, fieldnames=rows[0])
+        writer = csv.DictWriter(output, fieldnames=list(dict.fromkeys(k for row in rows for k in row)))
         writer.writeheader()
         writer.writerows(rows)
 
@@ -114,6 +128,7 @@ def comparison_report(directory, comparisons):
 
 
 def summary(directory, results, comparisons):
+    from registry import PYTEST_ONLY
     pairs = {pair["module"]: pair for pair in comparisons}
     rows = []
     for result in results:
@@ -130,7 +145,9 @@ def summary(directory, results, comparisons):
             test_seconds=result.get("test_seconds"), pool_peak_bytes=result.get("pool_peak_bytes"),
             commit=result.get("git_commit"), source_sha256=result.get("source", {}).get("sha256"),
             vectors_sha256=result.get("vectors", {}).get("sha256"),
-            error=result.get("error"), cpp_status=pair.get("cpp_status"), comparison_status=pair.get("status"),
+            error=result.get("error"), cpp_status=pair.get("cpp_status", result.get("cpp")),
+            benchmark=result.get("benchmark"), stages=result.get("stages", {}).get("status"),
+            comparison_status=pair.get("status"),
             comparison_error=pair.get("error")))
     write_csv(directory / "summary.csv", rows)
 
@@ -156,7 +173,12 @@ def summary(directory, results, comparisons):
                      f"{row['backend'] or '—'} | {count} | {error} | {row['test_seconds'] or '—'} | {memory} |")
     lines += ["", "测试耗时包含向量读取和校验。池峰值仅统计向量测试期间 CuPy 内存池的在用分配。",
               "按 pytest 选中项计数，内部循环和向量单列。", ""]
+    if PYTEST_ONLY:
+        lines += ["仅 pytest、待注册（不计统一框架通过） " + "、".join(PYTEST_ONLY), ""]
     for r in results:
+        lines.append(f"- {r['module']} / {r['requested']} · 性能 {r.get('benchmark', '—')} · "
+                     f"C++ {pairs.get(r['module'], {}).get('cpp_status', r.get('cpp', '—'))} · "
+                     f"阶段保存与重读 {r.get('stages', {}).get('status', '—')}")
         t = r.get("tests", {})
         if t:
             lines += [f"- {r['module']} / {r['requested']} · 收集 {t['collected']}，排除 {t['deselected']}，"
@@ -169,7 +191,7 @@ def summary(directory, results, comparisons):
     for result in results:
         name = result["module"]
         backend = result["requested"]
-        filename = pairs[name]["files"][backend] if comparisons else "results.json"
+        filename = pairs[name]["files"][backend] if name in pairs else "results.json"
         lines += [f"### [{name} · {backend}]({name}/{filename})", ""]
         env = result.get("environment", {})
         lines += [f"- {env.get('host')} · Python {env.get('python')} · NumPy {env.get('numpy')} "
@@ -186,7 +208,7 @@ def summary(directory, results, comparisons):
         if result.get("error"):
             lines.append(f"- 失败原因 {result['error']}")
         lines.append("")
-        if result.get("timings") and not comparisons:
+        if result.get("timings") and name not in pairs:
             lines += ["| 参数 | 操作 | 中位数 (ms) |", "|---|---|---:|"]
             for sample in result["timings"]:
                 lines.append(f"| {sample['case']} | {sample['operation']} | {sample['ms']:.4f} |")

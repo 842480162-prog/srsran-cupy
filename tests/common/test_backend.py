@@ -26,7 +26,11 @@ def check(event, args):
     if event == 'import' and args[0].split('.')[0] == 'cupy':
         raise AssertionError('NumPy code attempted to import CuPy')
 sys.addaudithook(check)
-from srsran_cupy import channel_coding, lower_phy, sequences
+import importlib
+sys.path.insert(0, 'tools')
+from registry import MODULES, PYTEST_ONLY
+for name in [m.package for m in MODULES.values()] + [m["package"] for m in PYTEST_ONLY.values()]:
+    importlib.import_module("srsran_cupy." + name)
 from srsran_cupy.common import backend
 assert backend.xp.__name__ == 'numpy'
 assert 'cupy' not in sys.modules

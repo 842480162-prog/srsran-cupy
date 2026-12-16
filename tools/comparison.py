@@ -36,7 +36,11 @@ def compare(cpu, gpu):
     for key in ("no_bench", "warmup", "repeats"):
         if cpu["options"][key] != gpu["options"][key]:
             raise ValueError(f"Different benchmark setting: {key}")
-    if cpu["options"]["no_bench"]:
+    if cpu.get("benchmark") != gpu.get("benchmark"):
+        raise ValueError("Different benchmark capability")
+    if cpu.get("stages", {}).get("status") != gpu.get("stages", {}).get("status"):
+        raise ValueError("Different stage verification")
+    if cpu["options"]["no_bench"] or cpu.get("benchmark") == "unavailable":
         return []
     left, right = index_samples(cpu), index_samples(gpu)
     if not left or left.keys() != right.keys():
