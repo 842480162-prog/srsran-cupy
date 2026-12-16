@@ -39,6 +39,10 @@
     }
   },
   "pytest_only": {
+    "group2": {
+      "folder": "modulation",
+      "package": "modulation"
+    },
     "group5": {
       "folder": "channel_estimation",
       "package": "channel_estimation"
