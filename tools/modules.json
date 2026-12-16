@@ -38,5 +38,10 @@
       "integration": ["test_processor_bridges"]
     }
   },
-  "pytest_only": {}
+  "pytest_only": {
+    "group5": {
+      "folder": "channel_estimation",
+      "package": "channel_estimation"
+    }
+  }
 }
