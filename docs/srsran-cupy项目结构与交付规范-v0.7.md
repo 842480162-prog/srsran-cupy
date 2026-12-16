@@ -2,7 +2,7 @@
 
 **v0.7 · 2026-12-15 · 集中迁移实施版，待团队评审**
 
-1 号负责首次工程接入、统一测试、跨模块协调、缓存预算和 Orin 复验。3、4、7 号保留各自算法与原有验证的贡献，复核后接管维护。6 号 LDPC 待接入，后续单独提 PR。9 号已通过独立 PR 接入，现由全仓 pytest 覆盖。2、5、8 号按[接入范例](srsran-cupy标准模块接入范例-4号序列与DMRS.md)自行接入。原交付与各次受测提交独立留档。
+1 号负责首次工程接入、统一测试、跨模块协调、缓存预算和 Orin 复验。3、4、7 号保留各自算法与原有验证的贡献，复核后接管维护。6 号 LDPC 已由独立 PR 接入，待评审与 Orin 复测。9 号已通过独立 PR 接入，现由全仓 pytest 覆盖。2、5、8 号按[接入范例](srsran-cupy标准模块接入范例-4号序列与DMRS.md)自行接入。原交付与各次受测提交独立留档。
 
 本轮更新公共包、后端、pytest、输入清单和 CI 边界。第 1 节查分工，第 3 节写接口，第 4 节运行测试，第 6、7 节提交和跟进。
 
@@ -22,7 +22,7 @@
 
 - `README.md`、`CONTRIBUTING.md`、`rfcs/` 和 `.github/PULL_REQUEST_TEMPLATE.md` 对齐 Python 3.10 必测、3.8 提示、公共后端和端口维度。允许模块内部按需加载 CuPy 专用内核，CPU 无 CuPy 仍可收集测试。
 - `pyproject.toml`、`requirements*.txt` 和 `.github/workflows/ci-cpu.yml` 对齐依赖来源与 pytest 入口。采用第 4.1 节的根配置时，使用支持 `pythonpath` 配置项的 pytest 版本。若保留安装清单，用它引用项目依赖或固定环境版本，避免维护两套最低版本。同步核对分支保护要求的检查名称。
-- CPU 任务覆盖 3、4、7、9 号、公共测试、框架自测和跨模块联调。Orin GPU 工作流需在隔离验证后由维护者显式启用，见[部署条件](ci-self-hosted-setup.md)。
+- CPU 任务覆盖 3、4、6、7、9 号、公共测试、框架自测和跨模块联调。Orin GPU 工作流需在隔离验证后由维护者显式启用，见[部署条件](ci-self-hosted-setup.md)。
 
 ## 1. 第一次提交要做什么
 
@@ -59,12 +59,12 @@
 | [3 号 · #5](https://github.com/Triwalt/srsran-cupy/issues/5) | `lower_phy/` | `tests/lower_phy/` | 保留 OFDM 向量与独立参考，补齐跨模块端口约定 |
 | [4 号 · #6](https://github.com/Triwalt/srsran-cupy/issues/6) | `sequences/` | `tests/sequences/` | Gold、低 PAPR、DMRS、参考信号映射 |
 | [5 号 · #7](https://github.com/Triwalt/srsran-cupy/issues/7) | `channel_estimation/` | `tests/channel_estimation/` | 信道估计与均衡，先验证 SISO |
-| [6 号 · 待接入 · #8](https://github.com/Triwalt/srsran-cupy/issues/8) | `channel_coding/ldpc/` | `tests/ldpc/` | LDPC、分段、速率匹配与恢复、无噪声回环 |
+| [6 号 · 独立 PR 待评审 · #8](https://github.com/Triwalt/srsran-cupy/issues/8) | `channel_coding/ldpc/` | `tests/ldpc/` | LDPC、分段、速率匹配与恢复、无噪声回环 |
 | [7 号 · #9](https://github.com/Triwalt/srsran-cupy/issues/9) | `channel_coding/` 中 LDPC 以外的公共编码 | `tests/channel_coding/` | CRC、Polar、交织、短块、UCI |
 | [8 号 · #10](https://github.com/Triwalt/srsran-cupy/issues/10) | `precoding/` | `tests/precoding/` | 层映射、预编码及码本 |
 | [9 号 · #11](https://github.com/Triwalt/srsran-cupy/issues/11) | `channel_processors/` | `tests/channel_processors/` | PDSCH、PUSCH 离线链路及测试对端 |
 
-6 号接入后维护 `ldpc/` 子包。涉及父包导出文件 `channel_coding/__init__.py` 的改动由 6、7 号协调，避免各自覆盖。顶层运行入口和 OFDM 由哪一层调用，待 1、9 号商定。
+6 号维护 `ldpc/` 子包。涉及父包导出文件 `channel_coding/__init__.py` 的改动由 6、7 号协调，避免各自覆盖。顶层运行入口和 OFDM 由哪一层调用，待 1、9 号商定。
 
 ## 2. 仓库里放什么
 
@@ -318,7 +318,7 @@ python -B tools/run_tests.py --modules group3 --backend both --no-cpp
 
 1. 1、3 号复核端口包装、独立向量、单时隙和批量对照及 CI 触发边界。
 2. 4 号核对序列、DMRS 和预留掩码。7 号核对转由 pytest 收集的 9 个原方法及内部向量。
-3. 6 号 LDPC 待接入。后续由 6、7 号在独立 PR 核对 CRC16、CRC24A、CRC24B 的同输入结果。当前跨模块验证包括 [DMRS 与 OFDM 回环](../tests/integration/test_dmrs_ofdm.py)和[处理器对公共 Gold 与 CRC 的调用](../tests/integration/test_processor_bridges.py)。
+3. 6 号 LDPC 已由独立 PR 接入，并通过 7 号公共 CRC 接口完成无噪声回环。后续由 6、7 号继续核对 CRC16、CRC24A、CRC24B 的同输入结果。当前跨模块验证还包括 [DMRS 与 OFDM 回环](../tests/integration/test_dmrs_ofdm.py)和[处理器对公共 Gold 与 CRC 的调用](../tests/integration/test_processor_bridges.py)。
 4. 2、4 号明确扰码和 Gold 分工，2、7 号明确短块特殊值，2、6 号确认 LLR，5、8 号准备联调数据，1、9 号确认离线链路边界。RFSoC 和完整端到端在后续阶段进行。
 
 ## 6. 可复制的 PR 模板

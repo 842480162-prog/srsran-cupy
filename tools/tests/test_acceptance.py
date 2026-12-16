@@ -36,10 +36,10 @@ def test_subtests_do_not_multiply_properties():
 def test_registered_suites_and_defaults(monkeypatch):
     monkeypatch.setattr(sys, "argv", ["run_tests.py"])
     options = arguments()
-    assert options.modules == list(MODULES) == ["group3", "group4", "group7"]
+    assert options.modules == list(MODULES) == ["group3", "group4", "group6", "group7"]
     assert options.backend == "both"
-    assert SOURCES.keys() == MODULES.keys()
-    assert [spec.operations for spec in MODULES.values()] == [4, 9, 16]
+    assert set(SOURCES) == set(MODULES) - {"group6"}
+    assert [spec.operations for spec in MODULES.values()] == [4, 9, 6, 16]
     expected = {f"{spec.folder}-{backend}.json" for spec in MODULES.values()
                 for backend in ("numpy", "cupy")}
     assert {p.name for p in Path(__file__).parents[1].joinpath("coverage").glob("*.json")} == expected

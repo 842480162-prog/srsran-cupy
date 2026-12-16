@@ -17,6 +17,7 @@ class Module:
 MODULES = {
     "group3": Module("lower_phy", "lower_phy", ("ofdm_mod", "ofdm_dem"), 4),
     "group4": Module("sequences", "sequences", ("sequences",), 9),
+    "group6": Module("ldpc", "channel_coding.ldpc", ("ldpc",), 6),
     "group7": Module("channel_coding", "channel_coding", ("channel_coding",), 16),
 }
 

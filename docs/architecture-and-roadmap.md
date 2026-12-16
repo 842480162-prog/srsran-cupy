@@ -19,7 +19,7 @@
 ```mermaid
 flowchart LR
     TB["传输块 TB / 比特"] --> G7["7号: CRC / 公共编码"]
-    G7 --> G6["6号（待接入）: LDPC 编码、分段与速率匹配"]
+    G7 --> G6["6号: LDPC 编码、分段与速率匹配"]
     G6 --> G2["2号: 扰码与星座调制"]
     G2 --> G8["8号: 层映射与预编码"]
     G4["4号: Gold / DMRS 序列与参考信号映射"] --> RG["频域资源网格<br/>complex64"]
@@ -40,7 +40,7 @@ flowchart LR
     RG --> G5
     G8["8号: 变换预编码逆过程/码本协同"] -. 2x2 联合验证 .-> G5
     G5 --> G2["2号: 软解调 LLR 与解扰"]
-    G2 --> G6["6号（待接入）: LDPC 解速率匹配与译码"]
+    G2 --> G6["6号: LDPC 解速率匹配与译码"]
     G6 --> G7["7号: CRC 校验 / UCI Polar 译码"]
     G7 --> OUT["恢复传输块与 CRC 结果"]
     G9["9号: PUSCH 接收链装配与离线对端"] -. 编排 .-> G5
@@ -59,7 +59,7 @@ flowchart LR
 | **3 号** | `lower_phy/` | `lower/modulation` | FFT/IFFT、CP、相位补偿、资源网格映射与提取 | 官方 DFT/OFDM 向量通过；CP 长度、RE 位置、缩放和采样数量准确 | 对接 4、5、8、9 号频域网格与 1 号统一入口 | v2 原版实测通过，本分支已适配 |
 | **4 号** | `sequences/` | `sequence_generators` | Gold、低 PAPR 序列、DMRS 生成及参考信号映射 | 二进制序列逐比特一致；参考符号、位置、数量、顺序和功率符合参考 | 向 2、5、9 号提供序列与 DMRS 映射 | 已迁移，待作者复核 |
 | **5 号** | `channel_estimation/` | `channel_estimator` / `equalization` | 信道与噪声估计、插值、均衡，先 SISO 再选定 2×2 | 官方估计器用例通过；均衡符号和输出噪声均需验算，不能只看星座图 | 依赖 3 号网格、4 号 DMRS；与 8 号做 2×2 离线联合验证；输出给 2 号解调 | 待接入本仓 |
-| **6 号** | `channel_coding/ldpc/` | `channel_coding/ldpc` | LDPC、码块分段、速率匹配/反匹配、译码 | BG1/BG2 选定参数通过官方对照；无噪声恢复原比特并通过 CRC | 依赖 7 号公共 CRC；对接 2、9 号 | 待接入，独立 PR |
+| **6 号** | `channel_coding/ldpc/` | `channel_coding/ldpc` | LDPC、码块分段、速率匹配/反匹配、译码 | BG1/BG2 选定参数通过官方对照；无噪声恢复原比特并通过 CRC | 依赖 7 号公共 CRC；对接 2、9 号 | 独立 PR 接入，待评审与 Orin 复测 |
 | **7 号** | `channel_coding/` | `channel_coding` | 公共 CRC、Polar、交织、短块与 UCI 编码 | CRC 及编解码比特一致；交织、速率匹配和译码分别具备独立验证 | 为 6、9 号提供公共 CRC | 已迁移，待作者复核 |
 | **8 号** | `precoding/` | `generic_functions/precoding` | 层映射、预编码、变换预编码、选定码本 | 层/端口顺序、矩阵方向和归一化正确，与 5 号完成选定 2×2 离线验证 | 与 5 号联合验证 2×2；对接 2、3、9 号 | 待接入本仓 |
 | **9 号** | `channel_processors/` | `channel_processors` | PDSCH 发送、PUSCH 接收链装配及离线测试对端，配合 1 号联调 | 官方信道向量通过；保存逐阶段结果，无噪声恢复输入比特并通过 CRC，向 1 号提交链路测试入口 | 集成 2–8 号全部模块，交付 1 号实机验证 | [已接入离线链路](modules/channel_processors.md)，待统一框架注册 |

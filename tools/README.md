@@ -5,13 +5,13 @@
 ```bash
 SRSRAN_CUPY_BACKEND=numpy python -m pytest -q -ra -m 'not gpu'
 python -B tools/run_tests.py --backend numpy --no-bench
-python -B tools/run_tests.py --modules group3 group4 group7 --backend both --no-bench
+python -B tools/run_tests.py --modules group3 group4 group6 group7 --backend both --no-bench
 SRSRAN_CUPY_BACKEND=cupy python -m pytest -q -ra -m 'not cpu' tests/common tests/integration tools/tests
 python -B tools/run_tests.py --modules group4 --backend both --no-cpp
 SRSRAN_UPSTREAM_ROOT="$UPSTREAM" python -B tools/run_tests.py --modules group3 --backend both --warmup 20 --repeats 100
 ```
 
-最后一行需先将 UPSTREAM 设为 release_25_10 源码根目录。按环境逐条选用命令。`--backend` 取 numpy、cupy、both（默认）。`--modules` 省略时运行所有已注册模块，按 3、4、7 号和所选后端启动独立 worker。公共测试、框架自测、[9 号处理器](../docs/modules/channel_processors.md)和[跨模块联调](../tests/integration)在全仓 pytest 中另跑。6 号 LDPC 待接入。`--no-bench` 只做正确性，`--no-cpp` 只关闭原生对照。未指定上游目录时，基本计时不依赖编译环境。
+最后一行需先将 UPSTREAM 设为 release_25_10 源码根目录。按环境逐条选用命令。`--backend` 取 numpy、cupy、both（默认）。`--modules` 省略时运行所有已注册模块，按 3、4、6、7 号和所选后端启动独立 worker。公共测试、框架自测、[9 号处理器](../docs/modules/channel_processors.md)和[跨模块联调](../tests/integration)在全仓 pytest 中另跑。`--no-bench` 只做正确性，`--no-cpp` 只关闭原生对照。未指定上游目录时，基本计时不依赖编译环境。
 
 ## 怎样查失败
 
@@ -23,6 +23,7 @@ SRSRAN_UPSTREAM_ROOT="$UPSTREAM" python -B tools/run_tests.py --modules group3 -
 |---|---|---|---|
 | group3 | 14 / 16 | 调制和解调各 25 组，按原编号、长度及误差判据 | 单端口两档 FFT 共 4 项，A/B 套件单独运行 |
 | group4 | 748 / 514 | 458 DMRS、118 低 PAPR、60 Gold，检查集合及信道计数 | 9 项，PBCH、低 PAPR、Gold |
+| group6 | 350 / 350 | Encoder 1020 消息、Segmenter TX/RX 各 11、Rate matcher 75 次输入、Decoder 4400 次及边界 204 次 | 6 项，编码/匹配/译码的单条与批量 |
 | group7 | 10 / 10 | 9 个 unittest 方法中的 458 次循环与输入摘要，另加 1 项公共调用 | 16 项 UCI 编码与译码 |
 
 ## 计时、传输和资源

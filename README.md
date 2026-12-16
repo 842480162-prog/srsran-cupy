@@ -3,7 +3,7 @@
 [![CPU CI](https://github.com/Triwalt/srsran-cupy/actions/workflows/ci-cpu.yml/badge.svg?branch=main)](https://github.com/Triwalt/srsran-cupy/actions/workflows/ci-cpu.yml)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
 
-课程实践以 CuPy 转写为基础目标，选取 [srsRAN Project](https://github.com/srsran/srsRAN_Project) release_25_10 的部分 NR 物理层算法。团队另做 NumPy 参考、可选 C++ 对照、同机延迟与工程集成。统一框架已注册 3、4、7 号模块。全仓 pytest 还覆盖 [9 号共享信道处理器](docs/modules/channel_processors.md)和跨模块回环。
+课程实践以 CuPy 转写为基础目标，选取 [srsRAN Project](https://github.com/srsran/srsRAN_Project) release_25_10 的部分 NR 物理层算法。团队另做 NumPy 参考、可选 C++ 对照、同机延迟与工程集成。统一框架已注册 3、4、6、7 号模块。全仓 pytest 还覆盖 [9 号共享信道处理器](docs/modules/channel_processors.md)和跨模块回环。
 
 ## 在干净检出运行
 
@@ -29,9 +29,11 @@ SRSRAN_CUPY_BACKEND=cupy python -m pytest -q -m "not cpu" tests/common tests/int
 |---|---|---|
 | group3 | `lower_phy` | [OFDM、CP、相位与端口](docs/modules/lower_phy.md) |
 | group4 | `sequences` | [Gold、低 PAPR、DMRS 与网格](docs/modules/sequences.md) |
+| group6 | `channel_coding.ldpc` | [LDPC、分段、速率匹配与译码](docs/modules/ldpc.md) |
 | group7 | `channel_coding` | [CRC、短块、Polar 与 UCI](docs/modules/channel_coding.md) |
 
-6 号 LDPC [待接入](https://github.com/Triwalt/srsran-cupy/issues/8)，将通过独立 PR 提交。当前不注册该模块，也不执行其与公共 CRC 的联调。7 号公共编码可单独使用。
+6 号 LDPC 通过独立 PR 注册为 `group6`，共享 7 号公共 CRC，并通过
+`SRSRAN_CUPY_BACKEND` 提供 NumPy/CuPy 双后端。
 
 ## 维护与复现
 
