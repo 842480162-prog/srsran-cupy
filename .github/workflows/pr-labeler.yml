@@ -1,18 +1,29 @@
 name: PR Auto Label
 
-# 安全说明：仅通过 GitHub REST API 读取 PR 变更路径列表并打标签，
-# 严禁在本工作流中检出（actions/checkout）或执行任何来自 PR 分支的代码。
+# 安全说明：改用 workflow_run（跟随 PR Hygiene & Guardrails 触发）+ workflow_dispatch，
+# 仅通过 GitHub REST API 读取变更路径列表并打标签，严禁检出或执行任何 PR 代码。
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened]
+  workflow_run:
+    workflows: ["PR Hygiene & Guardrails"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: "PR number to auto-label"
+        required: true
+        type: string
 
 permissions:
   contents: read
+  issues: write
   pull-requests: write
 
 jobs:
   label:
     name: Auto-label PR by changed paths
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event.workflow_run.event == 'pull_request'
     runs-on: ubuntu-22.04
     timeout-minutes: 5
     steps:
@@ -20,7 +31,31 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            const prNumber = context.payload.pull_request.number;
+            let prNumber = null;
+            if (context.eventName === "workflow_dispatch") {
+              prNumber = Number(context.payload.inputs.pr_number);
+            } else {
+              const run = context.payload.workflow_run;
+              if (run.pull_requests && run.pull_requests.length > 0) {
+                prNumber = run.pull_requests[0].number;
+              } else {
+                // Fork PRs may have an empty workflow_run.pull_requests array; match by head_sha.
+                const openPrs = await github.paginate(github.rest.pulls.list, {
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  state: "open",
+                  per_page: 50,
+                });
+                const hit = openPrs.find((p) => p.head && p.head.sha === run.head_sha);
+                if (hit) prNumber = hit.number;
+              }
+            }
+
+            if (!prNumber || Number.isNaN(prNumber)) {
+              core.info("No matching open PR found; skipping.");
+              return;
+            }
+
             const files = await github.paginate(github.rest.pulls.listFiles, {
               owner: context.repo.owner,
               repo: context.repo.repo,
@@ -38,8 +73,8 @@ jobs:
               { label: "group-3", patterns: [/^src\/srsran_cupy\/lower_phy\//, /^tests\/lower_phy\//, /^docs\/ofdm\.md$/] },
               { label: "group-4", patterns: [/^src\/srsran_cupy\/sequences\//, /^tests\/sequences\//] },
               { label: "group-5", patterns: [/^src\/srsran_cupy\/channel_estimation\//, /^tests\/channel_estimation\//] },
-              { label: "group-6", patterns: [/^src\/srsran_cupy\/channel_coding\/ldpc\//] },
-              { label: "group-7", patterns: [/^src\/srsran_cupy\/channel_coding\//, /^tests\/channel_coding\//] },
+              { label: "group-6", patterns: [/^src\/srsran_cupy\/channel_coding\/ldpc\//, /^tests\/ldpc\//] },
+              { label: "group-7", patterns: [/^src\/srsran_cupy\/channel_coding\/(?!ldpc\/)/, /^tests\/channel_coding\//] },
               { label: "group-8", patterns: [/^src\/srsran_cupy\/precoding\//, /^tests\/precoding\//] },
               { label: "group-9", patterns: [/^src\/srsran_cupy\/channel_processors\//, /^tests\/channel_processors\//, /^docs\/modules\/channel_processors\.md$/] },
             ];
@@ -49,12 +84,13 @@ jobs:
               for (const rule of rules) {
                 if (rule.patterns.some((re) => re.test(f.filename))) {
                   matched.add(rule.label);
+                  if (rule.label.startsWith("group-")) matched.add("module");
                 }
               }
             }
 
             if (matched.size === 0) {
-              core.info("No matching auto-labels.");
+              core.info(`No matching auto-labels for PR #${prNumber}.`);
               return;
             }
 
@@ -73,5 +109,5 @@ jobs:
                 issue_number: prNumber,
                 labels: toAdd,
               });
-              core.info(`Applied labels: ${toAdd.join(", ")}`);
+              core.info(`Applied labels to PR #${prNumber}: ${toAdd.join(", ")}`);
             }
