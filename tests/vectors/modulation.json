@@ -1,0 +1,45 @@
+{
+  "upstream": "srsRAN Project release_25_10",
+  "commit": "d2f4b70dda8e2c557d5b05a0ac5f92dbddda19bc",
+  "license": "AGPL-3.0-or-later (see LICENSE)",
+  "archive_sha256": "816d75db7c0d175ea906cae1c515a6ea5295d91e1db14b5285a950c452fa70b5",
+  "file_count": 6,
+  "files": [
+    {
+      "original": "tests/unittests/phy/upper/channel_modulation/demodulation_mapper_test_data.tar.gz",
+      "path": "tests/vectors/modulation/demodulation_mapper_test_data.tar.gz",
+      "bytes": 116596,
+      "sha256": "e142e994a75a992b12bb8af166e7c88c1484245ffd5fdac8359e2e19c15f3c08"
+    },
+    {
+      "original": "tests/unittests/phy/upper/channel_modulation/modulation_mapper_test_data.tar.gz",
+      "path": "tests/vectors/modulation/modulation_mapper_test_data.tar.gz",
+      "bytes": 12327,
+      "sha256": "f81b20b804952ebfdc605aaad8e685cccaec6a4d5124a0991ea148c4d063c842"
+    },
+    {
+      "original": "tests/unittests/phy/upper/channel_modulation/demodulation_mapper_test.cpp",
+      "path": "tests/vectors/modulation/srsran_25_10_headers/demodulation_mapper_test.cpp",
+      "bytes": 21123,
+      "sha256": "fe5105b92247c5ee56b1827bc4ded96e957388f8ce42db820e37bf925b8a088d"
+    },
+    {
+      "original": "tests/unittests/phy/upper/channel_modulation/demodulation_mapper_test_data.h",
+      "path": "tests/vectors/modulation/srsran_25_10_headers/demodulation_mapper_test_data.h",
+      "bytes": 4568,
+      "sha256": "f76aedc9437ef0daa73d6666c6611dd551a2fda1c23aba1792f22f251f06ef7b"
+    },
+    {
+      "original": "tests/unittests/phy/upper/channel_modulation/modulation_mapper_test.cpp",
+      "path": "tests/vectors/modulation/srsran_25_10_headers/modulation_mapper_test.cpp",
+      "bytes": 4116,
+      "sha256": "b31b21e2e83bb9d70b0e6b2257a4ccbf8cb84b47bf06744b250b382bace8578b"
+    },
+    {
+      "original": "tests/unittests/phy/upper/channel_modulation/modulation_mapper_test_data.h",
+      "path": "tests/vectors/modulation/srsran_25_10_headers/modulation_mapper_test_data.h",
+      "bytes": 2684,
+      "sha256": "f5625992a54a161ff21025231e857e6d7a6bd10a197424417563325130d7034e"
+    }
+  ]
+}
